@@ -1,6 +1,6 @@
 # UniReserva: mínimo académico completo
 
-**Equipo: Mateo Avellaneda y Nicolain de Castro. Diseño ratificado** (documento maestro v0.6). **Etapa 1: contratos y dominio en código; servicios, repositorios en memoria y menús pendientes.** Entrega: 2 de diciembre de 2026. Actualizado el 27 de noviembre de 2026. Preparado con asistencia de Claude Code.
+Mateo Avellaneda y Nicolain de Castro ratificaron el diseño. El prototipo completo se integró en `main` en `8821e23`. La entrega prevista es el 2 de diciembre de 2026.
 
 Fuente que manda: el enunciado del profesor (§).
 
@@ -24,7 +24,7 @@ Fuente que manda: el enunciado del profesor (§).
 
 ## 2. Estado de la base técnica
 
-`main` contiene `Main`, un menú que solo permite salir, un `pom.xml` cuya única dependencia es JUnit y una CI sin servicios (PR #4, fusión `1143bf8`; #1–#3 cerrados sin fusionar). La etapa 1 añade los tipos de `domain`, los puertos de `application` y `ControlAcceso`, con sus pruebas.
+La base del PR #4 (`1143bf8`) arrancaba un menú de salida. Sobre ella se construyeron dominio y contratos (#5), reservas en memoria y disponibilidad (#6), usuarios y recursos (#7), fachada y observadores (#8), consultas y reportes (#9) y consola (#10). `Main.armar` conecta estas piezas.
 
 ## 3. Estructura mínima
 
@@ -45,7 +45,7 @@ com.unireserva
     observer                ObservadorReserva, CambioEstado, PublicadorReserva,
                             RegistroHistorial, NotificadorReserva
   infrastructure/memoria/   los 4 repositorios en memoria
-  consola/                  MenuConsola (ya existe), MenuAdministracion, MenuReservas,
+  consola/                  MenuConsola, MenuAdministracion, MenuReservas,
                             Entrada, DatosDemo
 ```
 
@@ -193,7 +193,7 @@ public class NotificadorReserva implements ObservadorReserva {
 
 ## 4. Persistencia simulada
 
-Cada repositorio en memoria tiene un `Map<Long, Entidad>` (`LinkedHashMap`) y un contador para los identificadores. El historial es una lista dentro del repositorio de reservas.
+Los repositorios de usuarios, recursos y reservas usan `LinkedHashMap` y asignan identificadores. El repositorio de reservas guarda además una lista de cambios de estado. El repositorio de notificaciones usa una lista y asigna el siguiente identificador al agregar un aviso.
 
 - Las entidades son `record` inmutables: para cambiar algo hay que crear otra y llamar a `guardar`.
 - `listar` devuelve una copia (`List.copyOf`).
@@ -295,9 +295,9 @@ Compartido, 24 horas-persona: acuerdos (2), revisión e integración (4), inform
 
 **Total: 86 horas-persona, unas 43 por persona; rango 70–100 (35–50 cada uno).** El documento maestro estima 45–60 (22,5–30 cada uno) sin desglosar estudio, revisión ni informe. Ambas cifras son orientativas; con la entrega el 2 de diciembre equivalen a unas 8 horas diarias por persona.
 
-### Trabajo en paralelo
+### Plan original de implementación
 
-El único bloqueo común es un primer PR pequeño con tipos de dominio, las cuatro interfaces de repositorio, `ObservadorReserva`, `CambioEstado` y `ControlAcceso`.
+La tabla conserva el plan original del equipo. El primer PR aportó los tipos de dominio, las cuatro interfaces de repositorio, `ObservadorReserva`, `CambioEstado` y `ControlAcceso`. La secuencia efectiva está en la sección 2.
 
 | Etapa | Mateo | Nicolain | Terminada cuando | Fecha objetivo |
 |---|---|---|---|---|
@@ -308,7 +308,7 @@ El único bloqueo común es un primer PR pequeño con tipos de dominio, las cuat
 | 4 Completar | Demás estados, consultas y reportes | Resto de menús, avisos, datos de demostración | P01–P10 con resultado real | 30 nov |
 | 5 Cierre | Sus documentos | Sus documentos | Informe revisado y ensayo | 1 dic |
 
-Reglas para no estorbarse:
+Acuerdos de colaboración del plan original
 
 - Cada uno implementa sus repositorios y prueba lo suyo; las firmas de la sección 3 solo cambian si ambos acuerdan.
 - `Main` lo integra solo Mateo, para evitar conflictos.
@@ -319,9 +319,9 @@ Reglas para no estorbarse:
 
 ## 8. Matriz de cumplimiento
 
-Todo está **pendiente**: la matriz dice cómo se cumplirá, no que se cumpla.
+Las filas funcionales (§4–7 y §16) remiten al código y a las pruebas ejecutadas en `main` en `8821e23`. Las filas académicas identifican el material del informe y el reparto acordado. La revisión del informe y el ensayo de ambos estudiantes tienen seguimiento propio.
 
-| § | Requisito | Cómo y evidencia prevista | Dueño |
+| § | Requisito | Implementación o fuente | Dueño |
 |---|---|---|---|
 | 1–3 | Contexto, nombre, objetivo | Informe; UniReserva, universidad ficticia | Ambos |
 | 4.1 | Registrar, rol, consultar usuarios | `UsuarioComandos`, `UsuarioConsultas`; P01, EX01 | Nicolain |
@@ -375,7 +375,7 @@ Cada prueba se registra con identificador, funcionalidad, entrada, resultado esp
 
 ## 9. Base para los documentos
 
-**Arquitectura (§8):** hexagonal simplificada. Adecuada porque las reglas son el centro y la consola y la persistencia son reemplazables. Ventajas: pruebas sin infraestructura y trabajo paralelo. Desventajas: más interfaces que un programa en un solo bloque. Favorece modificabilidad y testeabilidad. Se evidencia en las tres carpetas y la dirección de dependencias. Un nuevo adaptador no cambia el dominio. Evolución: eventos publicando desde un observador a un broker; servicios separando capacidades, con APIs y datos propios, lo que obligaría a resolver red y consistencia.
+**Arquitectura (§8):** hexagonal simplificada. Adecuada porque las reglas son el centro y la consola y la persistencia son reemplazables. Ventajas: pruebas sin infraestructura y trabajo paralelo. Desventajas: más interfaces que un programa en un solo bloque. Favorece modificabilidad y testeabilidad. Se evidencia en `domain`, `application`, `consola` e `infrastructure/memoria` y en la dirección de sus dependencias. Un nuevo adaptador no cambia el dominio. Evolución: eventos publicando desde un observador a un broker; servicios separando capacidades, con APIs y datos propios, lo que obligaría a resolver red y consistencia.
 
 | Atributo | Riesgo si falta | Decisión | Comprobación |
 |---|---|---|---|
@@ -386,15 +386,20 @@ Cada prueba se registra con identificador, funcionalidad, entrada, resultado esp
 
 Decisiones arquitectónicas: hexagonal; persistencia en memoria tras Repository; separar comandos y consultas. Decisiones de diseño: `record` inmutables; transiciones dentro de `EstadoReserva`; intervalo semiabierto.
 
-## 10. Verificación de los contratos
+## 10. Verificación y lectura del código
 
-Los tipos de la sección 3, salvo los servicios, están en `src/main/java` desde la etapa 1.
+El 1 de diciembre de 2026 se compiló desde un archivo limpio del commit integrado `8821e2335827a24ad5568d74a26e2643f84e8eca` con JDK 21 y Maven Wrapper. Surefire ejecutó 53 pruebas, con 0 fallos, 0 errores y 0 omitidas. El JAR ejecutó la entrada de demostración del README y terminó con `Hasta luego.`. La salida de la demostración coincidió con la del candidato `53c9462`, salvo las marcas de tiempo. [CI de la integración en main](https://github.com/popperbin/unireserva/actions/runs/46664899292).
 
-| Comprobación | Resultado |
-|---|---|
-| `.\mvnw.cmd verify` con JDK 21 | `BUILD SUCCESS`; 13 pruebas, 0 fallos |
-| `DominioTests` | Fechas (P04), motivo, solapamiento (P06) y consecutivas (EX05), transiciones (EX04), datos básicos |
-| `ControlAccesoTests` | Rol permitido, solicitante que aprueba (P08), usuario inexistente o inactivo |
-| Dependencias entre paquetes (`jdeps`) | Solo `application → domain` |
+`jdeps -verbose:package` mostró que el dominio usa la biblioteca estándar, la aplicación depende del dominio, y la consola y la infraestructura usan aplicación y dominio. `Main` ensambla los adaptadores. El único módulo Java requerido por el JAR es `java.base`.
 
-Las pruebas P04, P06 y P08 cubren aquí la regla de dominio; su versión completa, a través de la fachada, llega con los servicios. Ninguna otra prueba P o EX se ha ejecutado.
+### Recorrido para la sustentación
+
+| Momento de la demo | Dónde mirar | Qué explicar |
+|---|---|---|
+| Seleccionar el usuario 1 y registrar un recurso | `Main.armar`, `MenuAdministracion`, `RecursoComandos` | Main crea los repositorios y los pasa por constructor. El menú convierte las entradas y el servicio pide a `ControlAcceso` el rol del actor. El rol proviene del usuario registrado. |
+| Crear dos solicitudes de la misma sala | `ReservaFacade.crearReserva`, `Reserva`, `ReservaRepositoryEnMemoria` | El solicitante y el recurso deben existir. La reserva comprueba las fechas y el motivo. El repositorio asigna el ID y guarda la solicitud pendiente. La creación todavía no genera historial. |
+| Aprobar la primera y probar la segunda | `ReservaFacade.aprobarReserva`, `ValidadorDisponibilidad`, `Reserva.seSolapaCon` | La fachada coordina permiso, disponibilidad, conflicto, transición y guardado. Solo entra en conflicto una aprobada del mismo recurso cuyo intervalo se cruza. Si una termina a las 10 y otra empieza a las 10, ambas caben. |
+| Ver quién decidió y a quién se avisó | `ReservaFacade.cambiar`, `PublicadorReserva`, `RegistroHistorial`, `NotificadorReserva` | Después de guardar, la fachada publica un cambio. El primer observador conserva actor, hora y estados. El segundo guarda avisos para el dueño al aprobar, rechazar o cancelar. Finalizar también deja historial. |
+| Consultar como otro solicitante y abrir los reportes como responsable | `ReservaConsultas`, `ReporteConsultas` | Las consultas limitan la visibilidad según actor y dueño. Los reportes leen las mismas colecciones que modifican los comandos. Una solicitud pendiente cuenta en el ranking. Solo las finalizadas aportan horas de utilización. |
+
+**Ensayo en pareja.** Mateo opera las tres solicitudes de Sala Taller mientras Nicolain sigue la llamada desde el menú hasta el repositorio. Después Nicolain opera el historial, los avisos y los reportes mientras Mateo explica las cifras. Intercambien turnos y respondan con el código abierto. ¿Qué impide que el solicitante apruebe desde otro cliente? ¿Por qué el fallo por cruce deja pendiente la segunda solicitud? ¿Por qué tres solicitudes producen solo dos horas de utilización? `ControlAcceso`, la validación previa al guardado y el filtro de finalizadas permiten comprobar las respuestas.

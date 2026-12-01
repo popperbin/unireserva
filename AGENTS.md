@@ -4,7 +4,7 @@ Proyecto académico de dos estudiantes: deben poder entender y defender cada lí
 
 ## Estado
 
-Diseño ratificado; etapa 1 (contratos y dominio) en curso. Seguir el reparto y las etapas de `docs/diseno-minimo.md` (sección 7). Las firmas de la sección 3 solo cambian si ambos integrantes lo acuerdan.
+El prototipo de consola está implementado. Los PR #5–#10 se integraron en `main` en `8821e23`. El equipo dispone del JAR verificado y del guion de sustentación. El README contiene la entrada reproducible y la sección 10 de `docs/diseno-minimo.md` guía la lectura del código.
 
 ## Stack acordado
 
@@ -14,12 +14,12 @@ Sin frameworks de aplicación, bases de datos, Docker, web, API REST, servicios 
 
 ## Verificación
 
-`.\mvnw.cmd verify`
+Con JDK 21, ejecutar `.\mvnw.cmd verify`. En el commit integrado se ejecutaron 53 pruebas. Para verificar una integración, registrar el SHA evaluado, los totales de Surefire y el resultado de la demostración del README. Ejecutar `jdeps -verbose:package target/unireserva-0.1.0-SNAPSHOT.jar` y comprobar las reglas siguientes.
 
 ## Reglas
 
 - `domain` no depende de `application` ni de adaptadores. `application` no depende de adaptadores.
-- La consola no accede a repositorios ni contiene reglas, validaciones de negocio o permisos.
+- Los menús llaman a servicios. Las reglas y los permisos viven en el núcleo. Durante el arranque, `DatosDemo` recibe puertos de repositorio para cargar los datos ficticios.
 - No crear clases, interfaces ni paquetes vacíos o sin necesidad.
 - No añadir requisitos ajenos al enunciado ni dependencias sin acuerdo del equipo.
 - No inventar resultados: informar comandos ejecutados y su salida real.

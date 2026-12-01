@@ -44,9 +44,9 @@ Si PowerShell bloquea el script: `Set-ExecutionPolicy -Scope Process Bypass` (so
 
 En IntelliJ: *File → Project Structure → SDK → 21*.
 
-## 5. Antes de programar
+## 5. Preparar la sustentación
 
-Lee [CONTRIBUTING.md](../CONTRIBUTING.md) y la [propuesta de diseño](diseno-minimo.md). El código de negocio empieza cuando ambos acuerden el diseño de detalle.
+Ejecuta la [demostración por consola](../README.md#demostración-por-consola) y sigue una aprobación desde el menú hasta el historial con la [guía de lectura](diseno-minimo.md#10-verificación-y-lectura-del-código). Los acuerdos de revisión están en [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Comprobación
 
