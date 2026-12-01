@@ -1,51 +1,51 @@
 # UniReserva
 
-Prototipo académico de gestión de recursos y reservas universitarias (Arquitectura de Software Empresarial).
-
-Aplicación **Java 21 de consola**, sin frameworks ni base de datos. Los datos vivirán en memoria y se perderán al cerrar el programa.
-
-**Estado: base técnica.** El menú solo permite salir. No hay funcionalidades de negocio.
-
-| Integrante | Área |
-|---|---|
-| Mateo Avellaneda | Arquitectura, contratos, reservas, historial, reportes e integración |
-| Nicolain de Castro | Datos (ER), usuarios, recursos, consola, notificaciones, patrones y TOGAF |
+Prototipo de consola para administrar recursos universitarios, solicitar reservas, decidir su aprobación y consultar su uso. Ejecuta Java 21 en un solo proceso y conserva los datos en memoria hasta salir.
 
 ## Ejecutar
 
-Requisitos: Git y JDK 21. Maven no se instala: `mvnw` lo descarga la primera vez (necesita internet).
-
-Windows (PowerShell), desde la raíz del repositorio:
+Desde la raíz del repositorio, con JDK 21 activo, ejecuta en PowerShell los siguientes comandos. El Wrapper descarga Maven y los artefactos de compilación en el primer uso.
 
 ```powershell
-.\mvnw.cmd verify                                  # compila, prueba y empaqueta
-java -jar target\unireserva-0.1.0-SNAPSHOT.jar     # menú; escribe 0 para salir
+.\mvnw.cmd verify
+java -jar target\unireserva-0.1.0-SNAPSHOT.jar
 ```
 
-Linux o macOS:
+En Linux o macOS usa `./mvnw verify` y `java -jar target/unireserva-0.1.0-SNAPSHOT.jar`. Si el Wrapper selecciona otra versión de Java en Windows, consulta la [guía de incorporación](docs/incorporacion.md).
+
+## Demostración por consola
+
+Al iniciar, escribe el ID del actor. El menú principal ofrece usuarios y recursos (1), reservas y reportes (2), cambiar de usuario (3) y salir (0). En los submenús, 0 vuelve al principal. Cambia de actor dentro de la misma ejecución para conservar las solicitudes.
+
+| ID inicial | Actor | Operaciones para demostrar |
+|---|---|---|
+| 1 | Ana, administradora | Registra usuarios y recursos, asigna roles, modifica recursos y cambia su disponibilidad. |
+| 2 | Raul, responsable | Aprueba, rechaza y finaliza. Consulta reservas, historial y los cuatro reportes. |
+| 3 y 4 | Sofia y Lucas, solicitantes | Crean solicitudes, consultan las propias, cancelan y ven sus avisos. |
+
+Para reproducir la demostración completa desde una sesión nueva del JAR, ejecuta uno de estos comandos. La [entrada de la demostración](docs/demo/entrada.txt) contiene una respuesta por línea.
+
+```powershell
+Get-Content docs/demo/entrada.txt | java -jar target/unireserva-0.1.0-SNAPSHOT.jar
+```
 
 ```bash
-./mvnw verify
-java -jar target/unireserva-0.1.0-SNAPSHOT.jar
+java -jar target/unireserva-0.1.0-SNAPSHOT.jar < docs/demo/entrada.txt
 ```
 
-Si `.\mvnw.cmd -v` no muestra Java 21, ver la [guía de incorporación](docs/incorporacion.md).
+| Líneas de entrada | Qué mostrar |
+|---|---|
+| 1–30 | Ana registra a Lina (ID 5), le asigna el rol solicitante y registra la sala 6. La modifica, la inactiva y comprueba la lista de disponibles antes y después de reactivarla. |
+| 31–67 | Sofia prueba una fecha final anterior al inicio, un recurso en mantenimiento y una aprobación sin permiso. Crea tres solicitudes de Sala Taller (08–10, 09–11, 10–12) y una tutoría en Sala 101. |
+| 68–81 | Lucas comprueba que su lista está vacía, intenta consultar reservas e historial ajenos y crea su seminario. |
+| 82–103 | Raul aprueba la primera solicitud. El cruce impide aprobar la segunda, que sigue pendiente. Aprueba la consecutiva, rechaza expresamente la segunda, finaliza la primera y consulta historial y filtros. |
+| 104–112 | Sofia cancela la tutoría y consulta los avisos de aprobación, rechazo y cancelación. |
+| 113–122 | Raul intenta reaprobar la tutoría cancelada, lista las cinco reservas y abre los reportes. Queda una en cada estado. Sofia suma cuatro solicitudes y Lucas una. Sala Taller tiene tres solicitudes y dos horas de utilización. |
 
-## Estructura
+## Código y pruebas
 
-```text
-.github/workflows/ci.yml        Integración continua
-.mvn/, mvnw, mvnw.cmd           Maven Wrapper
-src/main/java/com/unireserva/
-  Main.java                     Arranque y composición de objetos
-  domain/                       Entidades, estados y reglas propias
-  application/                  Puertos de repositorio, Observer y control de acceso
-  consola/                      Menú (adaptador de entrada)
-src/test/java/                  Pruebas JUnit
-docs/diseno-minimo.md           Propuesta de diseño, encargos y matriz de cumplimiento
-docs/incorporacion.md           Preparar el equipo
-scripts/usar-jdk21.ps1          Activar JDK 21 en una terminal
-pom.xml                         Compilación; única dependencia: JUnit (pruebas)
-```
+`Main.armar` conecta los menús con servicios de `application` y repositorios en `infrastructure/memoria`. Las entidades y las reglas de fechas y transiciones están en `domain`. Las pruebas de JUnit están en `src/test/java`. El recorrido para explicar una aprobación y repartir la sustentación entre Mateo Avellaneda y Nicolain de Castro se encuentra en el [diseño mínimo, sección 10](docs/diseno-minimo.md#10-verificación-y-lectura-del-código).
 
-Colaboración: [CONTRIBUTING.md](CONTRIBUTING.md) · Asistentes de IA: [AGENTS.md](AGENTS.md)
+La versión integrada en `main` (`8821e23`) pasó 53 pruebas con cero fallos, errores y omitidas. La demostración local reprodujo los diez casos del enunciado. [Compilación, pruebas y arranque del JAR en GitHub Actions](https://github.com/popperbin/unireserva/actions/runs/46664899292)
+
+[Cómo colaborar](CONTRIBUTING.md) · [Instrucciones para asistentes](AGENTS.md)
