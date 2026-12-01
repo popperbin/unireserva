@@ -17,6 +17,7 @@ import com.unireserva.application.ReporteConsultas;
 import com.unireserva.application.ReservaConsultas;
 import com.unireserva.application.ReservaFacade;
 import com.unireserva.application.ReservaRepository;
+import com.unireserva.application.Transaccion;
 import com.unireserva.application.UsuarioComandos;
 import com.unireserva.application.UsuarioConsultas;
 import com.unireserva.application.UsuarioRepository;
@@ -30,6 +31,14 @@ import com.unireserva.infrastructure.memoria.NotificacionRepositoryEnMemoria;
 import com.unireserva.infrastructure.memoria.RecursoRepositoryEnMemoria;
 import com.unireserva.infrastructure.memoria.ReservaRepositoryEnMemoria;
 import com.unireserva.infrastructure.memoria.UsuarioRepositoryEnMemoria;
+import com.unireserva.infrastructure.postgresql.ConexionPostgres;
+import com.unireserva.infrastructure.postgresql.ConfiguracionPostgres;
+import com.unireserva.infrastructure.postgresql.InicializadorEsquemaPostgres;
+import com.unireserva.infrastructure.postgresql.NotificacionRepositoryPostgres;
+import com.unireserva.infrastructure.postgresql.RecursoRepositoryPostgres;
+import com.unireserva.infrastructure.postgresql.ReservaRepositoryPostgres;
+import com.unireserva.infrastructure.postgresql.TransaccionPostgres;
+import com.unireserva.infrastructure.postgresql.UsuarioRepositoryPostgres;
 
 /** Punto de entrada. */
 public class Main {
@@ -39,21 +48,48 @@ public class Main {
 	}
 
 	/**
-	 * Raiz de composicion (DI): el unico lugar que crea los objetos y entrega a cada uno sus
-	 * dependencias por constructor. Las pruebas de consola la reutilizan para probar el armado real.
+	 * Raiz de composicion productiva con PostgreSQL: inicializa el esquema y los datos de
+	 * demostracion sin respaldo silencioso en memoria ante errores de conexion.
 	 */
 	public static MenuConsola armar(BufferedReader teclado, PrintStream salida) {
-		UsuarioRepository usuarios = new UsuarioRepositoryEnMemoria();
-		RecursoRepository recursos = new RecursoRepositoryEnMemoria();
-		ReservaRepository reservas = new ReservaRepositoryEnMemoria();
-		NotificacionRepository notificaciones = new NotificacionRepositoryEnMemoria();
-		String bienvenida = DatosDemo.cargar(usuarios, recursos);
+		return armarPostgres(teclado, salida, ConfiguracionPostgres.desdeEntorno());
+	}
+
+	public static MenuConsola armarPostgres(BufferedReader teclado, PrintStream salida,
+			ConfiguracionPostgres configuracion) {
+		ConexionPostgres conexion = new ConexionPostgres(configuracion);
+		new InicializadorEsquemaPostgres(conexion).inicializar();
+
+		UsuarioRepository usuarios = new UsuarioRepositoryPostgres(conexion);
+		RecursoRepository recursos = new RecursoRepositoryPostgres(conexion);
+		ReservaRepository reservas = new ReservaRepositoryPostgres(conexion);
+		NotificacionRepository notificaciones = new NotificacionRepositoryPostgres(conexion);
+		Transaccion transaccion = new TransaccionPostgres(conexion);
+
+		return armarCon(teclado, salida, usuarios, recursos, reservas, notificaciones, transaccion);
+	}
+
+	/** Armado en memoria reservado exclusivamente para pruebas rapidas sin base de datos. */
+	public static MenuConsola armarEnMemoria(BufferedReader teclado, PrintStream salida) {
+		return armarCon(teclado, salida,
+				new UsuarioRepositoryEnMemoria(),
+				new RecursoRepositoryEnMemoria(),
+				new ReservaRepositoryEnMemoria(),
+				new NotificacionRepositoryEnMemoria(),
+				Transaccion.sinTransaccion());
+	}
+
+	public static MenuConsola armarCon(BufferedReader teclado, PrintStream salida,
+			UsuarioRepository usuarios, RecursoRepository recursos,
+			ReservaRepository reservas, NotificacionRepository notificaciones,
+			Transaccion transaccion) {
+		String bienvenida = transaccion.ejecutar(() -> DatosDemo.cargar(usuarios, recursos));
 
 		ControlAcceso acceso = new ControlAcceso(usuarios);
 		PublicadorReserva publicador = new PublicadorReserva(new RegistroHistorial(reservas));
 		publicador.suscribir(new NotificadorReserva(notificaciones));
 		ReservaFacade facade = new ReservaFacade(acceso, recursos, reservas,
-				new ValidadorDisponibilidad(reservas), publicador);
+				new ValidadorDisponibilidad(reservas), publicador, transaccion);
 
 		Entrada entrada = new Entrada(teclado, salida);
 		MenuAdministracion administracion = new MenuAdministracion(entrada,
