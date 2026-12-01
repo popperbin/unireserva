@@ -12,6 +12,24 @@ jobs:
   verificar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: unireserva
+          POSTGRES_USER: unireserva
+          POSTGRES_PASSWORD: unireserva_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U unireserva -d unireserva"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      UNIRESERVA_DB_URL: jdbc:postgresql://localhost:5432/unireserva
+      UNIRESERVA_DB_USER: unireserva
+      UNIRESERVA_DB_PASSWORD: unireserva_ci_password
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -19,9 +37,9 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Compilar y probar
+      - name: Compilar, probar e integrar con PostgreSQL
         run: ./mvnw -B verify
-      # Arranca el JAR real, elige "0. Salir" y exige el mensaje de despedida.
+      # Arranca el JAR real contra PostgreSQL, elige "0. Salir" y exige el mensaje de despedida.
       - name: Arrancar la consola
         run: echo 0 | timeout 60 java -jar target/unireserva-*.jar | tee consola.log && grep -q "Hasta luego" consola.log
         shell: bash
