@@ -1,6 +1,6 @@
 # UniReserva: mínimo académico completo
 
-**Equipo: Mateo Avellaneda y Nicolain de Castro. Diseño ratificado** (documento maestro v0.6). **Etapa 1: contratos y dominio en código; servicios, repositorios en memoria y menús pendientes.** Entrega: 2 de diciembre de 2026. Actualizado el 27 de noviembre de 2026. Preparado con asistencia de Claude Code.
+**Equipo: Mateo Avellaneda y Nicolain de Castro. Diseño ratificado** (documento maestro v0.6). **Cierre al 1/12/2026: prototipo funcional integrado en main (8821e23).** Entrega: 2 de diciembre de 2026. Diseño original del 27 de noviembre de 2026; estado de cierre actualizado el 1 de diciembre de 2026. Preparado con asistencia de Claude Code.
 
 Fuente que manda: el enunciado del profesor (§).
 
@@ -22,9 +22,9 @@ Fuente que manda: el enunciado del profesor (§).
 
 **Consecuencia que hay que aceptar:** al cerrar el programa los datos desaparecen. La demostración se hace en una sola ejecución, con datos iniciales ficticios.
 
-## 2. Estado de la base técnica
+## 2. Estado integrado
 
-`main` contiene `Main`, un menú que solo permite salir, un `pom.xml` cuya única dependencia es JUnit y una CI sin servicios (PR #4, fusión `1143bf8`; #1–#3 cerrados sin fusionar). La etapa 1 añade los tipos de `domain`, los puertos de `application` y `ControlAcceso`, con sus pruebas.
+La base técnica del PR #4 (`1143bf8`) evolucionó mediante los PR #5–#10, ya integrados en `main` (`8821e23`). El código incluye el dominio, puertos, servicios, cuatro adaptadores en memoria, menús, datos de demostración y composición en `Main`. La CI del PR #10 registró 53 pruebas exitosas; el árbol del commit probado `53c9462` no difiere en archivos del merge `8821e23`. El informe final v1.0 contiene la comprobación funcional de las diez pruebas obligatorias.
 
 ## 3. Estructura mínima
 
@@ -45,7 +45,7 @@ com.unireserva
     observer                ObservadorReserva, CambioEstado, PublicadorReserva,
                             RegistroHistorial, NotificadorReserva
   infrastructure/memoria/   los 4 repositorios en memoria
-  consola/                  MenuConsola (ya existe), MenuAdministracion, MenuReservas,
+  consola/                  MenuConsola, MenuAdministracion, MenuReservas,
                             Entrada, DatosDemo
 ```
 
@@ -199,7 +199,7 @@ Cada repositorio en memoria tiene un `Map<Long, Entidad>` (`LinkedHashMap`) y un
 - `listar` devuelve una copia (`List.copyOf`).
 - Los filtros y reportes recorren las listas en los servicios de consulta.
 - Integridad que antes daría una base: los servicios comprueban que usuario y recurso existen; nada se borra.
-- Sin transacciones: se valida **todo** antes de guardar. Después, guardar en memoria y avisar a los observadores no tiene fallos externos.
+- Sin transacciones: se valida **todo** antes de guardar. Después se guarda en memoria y se publica a los observadores; una excepción durante la publicación podría dejar el estado guardado sin completar las reacciones. No hay rollback.
 - Sin concurrencia: un proceso, un hilo, una persona en la consola. Si hubiera varios usuarios simultáneos habría que revisar esta decisión.
 - `DatosDemo` crea un administrador, un responsable, dos solicitantes y algunos recursos ficticios.
 
@@ -273,7 +273,9 @@ Ambos se estudiaron en el curso (§9.4), según el docente.
 
 Se descarta Adapter: sin servicio externo no hay interfaz incompatible que adaptar.
 
-## 7. Encargos y plan para dos
+## 7. Encargos y plan histórico para dos
+
+Esta sección conserva la planificación original, no representa una lista de trabajo vigente.
 
 Distribución del documento maestro, aceptada por Nicolain (D12). Incluye lo que aquel no asignaba: `ControlAcceso`, publicador, ADR de persistencia, decisiones y calidad.
 
@@ -319,7 +321,7 @@ Reglas para no estorbarse:
 
 ## 8. Matriz de cumplimiento
 
-Todo está **pendiente**: la matriz dice cómo se cumplirá, no que se cumpla.
+Matriz histórica de trazabilidad: las columnas describen la evidencia prevista en el diseño original. El estado de cierre y sus límites se documentan en la sección 11; no debe interpretarse esta tabla como una lista de pendientes.
 
 | § | Requisito | Cómo y evidencia prevista | Dueño |
 |---|---|---|---|
@@ -386,9 +388,9 @@ Cada prueba se registra con identificador, funcionalidad, entrada, resultado esp
 
 Decisiones arquitectónicas: hexagonal; persistencia en memoria tras Repository; separar comandos y consultas. Decisiones de diseño: `record` inmutables; transiciones dentro de `EstadoReserva`; intervalo semiabierto.
 
-## 10. Verificación de los contratos
+## 10. Verificación histórica de los contratos (etapa 1)
 
-Los tipos de la sección 3, salvo los servicios, están en `src/main/java` desde la etapa 1.
+En la etapa 1, los tipos de la sección 3, salvo los servicios, se incorporaron a `src/main/java`. Los servicios se integraron posteriormente.
 
 | Comprobación | Resultado |
 |---|---|
@@ -397,4 +399,22 @@ Los tipos de la sección 3, salvo los servicios, están en `src/main/java` desde
 | `ControlAccesoTests` | Rol permitido, solicitante que aprueba (P08), usuario inexistente o inactivo |
 | Dependencias entre paquetes (`jdeps`) | Solo `application → domain` |
 
-Las pruebas P04, P06 y P08 cubren aquí la regla de dominio; su versión completa, a través de la fachada, llega con los servicios. Ninguna otra prueba P o EX se ha ejecutado.
+Las pruebas P04, P06 y P08 cubren aquí la regla de dominio; su versión completa, a través de la fachada, llega con los servicios. En ese momento no se habían ejecutado las demás pruebas P o EX. Ver la sección 11 para el cierre.
+
+
+## 11. Cierre y auditoría documental (1/12/2026)
+
+Referencia técnica: [main 8821e23](https://github.com/popperbin/unireserva/commit/8821e2335827a24ad5568d74a26e2643f84e8eca). Se contrastaron el enunciado de 17 páginas, el informe v1.0 de 20 páginas y el repositorio. El informe es el documento académico principal; este archivo conserva el diseño y la trazabilidad de requisitos.
+
+| Bloque | Estado de cierre | Evidencia |
+|---|---|---|
+| §4–6 funcionalidades, entidades y reglas | Integrado; aceptación documentada | Informe §§5–6 y 17; código en domain, application y consola |
+| §7–9 arquitectura, persistencia, patrones | Integrado; revisión focal del código | Main.armar, ReservaFacade, ReservaConsultas, ReporteConsultas, PublicadorReserva, ValidadorDisponibilidad; informe §§7–10 |
+| §10 calidad | Documentado | Informe §11: autorización, trazabilidad, mantenibilidad, testeabilidad |
+| §11 modelos y ADR | Documentado | Informe §§9, 12–15: C4, 4+1, UML/ER, tres ADR; componentes reutilizados en C4/UML |
+| §12–13 empresa y TOGAF | Documentado | Informe §16: tres indicadores, cuatro brechas y cuatro fases |
+| §16 pruebas | CI comprobada, aceptación documentada | [CI](https://github.com/popperbin/unireserva/actions/runs/46034241029), 53/53, cero fallos/errores/omitidas; informe §17, P01–P10 aprobadas |
+| §17 entregables | Informe y evidencias existentes; README actualizado en rama documental | Informe v1.0; README; [anexos](https://drive.google.com/file/d/16thIIWbJS__uiZFjrKrro6U1_DGED4FG/view) |
+| §17.4 sustentación | Pendiente de realizar por ambos estudiantes | [Guía](https://docs.google.com/document/d/1Wjg1M7iKvyFrNEzFsy0mbNXytvxEFhW8u9Dbt6SIZ7A/edit) |
+
+La CI del 27/11/2026 corresponde a 53c9462; se confirmó la ausencia de diferencias de archivos con 8821e23. No se ejecutó nuevamente Maven en la auditoría documental actual. La ejecución manual de las diez pruebas sobre el JAR de main se documenta en el informe anterior, no se reprodujo en esta sesión. Se inspeccionaron visualmente las páginas 8 y 19 del informe; queda revisar la legibilidad de las figuras a tamaño final, comprobar acceso a los anexos desde las cuentas de ambos estudiantes y ensayar la demostración. D9 conserva la fecha de entrega indicada en la planificación (2/12/2026); confirmar con el docente. No se modifica código funcional ni se exige infraestructura adicional.
