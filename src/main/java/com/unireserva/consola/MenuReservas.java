@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.unireserva.application.PersistenciaException;
 import com.unireserva.application.ReporteConsultas;
 import com.unireserva.application.ReservaConsultas;
 import com.unireserva.application.ReservaFacade;
@@ -51,7 +52,7 @@ public class MenuReservas {
 				return;
 			try {
 				atender(actor, opcion);
-			} catch (ReglaNegocioException | AccesoDenegadoException e) {
+			} catch (ReglaNegocioException | AccesoDenegadoException | PersistenciaException e) {
 				entrada.mostrar("Error: " + e.getMessage());
 			}
 		}

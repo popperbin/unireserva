@@ -12,6 +12,15 @@ import java.io.StringReader;
 import org.junit.jupiter.api.Test;
 
 import com.unireserva.Main;
+import com.unireserva.application.PersistenciaException;
+import com.unireserva.application.RecursoRepository;
+import com.unireserva.application.Transaccion;
+import com.unireserva.application.UsuarioRepository;
+import com.unireserva.domain.Recurso;
+import com.unireserva.infrastructure.memoria.NotificacionRepositoryEnMemoria;
+import com.unireserva.infrastructure.memoria.RecursoRepositoryEnMemoria;
+import com.unireserva.infrastructure.memoria.ReservaRepositoryEnMemoria;
+import com.unireserva.infrastructure.memoria.UsuarioRepositoryEnMemoria;
 
 /** Prueba la consola con el armado en memoria y los datos de demostracion. */
 class MenuConsolaTests {
@@ -120,6 +129,43 @@ class MenuConsolaTests {
 
 		assertTrue(salida.contains("-- Recursos mas solicitados --"));
 		assertTrue(salida.contains("Sala 101: 0.0 h"));
+	}
+
+	@Test
+	void renombrarRecursoDemoNoLoRecreaAlVolverACargar() {
+		UsuarioRepository usuarios = new UsuarioRepositoryEnMemoria();
+		RecursoRepository recursos = new RecursoRepositoryEnMemoria();
+		DatosDemo.cargar(usuarios, recursos);
+
+		Recurso original = recursos.buscarPorId(1L).orElseThrow();
+		recursos.guardar(new Recurso(original.id(), "Sala 101 Renovada", original.tipo(),
+				original.descripcion(), original.ubicacion(), original.estado()));
+
+		DatosDemo.cargar(usuarios, recursos);
+
+		assertEquals(5, recursos.listar().size());
+		assertEquals("Sala 101 Renovada", recursos.buscarPorId(1L).orElseThrow().nombre());
+	}
+
+	@Test
+	void capturaErrorDePersistenciaEnConsolaSinAbortar() throws IOException {
+		UsuarioRepository usuarios = new UsuarioRepositoryEnMemoria();
+		RecursoRepository recursos = new RecursoRepositoryEnMemoria() {
+			@Override
+			public Recurso guardar(Recurso r) {
+				if (super.listar().size() >= 5)
+					throw new PersistenciaException("Fallo simulado de base de datos");
+				return super.guardar(r);
+			}
+		};
+		ByteArrayOutputStream salida = new ByteArrayOutputStream();
+		Main.armarCon(new BufferedReader(new StringReader("1\n1\n4\nNueva\n1\nDesc\nUbic\n0\n0\n")),
+				new PrintStream(salida), usuarios, recursos, new ReservaRepositoryEnMemoria(),
+				new NotificacionRepositoryEnMemoria(), Transaccion.sinTransaccion()).ejecutar();
+
+		String texto = salida.toString();
+		assertTrue(texto.contains("Error: Fallo simulado de base de datos"));
+		assertTrue(texto.contains("Hasta luego."));
 	}
 
 	private static long veces(String salida, String texto) {

@@ -18,20 +18,26 @@ Aplicación **Java 21 de consola** con arquitectura hexagonal simplificada, pers
 ## Configuración de PostgreSQL desde cero
 
 1. Instala PostgreSQL (por ejemplo en Windows con el instalador oficial o `winget install PostgreSQL.PostgreSQL`) y asegúrate de que el servicio esté iniciado.
-2. Crea el usuario y la base de datos `unireserva` con `psql` (conectado como `postgres`):
+2. Crea **dos bases de datos y dos usuarios separados** con `psql` (conectado como `postgres`). Usa `unireserva` para la aplicación y `unireserva_test` para las pruebas de integración.
 
 ```sql
 CREATE USER unireserva WITH PASSWORD 'tu_clave_local';
+CREATE USER unireserva_test WITH PASSWORD 'tu_clave_local_de_pruebas';
 CREATE DATABASE unireserva OWNER unireserva;
+CREATE DATABASE unireserva_test OWNER unireserva_test;
+REVOKE CONNECT ON DATABASE unireserva FROM PUBLIC;
+REVOKE CONNECT ON DATABASE unireserva_test FROM PUBLIC;
 ```
 
-3. *(Opcional)* Aplica manualmente el script del esquema para verificarlo desde `psql`:
+> `PersistenciaPostgresIT` exige las tres variables `UNIRESERVA_TEST_DB_*`. Antes de inicializar el esquema o ejecutar `TRUNCATE TABLE`, verifica en la misma conexión que tanto la base como el usuario sean `unireserva_test` y que difieran de la configuración operativa. La limpieza se limita a las cinco tablas del esquema `public`.
+
+3. *(Opcional)* Aplica manualmente el script del esquema sobre `unireserva` para verificarlo desde `psql`:
 
 ```powershell
 psql -h localhost -p 5432 -U unireserva -d unireserva -f src\main\resources\sql\schema.sql
 ```
 
-> Al arrancar la aplicación (`Main`), `InicializadorEsquemaPostgres` ejecuta [`src/main/resources/sql/schema.sql`](src/main/resources/sql/schema.sql) de forma idempotente (`CREATE TABLE IF NOT EXISTS`), y `DatosDemo` carga los usuarios y recursos iniciales solo si no existen previamente.
+> Al arrancar la aplicación (`Main`), `InicializadorEsquemaPostgres` ejecuta [`src/main/resources/sql/schema.sql`](src/main/resources/sql/schema.sql) de forma idempotente (`CREATE TABLE IF NOT EXISTS`), y `DatosDemo` siembra los usuarios y recursos iniciales solo cuando las tablas están vacías (modificar o renombrar un recurso no recrea los datos originales al reiniciar).
 
 4. Configura las variables de entorno de conexión (toma como referencia [`.env.example`](.env.example); **no guardes contraseñas reales en el repositorio**):
 
@@ -41,6 +47,10 @@ Windows (PowerShell):
 $env:UNIRESERVA_DB_URL = "jdbc:postgresql://localhost:5432/unireserva"
 $env:UNIRESERVA_DB_USER = "unireserva"
 $env:UNIRESERVA_DB_PASSWORD = "tu_clave_local"
+
+$env:UNIRESERVA_TEST_DB_URL = "jdbc:postgresql://localhost:5432/unireserva_test"
+$env:UNIRESERVA_TEST_DB_USER = "unireserva_test"
+$env:UNIRESERVA_TEST_DB_PASSWORD = "tu_clave_local_de_pruebas"
 ```
 
 Linux o macOS:
@@ -49,6 +59,10 @@ Linux o macOS:
 export UNIRESERVA_DB_URL="jdbc:postgresql://localhost:5432/unireserva"
 export UNIRESERVA_DB_USER="unireserva"
 export UNIRESERVA_DB_PASSWORD="tu_clave_local"
+
+export UNIRESERVA_TEST_DB_URL="jdbc:postgresql://localhost:5432/unireserva_test"
+export UNIRESERVA_TEST_DB_USER="unireserva_test"
+export UNIRESERVA_TEST_DB_PASSWORD="tu_clave_local_de_pruebas"
 ```
 
 ## Compilar, probar y ejecutar
@@ -57,8 +71,8 @@ Windows (PowerShell), desde la raíz del repositorio:
 
 ```powershell
 .\mvnw.cmd test                                     # pruebas unitarias (adaptadores en memoria)
-.\mvnw.cmd verify                                   # pruebas unitarias + integracion real con PostgreSQL + JAR
-java -jar target\unireserva-0.1.0-SNAPSHOT.jar      # ejecuta la aplicacion contra PostgreSQL
+.\mvnw.cmd verify                                   # pruebas unitarias + integracion en unireserva_test + JAR
+java -jar target\unireserva-0.1.0-SNAPSHOT.jar      # ejecuta la aplicacion contra unireserva (operativa)
 ```
 
 Linux o macOS:
@@ -74,17 +88,17 @@ Si `.\mvnw.cmd -v` no muestra Java 21, ver la [guía de incorporación](docs/inc
 ## Estructura
 
 ```text
-.github/workflows/ci.yml                  CI con contenedor PostgreSQL real
-.env.example                              Variables de entorno de ejemplo (sin secretos)
+.github/workflows/ci.yml                  CI con PostgreSQL 17 (base operativa y base de pruebas separadas)
+.env.example                              Variables de entorno de ejemplo (operativa y pruebas, sin secretos)
 src/main/resources/sql/schema.sql         Esquema relacional (5 tablas, FK, CHECK, indices y GiST)
 src/main/java/com/unireserva/
   Main.java                               Arranque y composicion de objetos con PostgreSQL
   domain/                                 Entidades inmutables, enums y reglas propias
-  application/                            Puertos (incl. Transaccion), comandos, consultas, Observer y Facade
+  application/                            Puertos (Transaccion), PersistenciaException, comandos, consultas, Observer y Facade
   infrastructure/
-    postgresql/                           Adaptadores JDBC, transacciones e inicializador de esquema
+    postgresql/                           Adaptadores JDBC, configuracion separada, transacciones e inicializador
     memoria/                              Adaptadores en memoria reservados para pruebas unitarias
-  consola/                                Menus de consola e inicializacion idempotente de demo
+  consola/                                Menus de consola (manejo seguro de errores) e inicializacion demo
 src/test/java/                            Pruebas unitarias (*Tests) y de integracion PostgreSQL (*IT)
 ```
 

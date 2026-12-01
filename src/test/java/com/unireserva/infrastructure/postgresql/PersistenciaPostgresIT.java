@@ -9,6 +9,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.io.StringReader;
+import java.sql.ResultSet;
 import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -55,7 +56,7 @@ class PersistenciaPostgresIT {
 
 	private static final LocalDateTime BASE = LocalDateTime.of(2026, 12, 2, 8, 0);
 
-	private final ConfiguracionPostgres config = ConfiguracionPostgres.desdeEntorno();
+	private final ConfiguracionPostgres config = ConfiguracionPostgres.desdeEntornoPruebas();
 	private final ConexionPostgres conexion = new ConexionPostgres(config);
 	private final UsuarioRepository usuarios = new UsuarioRepositoryPostgres(conexion);
 	private final RecursoRepository recursos = new RecursoRepositoryPostgres(conexion);
@@ -65,14 +66,20 @@ class PersistenciaPostgresIT {
 
 	@BeforeEach
 	void limpiarEsquema() {
-		new InicializadorEsquemaPostgres(conexion).inicializar();
-		conexion.usarConexion(conn -> {
+		ConfiguracionPostgres operativa = ConfiguracionPostgres.desdeEntorno();
+		transaccion.ejecutar(() -> conexion.usarConexion(conn -> {
 			try (Statement st = conn.createStatement()) {
-				st.execute("TRUNCATE TABLE notificacion, historial_reserva, reserva, recurso, usuario "
-						+ "RESTART IDENTITY CASCADE");
+				try (ResultSet rs = st.executeQuery("SELECT current_database(), session_user, current_user")) {
+					if (!rs.next() || !rs.getString(2).equals(rs.getString(3)))
+						throw new IllegalStateException("No se pudo verificar la conexion de pruebas.");
+					ConfiguracionPostgres.validarBaseDePruebas(rs.getString(1), rs.getString(2), operativa);
+				}
+				new InicializadorEsquemaPostgres(conexion).inicializar();
+				st.execute("TRUNCATE TABLE public.notificacion, public.historial_reserva, public.reserva, "
+						+ "public.recurso, public.usuario RESTART IDENTITY");
 			}
 			return null;
-		});
+		}));
 	}
 
 	@Test
@@ -248,6 +255,72 @@ class PersistenciaPostgresIT {
 		// ON DELETE RESTRICT impide borrar un usuario con reservas asociadas.
 		assertThrows(ReglaNegocioException.class, () -> conexion.actualizar("DELETE FROM usuario WHERE id = ?",
 				ps -> ps.setLong(1, solId)));
+	}
+
+	@Test
+	void renombrarRecursoDeDemostracionNoLoRecreaAlReiniciar() throws IOException {
+		// Primera ejecucion siembra los 5 recursos demo; luego el admin (1) renombra el recurso 1.
+		String sesion1 = ejecutarConsola("""
+				1
+				1
+				5
+				1
+				Sala 101 Renovada
+				1
+				40 puestos
+				Bloque A
+				0
+				0
+				""");
+		assertTrue(sesion1.contains("Recurso modificado."));
+
+		// Reinicio: consultar recursos no debe recrear "Sala 101".
+		String sesion2 = ejecutarConsola("""
+				1
+				1
+				7
+				0
+				0
+				""");
+		assertTrue(sesion2.contains("1. Sala 101 Renovada"));
+		assertEquals(5, recursos.listar().size());
+	}
+
+	@Test
+	void gestionaErroresDeLongitudEnConsolaSinTerminarLaAplicacion() throws IOException {
+		String nombreLargo = "A".repeat(200);
+		String motivoLargo = "M".repeat(600);
+		String salida = ejecutarConsola("""
+				1
+				1
+				1
+				%s
+				largo@unireserva.edu
+				2
+				0
+				3
+				3
+				2
+				1
+				1
+				2026-12-04 08:00
+				2026-12-04 10:00
+				%s
+				1
+				1
+				2026-12-04 08:00
+				2026-12-04 10:00
+				Reserva valida tras error
+				0
+				0
+				""".formatted(nombreLargo, motivoLargo));
+
+		String error = "Error: El texto ingresado supera la longitud maxima permitida";
+		assertEquals(2, salida.split(error, -1).length - 1);
+		assertTrue(salida.contains(" (PENDIENTE)"));
+		assertEquals(4, usuarios.listar().size());
+		assertEquals(1, reservas.listar().size());
+		assertTrue(salida.contains("Hasta luego."));
 	}
 
 	@Test

@@ -176,6 +176,8 @@ public class ConexionPostgres {
 			return new ReglaNegocioException("Registro duplicado: ya existe un valor unico equivalente");
 		if ("23503".equals(estado) || "23001".equals(estado))
 			return new ReglaNegocioException("Referencia invalida: el registro relacionado no existe o esta en uso");
+		if ("22001".equals(estado))
+			return new ReglaNegocioException("El texto ingresado supera la longitud maxima permitida");
 		if ("23514".equals(estado))
 			return new ReglaNegocioException("Los datos incumplen una restriccion de integridad");
 		return new PersistenciaException("Error de persistencia en PostgreSQL: " + e.getMessage(), e);
