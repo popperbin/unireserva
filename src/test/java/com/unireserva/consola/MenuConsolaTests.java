@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import com.unireserva.Main;
 
-/** Prueba la consola con el armado real de Main y los datos de demostracion. */
+/** Prueba la consola con el armado en memoria y los datos de demostracion. */
 class MenuConsolaTests {
 
 	// Ids de DatosDemo: 1 administradora, 2 responsable, 3 y 4 solicitantes; recurso 1 Sala 101, 5 en mantenimiento.
@@ -128,7 +128,7 @@ class MenuConsolaTests {
 
 	private static String ejecutarCon(String teclado) throws IOException {
 		ByteArrayOutputStream salida = new ByteArrayOutputStream();
-		Main.armar(new BufferedReader(new StringReader(teclado)), new PrintStream(salida)).ejecutar();
+		Main.armarEnMemoria(new BufferedReader(new StringReader(teclado)), new PrintStream(salida)).ejecutar();
 		return salida.toString();
 	}
 }
