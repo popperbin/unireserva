@@ -24,7 +24,7 @@ Fuente que manda: el enunciado del profesor (§).
 
 ## 2. Estado integrado
 
-La base técnica del PR #4 (`1143bf8`) evolucionó mediante los PR #5–#10, ya integrados en `main` (`8821e23`). El código incluye el dominio, puertos, servicios, cuatro adaptadores en memoria, menús, datos de demostración y composición en `Main`. La CI del PR #10 registró 53 pruebas exitosas; el árbol del commit probado `53c9462` no difiere en archivos del merge `8821e23`. El informe final v1.0 contiene la comprobación funcional de las diez pruebas obligatorias.
+La base técnica del PR #4 (`1143bf8`) evolucionó mediante los PR #5–#10, ya integrados en `main` (`8821e23`). El código incluye el dominio, puertos, servicios, cuatro adaptadores en memoria, menús, datos de demostración y composición en `Main`. La CI del PR #10 registró 53 pruebas exitosas; `d8f44a8` (merge de prueba del PR #10, head `53c9462`) y `8821e23` tienen el mismo árbol Git. El informe final v1.0 contiene la comprobación funcional de las diez pruebas obligatorias.
 
 ## 3. Estructura mínima
 
@@ -417,4 +417,8 @@ Referencia técnica: [main 8821e23](https://github.com/popperbin/unireserva/comm
 | §17 entregables | Informe y evidencias existentes; README actualizado en rama documental | Informe v1.0; README; [anexos](https://drive.google.com/file/d/16thIIWbJS__uiZFjrKrro6U1_DGED4FG/view) |
 | §17.4 sustentación | Pendiente de realizar por ambos estudiantes | [Guía](https://docs.google.com/document/d/1Wjg1M7iKvyFrNEzFsy0mbNXytvxEFhW8u9Dbt6SIZ7A/edit) |
 
-La CI del 27/11/2026 corresponde a 53c9462; se confirmó la ausencia de diferencias de archivos con 8821e23. No se ejecutó nuevamente Maven en la auditoría documental actual. La ejecución manual de las diez pruebas sobre el JAR de main se documenta en el informe anterior, no se reprodujo en esta sesión. Se inspeccionaron visualmente las páginas 8 y 19 del informe; queda revisar la legibilidad de las figuras a tamaño final, comprobar acceso a los anexos desde las cuentas de ambos estudiantes y ensayar la demostración. D9 conserva la fecha de entrega indicada en la planificación (2/12/2026); confirmar con el docente. No se modifica código funcional ni se exige infraestructura adicional.
+La CI del 27/11/2026 ejecutó el merge de prueba `d8f44a8` del PR #10 (head `53c9462`). El árbol Git `f0d6adda7a60868ccf7e7a4b10ef38b1038151b3` coincide exactamente con el de `main` (`8821e23`). El informe v1.0 y el anexo registran la ejecución manual del 1/12/2026 sobre el JAR de main. En la revisión documental del 2/12 se contrastaron los resultados P01–P10 y la transcripción del anexo con el informe. Los resultados corresponden a las ejecuciones registradas.
+
+La versión v1.0 de Library tiene 20 páginas y 18 apartados. Se revisaron sus figuras de arquitectura y capturas. El diagrama de componentes C4 de la p. 8 y las clases de aplicación de la p. 10 requieren ampliación para leer algunas etiquetas. En la sustentación se usan esquemas simplificados y las capturas E3–E4 como respaldo de la demostración.
+
+El paquete de Drive contiene figuras, capturas y registros técnicos. Se confirmó la lectura desde la cuenta conectada. Falta comprobar el acceso de Nicolain, realizar el ensayo y confirmar con el docente la fecha y el canal de entrega. D9 conserva la fecha planificada (2/12/2026).
