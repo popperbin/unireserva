@@ -4,6 +4,8 @@ Prototipo académico de gestión de recursos y reservas universitarias (Arquitec
 
 Aplicación **Java 21 de consola** con arquitectura hexagonal simplificada, persistencia relacional en **PostgreSQL mediante JDBC puro** (sin ORM ni frameworks de aplicación), CQRS básico, inyección por constructor y patrones GoF **Observer** y **Facade**.
 
+Incluye usuarios y roles, recursos, reservas, aprobación, rechazo, cancelación, finalización, control de disponibilidad y conflictos, historial, avisos y cuatro reportes. Los datos se conservan al cerrar la consola.
+
 | Integrante | Área |
 |---|---|
 | Mateo Avellaneda | Arquitectura, contratos, reservas, historial, reportes, auditoría y documentación |
@@ -18,7 +20,7 @@ Aplicación **Java 21 de consola** con arquitectura hexagonal simplificada, pers
 ## Configuración de PostgreSQL desde cero
 
 1. Instala PostgreSQL (por ejemplo en Windows con el instalador oficial o `winget install PostgreSQL.PostgreSQL`) y asegúrate de que el servicio esté iniciado.
-2. Crea **dos bases de datos y dos usuarios separados** con `psql` (conectado como `postgres`). Usa `unireserva` para la aplicación y `unireserva_test` para las pruebas de integración.
+2. Crea **dos bases de datos y dos usuarios separados** con `psql` (conectado como `postgres`). Usa `unireserva` para la aplicación y `unireserva_test` para las pruebas de integración. Si ya existen, utiliza la configuración de esas bases.
 
 ```sql
 CREATE USER unireserva WITH PASSWORD 'tu_clave_local';
@@ -84,6 +86,14 @@ java -jar target/unireserva-0.1.0-SNAPSHOT.jar
 ```
 
 Si `.\mvnw.cmd -v` no muestra Java 21, ver la [guía de incorporación](docs/incorporacion.md).
+
+## Demostración y verificación
+
+En una base recién inicializada, el usuario 1 es la administradora, el 2 es el responsable y los usuarios 3 y 4 son solicitantes. En el menú principal, 1 abre usuarios y recursos, 2 abre reservas y reportes, 3 cambia de usuario y 0 sale. Los servicios aplican los permisos del rol.
+
+Para demostrar los conflictos de horario, crea dos solicitudes pendientes y solapadas para el mismo recurso como solicitante. Cambia al responsable, aprueba la primera e intenta aprobar la segunda. Comprueba que la segunda permanece `PENDIENTE` y consulta el historial de la primera. Vuelve al solicitante para ver el aviso. Cierra el JAR, vuelve a iniciarlo con la misma configuración y consulta las reservas guardadas.
+
+La utilización se expresa en horas de reservas `FINALIZADAS`. El reporte de recursos más solicitados cuenta reservas de cualquier estado. El apartado 17 del informe académico documenta las diez pruebas de aceptación originales y `PersistenciaPostgresIT` verifica esos casos contra PostgreSQL.
 
 ## Estructura
 

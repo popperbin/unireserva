@@ -4,17 +4,17 @@ Proyecto académico de dos estudiantes: deben poder entender y defender cada lí
 
 ## Estado
 
-Diseño ratificado; etapa 1 (contratos y dominio) en curso. Seguir el reparto y las etapas de `docs/diseno-minimo.md` (sección 7). Las firmas de la sección 3 solo cambian si ambos integrantes lo acuerdan.
+El prototipo de consola incluye usuarios, recursos, reservas y reportes. La sección 7 de `docs/diseno-minimo.md` conserva la planificación original. Las firmas de la sección 3 solo cambian si ambos integrantes lo acuerdan.
 
 ## Stack acordado
 
-Java 21 puro, Maven Wrapper, JUnit, consola, hexagonal simplificada, persistencia simulada con `Map` y `List`, inyección por constructor, CQRS básico, GitHub Actions.
+Java 21, Maven Wrapper, JUnit, consola, arquitectura hexagonal simplificada, persistencia PostgreSQL con JDBC, inyección por constructor, CQRS básico y GitHub Actions. Los adaptadores en memoria se usan en las pruebas unitarias.
 
-Sin frameworks de aplicación, bases de datos, Docker, web, API REST, servicios externos ni despliegue.
+Sin frameworks de aplicación, web ni API REST.
 
 ## Verificación
 
-`.\mvnw.cmd verify`
+`.\mvnw.cmd test` ejecuta las pruebas unitarias. `.\mvnw.cmd verify` también ejecuta las pruebas de integración sobre `unireserva_test`, con las variables descritas en el README.
 
 ## Reglas
 
