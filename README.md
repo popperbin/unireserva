@@ -11,6 +11,8 @@ Incluye usuarios y roles, recursos, reservas, aprobación, rechazo, cancelación
 | Mateo Avellaneda | Arquitectura, contratos, reservas, historial, reportes, auditoría y documentación |
 | Nicolain de Castro | Persistencia PostgreSQL/JDBC, usuarios, recursos, consola, notificaciones y patrones |
 
+El [informe académico](docs/informe-final.md) explica las reglas, el diseño y la verificación. El [paquete de entrega](entrega-final/) reúne los formatos de lectura, la presentación y las matrices. En el [ensayo con Sala Taller](evidencia/entrega-final/), tres solicitudes terminaron como finalizada, rechazada y aprobada.
+
 ## Requisitos
 
 - **JDK 21** (Maven no se instala: `mvnw` / `mvnw.cmd` lo descargan automáticamente).

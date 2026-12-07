@@ -1,5 +1,7 @@
 # Decisiones de arquitectura
 
+Los cinco registros siguientes documentan decisiones aceptadas. El informe sitúa cada elección en el proceso de reserva y la contrasta con las alternativas y pruebas (§§7–17).
+
 ADR 001 — Arquitectura hexagonal simplificada
 
 Contexto: UniReserva requiere probar las reglas de fechas, permisos y disponibilidad sin depender de la interfaz ni del almacenamiento. El alcance académico exige una aplicación funcional, no una plataforma distribuida.

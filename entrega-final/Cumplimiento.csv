@@ -1,0 +1,228 @@
+﻿Referencia al enunciado,Requisito,Clasificación,Apartado,Implementación o decisión,Evidencia y alcance
+L016,Cada grupo deberá proponer un nombre para su sistema.,Obligatorio,2–4,Dominio y servicios,Objetivos y P01–P10
+L023,El nombre debe corresponder con la solución desarrollada y el contexto de la organización seleccionada.,Obligatorio,2–4,Dominio y servicios,Objetivos y P01–P10
+L025,"Diseñar, documentar e implementar un prototipo funcional de un sistema empresarial para la gestión de recursos y reservas, aplicando principios de arquitectura de software, patrones de diseño, atributos de calidad, modelado arquitectónico, decisiones arquitectónicas y alineación entre las necesidades del negocio y las tecnologías de información.",Obligatorio,2–4,Dominio y servicios,Objetivos y P01–P10
+L029,Registrar usuarios con información básica.,Obligatorio,5.1–5.2,"UsuarioComandos, UsuarioConsultas, ControlAcceso","P01, P08; UsuarioServiciosTests"
+L030,Asignar roles a los usuarios.,Obligatorio,5.1–5.2,"UsuarioComandos, UsuarioConsultas, ControlAcceso","P01, P08; UsuarioServiciosTests"
+L031,Consultar los usuarios registrados.,Obligatorio,5.1–5.2,"UsuarioComandos, UsuarioConsultas, ControlAcceso","P01, P08; UsuarioServiciosTests"
+L032,Controlar las operaciones permitidas según el rol.,Obligatorio,5.1–5.2,"UsuarioComandos, UsuarioConsultas, ControlAcceso","P01, P08; UsuarioServiciosTests"
+L034,ADMINISTRADOR: administra recursos y usuarios.,Obligatorio,5.1–5.2,"UsuarioComandos, UsuarioConsultas, ControlAcceso","P01, P08; UsuarioServiciosTests"
+L035,SOLICITANTE: realiza y consulta sus reservas.,Obligatorio,5.1–5.2,"UsuarioComandos, UsuarioConsultas, ControlAcceso","P01, P08; UsuarioServiciosTests"
+L036,"RESPONSABLE: revisa, aprueba o rechaza las solicitudes de reserva.",Obligatorio,5.1–5.2,"UsuarioComandos, UsuarioConsultas, ControlAcceso","P01, P08; UsuarioServiciosTests"
+L040,Registrar recursos.,Obligatorio,5.2 CU-02,RecursoComandos y RecursoConsultas,"P02, P07; RecursoServiciosTests"
+L041,Consultar los recursos disponibles.,Obligatorio,5.2 CU-02,RecursoComandos y RecursoConsultas,"P02, P07; RecursoServiciosTests"
+L042,Modificar la información de un recurso.,Obligatorio,5.2 CU-02,RecursoComandos y RecursoConsultas,"P02, P07; RecursoServiciosTests"
+L043,Cambiar su estado de disponibilidad.,Obligatorio,5.2 CU-02,RecursoComandos y RecursoConsultas,"P02, P07; RecursoServiciosTests"
+L044,Clasificar los recursos según su tipo.,Obligatorio,5.2 CU-02,RecursoComandos y RecursoConsultas,"P02, P07; RecursoServiciosTests"
+L055,Crear una solicitud de reserva.,Obligatorio,5.2 CU-03,ReservaFacade.crearReserva y Reserva,"P03, P04, P07"
+L056,Seleccionar el recurso solicitado.,Obligatorio,5.2 CU-03,ReservaFacade.crearReserva y Reserva,"P03, P04, P07"
+L057,Indicar fecha y hora de inicio.,Obligatorio,5.2 CU-03,ReservaFacade.crearReserva y Reserva,"P03, P04, P07"
+L058,Indicar fecha y hora de finalización.,Obligatorio,5.2 CU-03,ReservaFacade.crearReserva y Reserva,"P03, P04, P07"
+L059,Registrar el motivo de la reserva.,Obligatorio,5.2 CU-03,ReservaFacade.crearReserva y Reserva,"P03, P04, P07"
+L060,Consultar las reservas realizadas.,Obligatorio,5.2 CU-04,ReservaConsultas,ConsultasReportesTests
+L063,"Consultar reservas por estado, usuario o recurso.",Obligatorio,5.2 CU-04,ReservaConsultas,ConsultasReportesTests
+L061,Aprobar o rechazar solicitudes.,Obligatorio,5.2 CU-05–08,"ReservaFacade, EstadoReserva","P05, P06, P09; ReservaFacadeTests"
+L062,Cancelar reservas.,Obligatorio,5.2 CU-05–08,"ReservaFacade, EstadoReserva","P05, P06, P09; ReservaFacadeTests"
+L065,"Antes de aprobar una reserva, el sistema deberá comprobar que el recurso esté disponible durante el horario solicitado.",Obligatorio,"6 RN-04, 14.8","ValidadorDisponibilidad, Reserva y exclusión SQL","P06, IT-05"
+L066,No se podrán aprobar dos reservas del mismo recurso cuando sus intervalos de tiempo se superpongan.,Obligatorio,"6 RN-04, 14.8","ValidadorDisponibilidad, Reserva y exclusión SQL","P06, IT-05"
+L076,El sistema deberá detectar el conflicto e impedir la aprobación de la segunda reserva mientras la primera continúe vigente.,Obligatorio,"6 RN-04, 14.8","ValidadorDisponibilidad, Reserva y exclusión SQL","P06, IT-05"
+L077,Se permitirán reservas consecutivas cuando una termine exactamente a la hora en que comienza la siguiente.,Obligatorio,"6 RN-04, 14.8","ValidadorDisponibilidad, Reserva y exclusión SQL","P06, IT-05"
+L079,"Cuando una reserva cambie de estado, el sistema deberá generar una notificación que informe al usuario sobre la operación realizada.",Obligatorio,"5.2 CU-09, 10.5","PublicadorReserva, NotificadorReserva",P09 y pruebas de cancelación
+L081,Reserva aprobada.,Obligatorio,"5.2 CU-09, 10.5","PublicadorReserva, NotificadorReserva",P09 y pruebas de cancelación
+L082,Reserva rechazada.,Obligatorio,"5.2 CU-09, 10.5","PublicadorReserva, NotificadorReserva",P09 y pruebas de cancelación
+L083,Reserva cancelada.,Obligatorio,"5.2 CU-09, 10.5","PublicadorReserva, NotificadorReserva",P09 y pruebas de cancelación
+L087,Reporte de reservas por estado.,Obligatorio,16.6,ReporteConsultas,P10
+L088,Reporte de reservas realizadas por usuario.,Obligatorio,16.6,ReporteConsultas,P10
+L089,Reporte de utilización de recursos.,Obligatorio,16.6,ReporteConsultas,P10
+L090,Reporte de recursos más solicitados.,Obligatorio,16.6,ReporteConsultas,P10
+L095,Usuario,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L102,Recurso,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L114,Reserva,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L130,Notificacion,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L138,HistorialReserva,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L125,PENDIENTE,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L126,APROBADA,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L127,RECHAZADA,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L128,CANCELADA,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L129,FINALIZADA,Obligatorio,"6, 14.5 y A",Cinco entidades y EstadoReserva,"DominioTests, esquema y consulta F1–F3"
+L149,Una reserva debe estar asociada a un usuario y a un recurso existente.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L150,La fecha y hora de finalización deben ser posteriores a la fecha y hora de inicio.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L151,No se podrán aprobar reservas para recursos inactivos o en mantenimiento.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L152,No se podrán aprobar reservas que presenten conflictos de horarios con otras reservas aprobadas del mismo recurso.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L153,Solamente los usuarios autorizados podrán aprobar o rechazar reservas.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L154,Los usuarios solicitantes podrán consultar sus propias reservas.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L155,Una reserva cancelada no podrá aprobarse nuevamente sin crear una nueva solicitud.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L156,Cada cambio de estado deberá registrarse en el historial.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L157,Las notificaciones deberán generarse cuando se produzcan los cambios de estado establecidos.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L158,Los reportes deberán utilizar información registrada en el sistema.,Obligatorio,6 RN-01–10,"Dominio, servicios, repositorios y esquema; correspondencia individual en RN-01–10","P01–P10, IT-04 e IT-05; anexo G"
+L163,Programación orientada a objetos.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L164,Separación de responsabilidades.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L165,Uso de interfaces y abstracciones.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L166,Organización del código según la arquitectura seleccionada.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L167,Uso de repositorios.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L168,Uso de servicios.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L169,Inyección de dependencias.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L170,Validaciones de negocio.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L171,Persistencia de información.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L172,Manejo básico de errores.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L173,Aplicación de patrones de diseño.,Obligatorio,"7, 10 y anexos B–D","Paquetes Java, contratos, Main y adaptadores","Fragmentos C, consola y suites E"
+L174,Persistencia: se permitirá utilizar una base de datos relacional o una persistencia simulada mediante estructuras de datos organizadas. La opción seleccionada deberá justificarse y permitir demostrar las funcionalidades exigidas.,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L175,"No se exige una interfaz gráfica avanzada. Se aceptará una aplicación de consola, escritorio o web, siempre que cumpla los requisitos funcionales y arquitectónicos.",Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L178,Cada grupo deberá seleccionar una arquitectura principal para organizar su solución.,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L184,¿Qué arquitectura seleccionó?,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L185,¿Por qué es adecuada para el sistema?,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L186,¿Qué ventajas ofrece?,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L187,¿Qué desventajas presenta?,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L188,¿Qué atributos de calidad favorece?,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L189,¿Cómo se evidencia en la organización del código?,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L190,¿Cómo permite incorporar nuevas funcionalidades sin afectar innecesariamente los componentes existentes?,Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L192,"Sin embargo, el grupo deberá explicar cómo su solución podría evolucionar hacia alguna de estas arquitecturas y qué cambios serían necesarios.",Obligatorio,"7–8, 15 ADR 001–002","Monolito hexagonal, consola y PostgreSQL",Comparación de dominio y pruebas de ambos adaptadores; evolución propuesta en §8.2
+L196,Deberá existir una separación entre la lógica de negocio y las operaciones de acceso a datos.,Obligatorio,10.1 y C,Cuatro contratos Repository,Dos implementaciones por contrato
+L202,Los servicios no deberán encargarse directamente de los detalles de almacenamiento.,Obligatorio,10.1 y C,Cuatro contratos Repository,Dos implementaciones por contrato
+L204,"Los servicios deberán recibir sus dependencias mediante constructor, setter o un mecanismo de inyección proporcionado por el framework utilizado.",Obligatorio,10.2 y C,Main.armarCon y constructor de ReservaFacade,Pruebas en memoria e integración JDBC
+L205,No se permitirá que los servicios creen directamente sus implementaciones concretas de repositorios.,Obligatorio,10.2 y C,Main.armarCon y constructor de ReservaFacade,Pruebas en memoria e integración JDBC
+L206,El grupo deberá demostrar cómo se inyectan las dependencias y explicar las ventajas de esta decisión.,Obligatorio,10.2 y C,Main.armarCon y constructor de ReservaFacade,Pruebas en memoria e integración JDBC
+L208,El sistema deberá separar conceptualmente las operaciones que modifican información de las operaciones que la consultan.,Obligatorio,10.3 y C,Servicios de comandos y consultas,ReporteConsultas y P10
+L220,"La separación deberá evidenciarse en las clases, servicios o componentes correspondientes.",Obligatorio,10.3 y C,Servicios de comandos y consultas,ReporteConsultas y P10
+L223,Cada grupo deberá implementar mínimo dos patrones GoF de categorías diferentes entre los estudiados durante el curso.,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L249,Cada grupo deberá analizar su sistema y seleccionar los patrones que considere más adecuados.,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L251,¿Qué problema resuelve?,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L252,¿Por qué fue seleccionado?,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L253,¿Qué clases participan?,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L254,¿Cómo se relacionan sus componentes?,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L255,¿Dónde se evidencia en el código?,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L256,¿Qué ventajas aporta?,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L257,¿Qué sucedería si no se utilizara?,Obligatorio,"10.4–10.5, 15 ADR 003","ReservaFacade, PublicadorReserva, RegistroHistorial, NotificadorReserva","Anexo C, P05–P09, IT-04"
+L273,¿Por qué es importante para el sistema?,Obligatorio,11,"Autorización, trazabilidad, mantenibilidad y facilidad de prueba","P08, P09, migración sin cambios en domain, 56 + 8 pruebas"
+L274,¿Qué riesgo existe si no se cumple?,Obligatorio,11,"Autorización, trazabilidad, mantenibilidad y facilidad de prueba","P08, P09, migración sin cambios en domain, 56 + 8 pruebas"
+L275,¿Qué decisión arquitectónica ayuda a cumplirlo?,Obligatorio,11,"Autorización, trazabilidad, mantenibilidad y facilidad de prueba","P08, P09, migración sin cambios en domain, 56 + 8 pruebas"
+L276,¿Dónde se evidencia en el diseño o en el código?,Obligatorio,11,"Autorización, trazabilidad, mantenibilidad y facilidad de prueba","P08, P09, migración sin cambios en domain, 56 + 8 pruebas"
+L277,¿Cómo podría comprobarse su cumplimiento?,Obligatorio,11,"Autorización, trazabilidad, mantenibilidad y facilidad de prueba","P08, P09, migración sin cambios en domain, 56 + 8 pruebas"
+L278,Al menos dos atributos deberán acompañarse de una prueba o escenario de evaluación.,Obligatorio,11,"Autorización, trazabilidad, mantenibilidad y facilidad de prueba","P08, P09, migración sin cambios en domain, 56 + 8 pruebas"
+L283,Mínimo tres decisiones de diseño.,Obligatorio,9 y 15,Tres decisiones de diseño y tres de arquitectura,"Anexo C, modelos y cinco ADR"
+L284,Mínimo tres decisiones arquitectónicas.,Obligatorio,9 y 15,Tres decisiones de diseño y tres de arquitectura,"Anexo C, modelos y cinco ADR"
+L296,Las decisiones deberán corresponder al sistema desarrollado.,Obligatorio,9 y 15,Tres decisiones de diseño y tres de arquitectura,"Anexo C, modelos y cinco ADR"
+L299,"Diagrama de contexto: mostrar el sistema, los usuarios y los sistemas externos.",Obligatorio,12.1–12.3,"Contexto, JAR/PostgreSQL y componentes internos",Figuras 1–3
+L300,"Diagrama de contenedores: representar las aplicaciones, componentes ejecutables y mecanismos de almacenamiento principales.",Obligatorio,12.1–12.3,"Contexto, JAR/PostgreSQL y componentes internos",Figuras 1–3
+L301,Diagrama de componentes: mostrar los componentes internos de un contenedor seleccionado y sus relaciones.,Obligatorio,12.1–12.3,"Contexto, JAR/PostgreSQL y componentes internos",Figuras 1–3
+L302,Los diagramas deberán ser coherentes entre sí y corresponder con la implementación realizada.,Obligatorio,12.1–12.3,"Contexto, JAR/PostgreSQL y componentes internos",Figuras 1–3
+L305,Vista lógica.,Obligatorio,13,"Lógica, desarrollo, procesos, física y escenario","Figuras 3, 5, 8, 10 y P06"
+L306,Vista de desarrollo.,Obligatorio,13,"Lógica, desarrollo, procesos, física y escenario","Figuras 3, 5, 8, 10 y P06"
+L307,Vista de procesos.,Obligatorio,13,"Lógica, desarrollo, procesos, física y escenario","Figuras 3, 5, 8, 10 y P06"
+L308,Vista física.,Obligatorio,13,"Lógica, desarrollo, procesos, física y escenario","Figuras 3, 5, 8, 10 y P06"
+L309,Vista de escenarios.,Obligatorio,13,"Lógica, desarrollo, procesos, física y escenario","Figuras 3, 5, 8, 10 y P06"
+L310,Cada vista deberá explicar cómo se relaciona con el sistema de reservas.,Obligatorio,13,"Lógica, desarrollo, procesos, física y escenario","Figuras 3, 5, 8, 10 y P06"
+L311,"No se exige un diagrama independiente por cada vista, pero sí una explicación clara y consistente.",Obligatorio,13,"Lógica, desarrollo, procesos, física y escenario","Figuras 3, 5, 8, 10 y P06"
+L314,Diagrama de casos de uso.,Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L315,Diagrama de clases.,Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L316,Diagrama de secuencia para crear una reserva.,Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L317,Diagrama de secuencia para aprobar una reserva.,Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L318,Diagrama entidad–relación.,Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L319,Diagrama de componentes.,Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L320,Diagrama de despliegue.,Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L321,"Los diagramas deberán representar las clases, componentes, entidades y relaciones realmente utilizadas.",Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L322,"Cuando un diagrama de componentes coincida con el desarrollado en C4, podrá reutilizarse siempre que cumpla ambos propósitos y se explique adecuadamente.",Obligatorio,14,"Casos de uso, clases, secuencias, ER, componentes y despliegue",Figuras 3–10; cinco tablas y seis FK
+L324,Cada grupo deberá presentar mínimo tres ADR.,Obligatorio,15,Cinco decisiones aceptadas,"Alternativas, consecuencias y validación por ADR"
+L332,Título.,Obligatorio,15,Cinco decisiones aceptadas,"Alternativas, consecuencias y validación por ADR"
+L333,Contexto.,Obligatorio,15,Cinco decisiones aceptadas,"Alternativas, consecuencias y validación por ADR"
+L334,Decisión.,Obligatorio,15,Cinco decisiones aceptadas,"Alternativas, consecuencias y validación por ADR"
+L335,Alternativas consideradas.,Obligatorio,15,Cinco decisiones aceptadas,"Alternativas, consecuencias y validación por ADR"
+L336,Consecuencias positivas.,Obligatorio,15,Cinco decisiones aceptadas,"Alternativas, consecuencias y validación por ADR"
+L337,Consecuencias negativas.,Obligatorio,15,Cinco decisiones aceptadas,"Alternativas, consecuencias y validación por ADR"
+L338,Estado.,Obligatorio,15,Cinco decisiones aceptadas,"Alternativas, consecuencias y validación por ADR"
+L343,¿Qué problema empresarial resuelve el sistema?,Obligatorio,16.1 y 16.6,Proceso y tres indicadores propuestos,Cuatro reportes existentes en P10; beneficios pendientes de medir
+L344,¿Qué proceso organizacional mejora?,Obligatorio,16.1 y 16.6,Proceso y tres indicadores propuestos,Cuatro reportes existentes en P10; beneficios pendientes de medir
+L345,¿Qué áreas se benefician?,Obligatorio,16.1 y 16.6,Proceso y tres indicadores propuestos,Cuatro reportes existentes en P10; beneficios pendientes de medir
+L346,¿Qué información se vuelve más trazable?,Obligatorio,16.1 y 16.6,Proceso y tres indicadores propuestos,Cuatro reportes existentes en P10; beneficios pendientes de medir
+L347,¿Qué indicadores podrían mejorar?,Obligatorio,16.1 y 16.6,Proceso y tres indicadores propuestos,Cuatro reportes existentes en P10; beneficios pendientes de medir
+L348,¿Cómo contribuye la tecnología a los objetivos de la organización?,Obligatorio,16.1 y 16.6,Proceso y tres indicadores propuestos,Cuatro reportes existentes en P10; beneficios pendientes de medir
+L349,¿Qué beneficios se esperan de la automatización?,Obligatorio,16.1 y 16.6,Proceso y tres indicadores propuestos,Cuatro reportes existentes en P10; beneficios pendientes de medir
+L350,Deberán proponer mínimo tres indicadores de seguimiento.,Obligatorio,16.1 y 16.6,Proceso y tres indicadores propuestos,Cuatro reportes existentes en P10; beneficios pendientes de medir
+L360,Describir cómo se realiza actualmente el proceso de reservas.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L368,Describir cómo funcionará el proceso con el sistema propuesto.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L369,"Deben explicar los cambios esperados en la gestión de usuarios, recursos, reservas y seguimiento.",Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L371,Identificar mínimo cuatro diferencias entre la situación actual y la situación objetivo.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L372,Por cada brecha deberán indicar:,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L373,Situación actual.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L374,Situación deseada.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L375,Problema identificado.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L376,Acción necesaria para cerrar la brecha.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L378,Proponer mínimo cuatro fases de evolución de la solución.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L385,No es obligatorio implementar todas las fases. Deben diferenciar claramente lo desarrollado de lo propuesto para el futuro.,Obligatorio,16.2–16.7,"Proceso actual, objetivo, cuatro brechas y hoja de ruta",Dos fases realizadas y dos propuestas
+L389,Registrar correctamente un usuario.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L390,Registrar un recurso.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L391,Crear una reserva válida.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L392,Intentar crear una reserva con fecha final anterior a la inicial.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L393,Aprobar una reserva disponible.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L394,Intentar aprobar una reserva que presenta conflicto de horario.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L395,Intentar reservar un recurso en mantenimiento.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L396,Intentar aprobar una reserva con un usuario sin permisos.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L397,Cambiar el estado de una reserva y comprobar su historial.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L398,Generar un reporte con información registrada.,Obligatorio,17.2,Casos de consola en el orden P01–P10 del enunciado,Figuras 11a–15b y anexo G
+L400,Identificador de la prueba.,Obligatorio,17.2 y E–G,Ficha e identificador por caso,"Resultado esperado, observado y dictamen"
+L401,Funcionalidad evaluada.,Obligatorio,17.2 y E–G,Ficha e identificador por caso,"Resultado esperado, observado y dictamen"
+L402,Datos de entrada.,Obligatorio,17.2 y E–G,Ficha e identificador por caso,"Resultado esperado, observado y dictamen"
+L403,Resultado esperado.,Obligatorio,17.2 y E–G,Ficha e identificador por caso,"Resultado esperado, observado y dictamen"
+L404,Resultado obtenido.,Obligatorio,17.2 y E–G,Ficha e identificador por caso,"Resultado esperado, observado y dictamen"
+L405,Estado de la prueba: aprobada o fallida.,Obligatorio,17.2 y E–G,Ficha e identificador por caso,"Resultado esperado, observado y dictamen"
+L410,Portada.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L411,Introducción.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L412,Contexto y descripción del problema.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L413,Objetivos.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L414,Alcance funcional.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L415,Reglas de negocio.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L416,Arquitectura seleccionada.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L417,Justificación arquitectónica.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L418,Decisiones de diseño y arquitectura.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L419,Patrones aplicados.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L420,Atributos de calidad.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L421,Diagramas C4.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L422,Modelo 4+1.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L423,Diagramas UML y entidad–relación.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L424,ADR.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L425,alineanalineaTOGAF ADM simplificado.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L426,Pruebas y evidencias.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L427,Conclusiones.,Obligatorio,1–18,Informe académico,"Portada, cuerpo, referencias y anexos A–H"
+L430,"Código organizado por paquetes, módulos o componentes.",Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L431,Entidades o modelos.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L432,Repositorios.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L433,Servicios.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L434,Operaciones de comandos y consultas.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L435,Patrones GoF implementados.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L436,Persistencia.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L437,Validaciones.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L438,Pruebas.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L439,Archivo README con instrucciones de ejecución.,Obligatorio,"7, 10 y anexos B–E","Código, README y pruebas",Repositorio y compilación real
+L442,Capturas del sistema funcionando.,Obligatorio,"17 y anexos B, E–G","Capturas de consola, SQL y Maven",18 capturas y manifiesto
+L443,Evidencias de las funcionalidades mínimas.,Obligatorio,"17 y anexos B, E–G","Capturas de consola, SQL y Maven",18 capturas y manifiesto
+L444,Resultados de las pruebas.,Obligatorio,"17 y anexos B, E–G","Capturas de consola, SQL y Maven",18 capturas y manifiesto
+L445,"Script de base de datos, si aplica.",Obligatorio,"17 y anexos B, E–G","Capturas de consola, SQL y Maven",18 capturas y manifiesto
+L446,Explicación de las operaciones implementadas.,Obligatorio,"17 y anexos B, E–G","Capturas de consola, SQL y Maven",18 capturas y manifiesto
+L449,Problema empresarial.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L450,Arquitectura seleccionada.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L451,Justificación de las decisiones arquitectónicas.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L452,Patrones utilizados.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L453,Diagramas principales.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L454,Atributos de calidad.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L455,Demostración del prototipo.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L456,Pruebas realizadas.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L457,Alineación.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L458,Conclusiones.,Obligatorio,Presentación y guía,"25 diapositivas, notas y demostración",Material preparado para ambos estudiantes
+L459,Todos los integrantes deberán participar y demostrar conocimiento de la solución desarrollada.,Obligatorio,Guía,Participación y dominio individual en sustentación,Solo puede comprobarse durante la exposición
+L523,Los integrantes deberán comprender y poder explicar el código presentado.,Obligatorio,Guía,Participación y dominio individual en sustentación,Solo puede comprobarse durante la exposición
+L515,No se aceptará código sin documentación arquitectónica.,Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+L516,No se aceptará documentación sin prototipo funcional.,Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+L517,No se aceptarán diagramas genéricos que no correspondan al sistema implementado.,Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+L518,No se aceptará mencionar patrones sin evidenciarlos en el código.,Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+L519,No se aceptará una arquitectura seleccionada sin justificación.,Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+L520,"No se permitirá que los controladores accedan directamente a los datos, omitiendo las responsabilidades de la arquitectura seleccionada.",Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+L521,No se aceptará reutilizar proyectos de semestres anteriores como una entrega nueva.,Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+L522,No se permitirá omitir las validaciones de disponibilidad y conflictos de horarios.,Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+L524,El prototipo deberá ejecutar las funcionalidades mínimas establecidas.,Obligatorio,5–18,"Servicios, contratos, disponibilidad y arquitectura documentada","Código, diagramas, P06 y 64 pruebas; procedencia histórica requiere evaluación docente"
+§5,Atributos y tipos sugeridos para las entidades,Recomendado,14.5 y A,Records Java y cinco tablas,Diccionario y DDL
+§9.1,Nombres de cuatro repositorios,Recomendado,10.1,Cuatro contratos y cuatro adaptadores JDBC,Anexos B y C
+§11.2,Cuarto nivel C4,Ampliación académica,12.4,Comandos de reserva,Figura 3A
+§7,JDBC y persistencia relacional frente a memoria permitida,Decisión del equipo,"7, 15 ADR 002",PostgreSQL y cuatro adaptadores,Reinicio e integraciones
+§11.5,Dos ADR por encima del mínimo de tres,Decisión del equipo,15,Separación de comandos y prevención de conflictos,Cinco registros aceptados
+§6,Bloqueo de creación para un recurso en mantenimiento,Decisión del equipo,6 RN-03,ValidadorDisponibilidad,P07
+UNI-DOC-004,"Autosuficiencia, revisión APA y segunda lectura",Ampliación académica,Documento completo,PDF y formatos editables,"Matriz de 32 preguntas, examen de páginas y diapositivas"

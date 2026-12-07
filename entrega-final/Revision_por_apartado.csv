@@ -1,0 +1,19 @@
+﻿Apartado,Título,Cumplimiento del enunciado,Corrección técnica,Claridad conceptual,Contextualización,Justificación,Evidencias,Autosuficiencia,Coherencia,Citación,Calidad visual,Fundamento de revisión
+1,Portada,Cumple,No aplica,Cumple,No aplica,No aplica,Cumple,Cumple,Cumple,No aplica,Cumple,"Autoría, curso y docente en portada; fecha del documento"
+2,Introducción,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,"Problema, método y resultado de Sala Taller"
+3,Contexto,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Carácter ficticio y actores explícitos
+4,Objetivos,Cumple,Cumple,Cumple,Cumple,Cumple,No aplica,Cumple,Cumple,No aplica,Cumple,Cuatro objetivos y balance al cierre
+5,Alcance funcional,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,No aplica,Cumple,Permisos efectivos y diez casos de uso
+6,Reglas de negocio,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,No aplica,Cumple,"Diez reglas, estados terminales y casos límite"
+7,Arquitectura,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,"Contratos, adaptadores, composición y dirección"
+8,Justificación,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Comparación con capas y Clean Architecture
+9,Decisiones,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Tres decisiones locales y tres transversales
+10,Patrones,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,"Cinco mecanismos, dos GoF y fragmentos Java en C"
+11,Atributos de calidad,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Escenarios con estímulo y respuesta; beneficios limitados
+12,C4,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple parcialmente,Cuatro niveles con ampliación de comandos. La nota de la figura 1 continúa en la página siguiente.
+13,4+1,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cinco perspectivas aplicadas al mismo ensayo
+14,UML y datos,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,"Seis FK, intervalos semiabiertos y secuencias"
+15,ADR,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cinco decisiones y sus alternativas
+16,TOGAF ADM,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,"Cuatro brechas, cuatro fases y tres métricas propuestas"
+17,Pruebas,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,No aplica,Cumple,64 automatizadas y diez casos; 18 capturas
+18,Conclusiones,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,Cumple,No aplica,Cumple,Resultados enlazados con objetivos y límites
