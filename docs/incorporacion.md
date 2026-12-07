@@ -1,5 +1,7 @@
 # Guía de incorporación
 
+Para reproducir el cierre, seguir el [manual del ensayo final](../evidencia/entrega-final/reproduccion/instrucciones.md).
+
 Para Windows con PowerShell. Se necesitan Git, JDK 21 y PostgreSQL.
 
 ## 1. Acceso

@@ -1,5 +1,7 @@
 # Demostración y sustentación de UniReserva
 
+El ensayo final de Sala Taller se reproduce con [estas entradas](../../evidencia/entrega-final/reproduccion/instrucciones.md). Véase la [guía por diapositiva](sustentacion.md). El recorrido de Sala 101 que sigue es histórico.
+
 **Versión de referencia:** [PR #14 · `ea14710`](https://github.com/popperbin/unireserva/commit/ea14710ce4caa86ea7b8861c490f8f86785b1118).
 
 Material de apoyo: [informe académico compartido](https://docs.google.com/document/d/1v1jjAtZVMeFgL8J0I3Xqz27Gxh6wwQcu5zQDGrinKbE/edit) y [diagramas](../diagramas.md).
