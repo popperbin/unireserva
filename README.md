@@ -41,7 +41,9 @@ psql -h localhost -p 5432 -U unireserva -d unireserva -f src\main\resources\sql\
 
 > Al arrancar la aplicación (`Main`), `InicializadorEsquemaPostgres` ejecuta [`src/main/resources/sql/schema.sql`](src/main/resources/sql/schema.sql) de forma idempotente (`CREATE TABLE IF NOT EXISTS`), y `DatosDemo` siembra los usuarios y recursos iniciales solo cuando las tablas están vacías (modificar o renombrar un recurso no recrea los datos originales al reiniciar).
 
-4. Configura las variables de entorno de conexión (toma como referencia [`.env.example`](.env.example); **no guardes contraseñas reales en el repositorio**):
+4. Para ejecutar `Main` desde NetBeans o desde la terminal, copia [`.env.example`](.env.example) a `.env` en la raíz del proyecto y completa `UNIRESERVA_DB_PASSWORD` con la contraseña del usuario de PostgreSQL. Usa texto UTF-8 y escribe los valores directamente después de `=`. Git ignora `.env`. En el IDE, usa Java 21, el directorio de trabajo del proyecto y la clase `com.unireserva.Main`.
+
+También puedes configurar la conexión en la terminal. Las propiedades de Java tienen prioridad sobre las variables de entorno, y las variables tienen prioridad sobre `.env`. Las pruebas de integración requieren su propia configuración en el entorno.
 
 Windows (PowerShell):
 
@@ -73,16 +75,18 @@ Windows (PowerShell), desde la raíz del repositorio:
 
 ```powershell
 .\mvnw.cmd test                                     # pruebas unitarias (adaptadores en memoria)
+.\mvnw.cmd package                                  # pruebas unitarias + JAR ejecutable
+java -jar target\unireserva-0.1.0-SNAPSHOT.jar       # ejecuta la aplicacion contra unireserva (operativa)
 .\mvnw.cmd verify                                   # pruebas unitarias + integracion en unireserva_test + JAR
-java -jar target\unireserva-0.1.0-SNAPSHOT.jar      # ejecuta la aplicacion contra unireserva (operativa)
 ```
 
 Linux o macOS:
 
 ```bash
 ./mvnw test
-./mvnw verify
+./mvnw package
 java -jar target/unireserva-0.1.0-SNAPSHOT.jar
+./mvnw verify
 ```
 
 Si `.\mvnw.cmd -v` no muestra Java 21, ver la [guía de incorporación](docs/incorporacion.md).

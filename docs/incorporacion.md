@@ -1,6 +1,6 @@
 # Guía de incorporación
 
-Para Windows con PowerShell. Solo se necesitan Git y JDK 21.
+Para Windows con PowerShell. Se necesitan Git, JDK 21 y PostgreSQL.
 
 ## 1. Acceso
 
@@ -30,8 +30,6 @@ git config user.email "<id>+<usuario>@users.noreply.github.com"
 git clone https://github.com/popperbin/unireserva.git
 cd unireserva
 .\mvnw.cmd -v                     # debe decir Java version: 21
-.\mvnw.cmd verify                 # esperado: Failures: 0, Errors: 0 ... BUILD SUCCESS
-java -jar target\unireserva-0.1.0-SNAPSHOT.jar
 ```
 
 Si no aparece Java 21 (por ejemplo, tienes otro Java), actívalo en esa terminal:
@@ -44,10 +42,17 @@ Si PowerShell bloquea el script: `Set-ExecutionPolicy -Scope Process Bypass` (so
 
 En IntelliJ: *File → Project Structure → SDK → 21*.
 
+Configura PostgreSQL y el archivo `.env` como indica el [README](../README.md#configuración-de-postgresql-desde-cero). Luego ejecuta estos comandos desde la raíz del proyecto.
+
+```powershell
+.\mvnw.cmd package
+java -jar target\unireserva-0.1.0-SNAPSHOT.jar
+```
+
 ## 5. Antes de programar
 
 Lee [CONTRIBUTING.md](../CONTRIBUTING.md) y la [propuesta de diseño](diseno-minimo.md). El código de negocio empieza cuando ambos acuerden el diseño de detalle.
 
 ## Comprobación
 
-Envía al equipo la salida de `.\mvnw.cmd -v` y el resumen final de `.\mvnw.cmd verify`.
+Configura las variables `UNIRESERVA_TEST_DB_*` del README para ejecutar `.\mvnw.cmd verify`. Envía al equipo la salida de `.\mvnw.cmd -v` y el resumen de `verify`.

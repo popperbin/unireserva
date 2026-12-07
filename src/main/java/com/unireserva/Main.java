@@ -8,6 +8,7 @@ import java.io.PrintStream;
 import com.unireserva.application.ControlAcceso;
 import com.unireserva.application.NotificacionRepository;
 import com.unireserva.application.NotificadorReserva;
+import com.unireserva.application.PersistenciaException;
 import com.unireserva.application.PublicadorReserva;
 import com.unireserva.application.RecursoComandos;
 import com.unireserva.application.RecursoConsultas;
@@ -44,7 +45,12 @@ import com.unireserva.infrastructure.postgresql.UsuarioRepositoryPostgres;
 public class Main {
 
 	public static void main(String[] args) throws IOException {
-		armar(new BufferedReader(new InputStreamReader(System.in)), System.out).ejecutar();
+		try {
+			armar(new BufferedReader(new InputStreamReader(System.in)), System.out).ejecutar();
+		} catch (PersistenciaException e) {
+			System.err.println("No se pudo iniciar UniReserva. " + e.getMessage());
+			System.exit(1);
+		}
 	}
 
 	/**

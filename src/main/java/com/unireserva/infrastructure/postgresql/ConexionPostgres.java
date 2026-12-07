@@ -138,9 +138,9 @@ public class ConexionPostgres {
 			return DriverManager.getConnection(configuracion.url(), configuracion.usuario(), configuracion.contrasena());
 		} catch (SQLException e) {
 			throw new PersistenciaException(
-					"No se pudo conectar a PostgreSQL (" + configuracion.url() + "). Verifica que el servidor este "
-							+ "activo y las variables " + ConfiguracionPostgres.ENV_URL + ", "
-							+ ConfiguracionPostgres.ENV_USER + " y " + ConfiguracionPostgres.ENV_PASSWORD + ".",
+					"No se pudo conectar a PostgreSQL. Verifica que el servidor este activo y configura "
+							+ ConfiguracionPostgres.ENV_URL + ", " + ConfiguracionPostgres.ENV_USER + " y "
+							+ ConfiguracionPostgres.ENV_PASSWORD + " en .env o como variables de entorno.",
 					e);
 		}
 	}
