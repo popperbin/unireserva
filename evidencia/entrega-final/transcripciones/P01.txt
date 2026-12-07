@@ -1,0 +1,52 @@
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 1
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> Nombre: Correo: 1. ADMINISTRADOR
+2. SOLICITANTE
+3. RESPONSABLE
+Rol: Usuario registrado con id 5
+-- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> 1. Ana Admin <admin@unireserva.edu> ADMINISTRADOR
+2. Raul Responsable <responsable@unireserva.edu> RESPONSABLE
+3. Sofia Solicitante <sofia@unireserva.edu> SOLICITANTE
+4. Lucas Solicitante <lucas@unireserva.edu> SOLICITANTE
+5. Lina Demo <lina@example.invalid> SOLICITANTE
+-- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> Usuario actual: 1
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
