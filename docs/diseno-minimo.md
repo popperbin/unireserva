@@ -1,5 +1,7 @@
 # UniReserva: mínimo académico completo
 
+> Documento histórico de planificación y contratos. Para la entrega con PostgreSQL, consulta el [informe final](informe-final.md), los [diagramas actuales](diagramas.md) y el [guion de demostración](demo/guion.md), basados en el PR #14.
+
 **Equipo: Mateo Avellaneda y Nicolain de Castro. Diseño ratificado** (documento maestro v0.6). **Etapa 1: contratos y dominio en código; servicios, repositorios en memoria y menús pendientes.** Entrega: 2 de diciembre de 2026. Actualizado el 27 de noviembre de 2026. Preparado con asistencia de Claude Code.
 
 Fuente que manda: el enunciado del profesor (§).

@@ -93,11 +93,13 @@ Si `.\mvnw.cmd -v` no muestra Java 21, ver la [guía de incorporación](docs/inc
 
 ## Demostración y verificación
 
+Material de sustentación del PR #14: [informe final](docs/informe-final.md), [diagramas](docs/diagramas.md) y [guion de demostración con dos sesiones](docs/demo/guion.md). Los tres usan como referencia el mismo commit de implementación, `5004ec8`.
+
 En una base recién inicializada, el usuario 1 es la administradora, el 2 es el responsable y los usuarios 3 y 4 son solicitantes. En el menú principal, 1 abre usuarios y recursos, 2 abre reservas y reportes, 3 cambia de usuario y 0 sale. Los servicios aplican los permisos del rol.
 
 Para demostrar los conflictos de horario, crea dos solicitudes pendientes y solapadas para el mismo recurso como solicitante. Cambia al responsable, aprueba la primera e intenta aprobar la segunda. Comprueba que la segunda permanece `PENDIENTE` y consulta el historial de la primera. Vuelve al solicitante para ver el aviso. Cierra el JAR, vuelve a iniciarlo con la misma configuración y consulta las reservas guardadas.
 
-La utilización se expresa en horas de reservas `FINALIZADAS`. El reporte de recursos más solicitados cuenta reservas de cualquier estado. El apartado 17 del informe académico documenta las diez pruebas de aceptación originales y `PersistenciaPostgresIT` verifica esos casos contra PostgreSQL.
+La utilización se expresa en horas de reservas `FINALIZADAS`. El reporte de recursos más solicitados cuenta reservas de cualquier estado. El apartado 17 del informe documenta los diez casos de aceptación comprobados con PostgreSQL. `PersistenciaPostgresIT` también los verifica.
 
 ## Estructura
 

@@ -1,0 +1,34 @@
+﻿UniReserva | Ensayo de la demostración del PR #14
+Fecha 6 de diciembre de 2026 (Bogotá)
+Implementación 5004ec8609b0338feaaced7eeec690d2e8f629af
+Windows, JDK 21 y PostgreSQL 17.12. Base de demostración vacía al iniciar.
+Las salidas siguientes corresponden a dos procesos Java ejecutados con los archivos docs/demo/sesion-1.txt y docs/demo/sesion-2.txt.
+
+Primera sesión
+> Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Reserva creada con id 1 (PENDIENTE)
+> Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Reserva creada con id 2 (PENDIENTE)
+> Id de la reserva: Error: El rol SOLICITANTE no puede realizar esta operacion
+> Id de la reserva: Reserva aprobada.
+> Id de la reserva: Error: El recurso ya tiene una reserva aprobada en ese horario
+> #1 usuario 3, recurso 1 | 2026-12-02 08:00 a 2026-12-02 10:00 | APROBADA | Clase de redes
+#2 usuario 3, recurso 1 | 2026-12-02 09:00 a 2026-12-02 11:00 | PENDIENTE | Tutoria solapada
+> Id de la reserva: PENDIENTE -> APROBADA, 2026-12-06 19:50:11.774168, por el usuario 2
+> Id de la reserva: Reserva rechazada.
+> Id de la reserva: Reserva finalizada.
+RECHAZADA: 1
+FINALIZADA: 1
+Sofia Solicitante: 2
+Sala 101: 2.0 h
+Sala 101: 2
+> 2026-12-06 19:50:11.774168 Su reserva 1 fue APROBADA
+2026-12-06 19:50:12.474593 Su reserva 2 fue RECHAZADA
+> Hasta luego.
+
+Segunda sesión con la misma base
+> #1 usuario 3, recurso 1 | 2026-12-02 08:00 a 2026-12-02 10:00 | FINALIZADA | Clase de redes
+#2 usuario 3, recurso 1 | 2026-12-02 09:00 a 2026-12-02 11:00 | RECHAZADA | Tutoria solapada
+> Id de la reserva: PENDIENTE -> APROBADA, 2026-12-06 19:50:11.774168, por el usuario 2
+APROBADA -> FINALIZADA, 2026-12-06 19:50:12.640206, por el usuario 2
+> 2026-12-06 19:50:11.774168 Su reserva 1 fue APROBADA
+2026-12-06 19:50:12.474593 Su reserva 2 fue RECHAZADA
+> Hasta luego.
