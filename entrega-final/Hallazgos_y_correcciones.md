@@ -44,3 +44,7 @@ La preparación de las notas y el guion permite evaluar la cobertura de la suste
 ## Segunda revisión de la presentación técnica
 
 La exportación revisada tiene 84 páginas, 33 tablas y 29 figuras. Los diez casos de uso ya tenían fichas tabulares. Se incorporaron 23 tablas para consultar permisos, transiciones, paquetes, alternativas arquitectónicas, escenarios de calidad, indicadores, brechas, hoja de ruta, pruebas de aceptación, diccionario de datos, operación, resultados de pruebas, trazabilidad y glosario. Los objetivos específicos se enumeraron y se separaron los campos de las decisiones ADR 004 y 005. Se conservaron los 18 destinos del índice.
+
+## Revisión del material gráfico
+
+El informe incorpora el ciclo de vida de la reserva junto a la tabla 12 y la comparación horaria de Sala Taller en el escenario 4+1. La figura 4 organiza los casos de uso principales por actor. Las figuras F1 y F2 amplían filas seleccionadas de las capturas SQL originales. La transcripción íntegra y las capturas originales se conservan en la evidencia del ensayo. La exportación tiene 85 páginas, 31 figuras y 33 tablas.
