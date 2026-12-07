@@ -1,6 +1,13 @@
 package com.unireserva.infrastructure.postgresql;
 
-/** Parametros de conexion JDBC leidos de propiedades del sistema o variables de entorno. */
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
+
+/** Parametros JDBC leidos de propiedades del sistema, variables de entorno o .env. */
 public record ConfiguracionPostgres(String url, String usuario, String contrasena) {
 
 	public static final String ENV_URL = "UNIRESERVA_DB_URL";
@@ -17,10 +24,33 @@ public record ConfiguracionPostgres(String url, String usuario, String contrasen
 	private static final String USUARIO_POR_DEFECTO = "unireserva";
 
 	public static ConfiguracionPostgres desdeEntorno() {
-		String url = leer("unireserva.db.url", ENV_URL, URL_POR_DEFECTO);
-		String usuario = leer("unireserva.db.user", ENV_USER, USUARIO_POR_DEFECTO);
-		String contrasena = leer("unireserva.db.password", ENV_PASSWORD, "");
+		Map<String, String> local = leerArchivoLocal();
+		String url = leer("unireserva.db.url", ENV_URL, local.getOrDefault(ENV_URL, URL_POR_DEFECTO));
+		String usuario = leer("unireserva.db.user", ENV_USER, local.getOrDefault(ENV_USER, USUARIO_POR_DEFECTO));
+		String contrasena = leer("unireserva.db.password", ENV_PASSWORD, local.getOrDefault(ENV_PASSWORD, ""));
 		return new ConfiguracionPostgres(url, usuario, contrasena);
+	}
+
+	private static Map<String, String> leerArchivoLocal() {
+		Map<String, String> valores = new HashMap<>();
+		try {
+			for (String linea : Files.readAllLines(Path.of(".env"))) {
+				String texto = linea.replaceFirst("^\uFEFF", "").strip();
+				int separador = texto.indexOf('=');
+				if (texto.startsWith("#") || separador < 1)
+					continue;
+				String clave = texto.substring(0, separador).strip();
+				if (ENV_URL.equals(clave) || ENV_USER.equals(clave) || ENV_PASSWORD.equals(clave)) {
+					String valor = texto.substring(separador + 1).strip();
+					valores.put(clave, valor);
+				}
+			}
+		} catch (NoSuchFileException e) {
+			return Map.of();
+		} catch (IOException e) {
+			throw new PersistenciaException("No se pudo leer el archivo .env. Verifica que sea texto UTF-8.", e);
+		}
+		return valores;
 	}
 
 	/** Configuracion exclusiva para pruebas de integracion; aislada de la base operativa. */

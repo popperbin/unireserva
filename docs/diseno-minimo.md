@@ -1,5 +1,7 @@
 # UniReserva: mínimo académico completo
 
+> Documento histórico de planificación y contratos. Para la entrega con PostgreSQL, consulta el [informe final](informe-final.md), los [diagramas actuales](diagramas.md) y el [guion de demostración](demo/guion.md), basados en el PR #14.
+
 **Equipo: Mateo Avellaneda y Nicolain de Castro. Diseño ratificado** (documento maestro v0.6). **Etapa 1: contratos y dominio en código; servicios, repositorios en memoria y menús pendientes.** Entrega: 2 de diciembre de 2026. Actualizado el 27 de noviembre de 2026. Preparado con asistencia de Claude Code.
 
 Fuente que manda: el enunciado del profesor (§).
@@ -398,3 +400,24 @@ Los tipos de la sección 3, salvo los servicios, están en `src/main/java` desde
 | Dependencias entre paquetes (`jdeps`) | Solo `application → domain` |
 
 Las pruebas P04, P06 y P08 cubren aquí la regla de dominio; su versión completa, a través de la fachada, llega con los servicios. Ninguna otra prueba P o EX se ha ejecutado.
+
+## Cierre histórico de la versión en memoria (1/12/2026)
+
+Referencia técnica: [main 8821e23](https://github.com/popperbin/unireserva/commit/8821e2335827a24ad5568d74a26e2643f84e8eca). Se contrastaron el enunciado de 17 páginas, el informe v1.0 de 20 páginas y el repositorio. El informe es el documento académico principal; este archivo conserva el diseño y la trazabilidad de requisitos.
+
+| Bloque | Estado de cierre | Evidencia |
+|---|---|---|
+| §4–6 funcionalidades, entidades y reglas | Integrado; aceptación documentada | Informe §§5–6 y 17; código en domain, application y consola |
+| §7–9 arquitectura, persistencia, patrones | Integrado; revisión focal del código | Main.armar, ReservaFacade, ReservaConsultas, ReporteConsultas, PublicadorReserva, ValidadorDisponibilidad; informe §§7–10 |
+| §10 calidad | Documentado | Informe §11: autorización, trazabilidad, mantenibilidad, testeabilidad |
+| §11 modelos y ADR | Documentado | Informe §§9, 12–15: C4, 4+1, UML/ER, tres ADR; componentes reutilizados en C4/UML |
+| §12–13 empresa y TOGAF | Documentado | Informe §16: tres indicadores, cuatro brechas y cuatro fases |
+| §16 pruebas | CI comprobada, aceptación documentada | [CI](https://github.com/popperbin/unireserva/actions/runs/46034241029), 53/53, cero fallos/errores/omitidas; informe §17, P01–P10 aprobadas |
+| §17 entregables | Informe y evidencias existentes; README actualizado en rama documental | Informe v1.0; README; [anexos](https://drive.google.com/file/d/16thIIWbJS__uiZFjrKrro6U1_DGED4FG/view) |
+| §17.4 sustentación | Pendiente de realizar por ambos estudiantes | [Guía](https://docs.google.com/document/d/1Wjg1M7iKvyFrNEzFsy0mbNXytvxEFhW8u9Dbt6SIZ7A/edit) |
+
+La CI del 27/11/2026 ejecutó el merge de prueba `d8f44a8` del PR #10 (head `53c9462`). El árbol Git `f0d6adda7a60868ccf7e7a4b10ef38b1038151b3` coincide exactamente con el de `main` (`8821e23`). El informe v1.0 y el anexo registran la ejecución manual del 1/12/2026 sobre el JAR de main. En la revisión documental del 2/12 se contrastaron los resultados P01–P10 y la transcripción del anexo con el informe. Los resultados corresponden a las ejecuciones registradas.
+
+La versión v1.0 de Library tiene 20 páginas y 18 apartados. Se revisaron sus figuras de arquitectura y capturas. El diagrama de componentes C4 de la p. 8 y las clases de aplicación de la p. 10 requieren ampliación para leer algunas etiquetas. En la sustentación se usan esquemas simplificados y las capturas E3–E4 como respaldo de la demostración.
+
+El paquete de Drive contiene figuras, capturas y registros técnicos. Se confirmó la lectura desde la cuenta conectada. Falta comprobar el acceso de Nicolain, realizar el ensayo y confirmar con el docente la fecha y el canal de entrega. D9 conserva la fecha planificada (2/12/2026).
