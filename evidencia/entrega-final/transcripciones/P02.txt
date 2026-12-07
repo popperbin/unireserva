@@ -1,0 +1,55 @@
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 1
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> Nombre: 1. SALA
+2. LABORATORIO
+3. EQUIPO_COMPUTO
+4. PROYECTOR
+5. AUDITORIO
+6. VEHICULO
+Tipo: Descripcion: Ubicacion: Recurso registrado con id 6
+-- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> 1. Sala 101 [SALA] Bloque A - 30 puestos (DISPONIBLE)
+2. Laboratorio de redes [LABORATORIO] Bloque B - 20 equipos (DISPONIBLE)
+3. Proyector 3 [PROYECTOR] Bodega - HDMI (DISPONIBLE)
+4. Auditorio principal [AUDITORIO] Edificio central - 200 puestos (DISPONIBLE)
+6. Sala Taller [SALA] Bloque D - 24 puestos (DISPONIBLE)
+-- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> Usuario actual: 1
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.

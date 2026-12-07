@@ -1,0 +1,42 @@
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Error: El recurso Portatil 12 esta MANTENIMIENTO
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.

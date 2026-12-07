@@ -1,0 +1,44 @@
+select current_database(), current_schema(), current_setting('server_version')
+unireserva_demo | aceptacion_final | 17.12
+select extname from pg_extension where extname='btree_gist'
+btree_gist
+select tablename from pg_tables where schemaname=current_schema() order by 1
+historial_reserva
+notificacion
+recurso
+reserva
+usuario
+select conname,pg_get_constraintdef(oid) from pg_constraint where connamespace=current_schema()::regnamespace and contype in ('f','x') order by 1
+excl_reserva_aprobada_sin_solapamiento | EXCLUDE USING gist (recurso_id WITH =, tsrange(fecha_inicio, fecha_fin, '[)'::text) WITH &&) WHERE (((estado)::text = 'APROBADA'::text))
+fk_historial_reserva | FOREIGN KEY (reserva_id) REFERENCES reserva(id) ON DELETE RESTRICT
+fk_historial_usuario | FOREIGN KEY (usuario_responsable_id) REFERENCES usuario(id) ON DELETE RESTRICT
+fk_notificacion_reserva | FOREIGN KEY (reserva_id) REFERENCES reserva(id) ON DELETE RESTRICT
+fk_notificacion_usuario | FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE RESTRICT
+fk_reserva_recurso | FOREIGN KEY (recurso_id) REFERENCES recurso(id) ON DELETE RESTRICT
+fk_reserva_usuario | FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE RESTRICT
+select id,nombre,rol from usuario order by id
+1 | Ana Admin | ADMINISTRADOR
+2 | Raul Responsable | RESPONSABLE
+3 | Sofia Solicitante | SOLICITANTE
+4 | Lucas Solicitante | SOLICITANTE
+5 | Lina Demo | SOLICITANTE
+select id,nombre,estado from recurso order by id
+1 | Sala 101 | DISPONIBLE
+2 | Laboratorio de redes | DISPONIBLE
+3 | Proyector 3 | DISPONIBLE
+4 | Auditorio principal | DISPONIBLE
+5 | Portatil 12 | MANTENIMIENTO
+6 | Sala Taller | DISPONIBLE
+select id,recurso_id,fecha_inicio,fecha_fin,estado,motivo from reserva order by id
+1 | 6 | 2026-12-07 08:00:00 | 2026-12-07 10:00:00 | FINALIZADA | Taller A
+2 | 6 | 2026-12-07 09:00:00 | 2026-12-07 11:00:00 | RECHAZADA | Taller B
+3 | 6 | 2026-12-07 10:00:00 | 2026-12-07 12:00:00 | APROBADA | Taller C
+select reserva_id,estado_anterior,estado_nuevo,fecha_cambio,usuario_responsable_id from historial_reserva order by id
+1 | PENDIENTE | APROBADA | 2026-12-07 00:37:18.934672 | 2
+3 | PENDIENTE | APROBADA | 2026-12-07 00:37:23.110544 | 2
+2 | PENDIENTE | RECHAZADA | 2026-12-07 00:37:25.12108 | 2
+1 | APROBADA | FINALIZADA | 2026-12-07 00:37:25.17226 | 2
+select reserva_id,mensaje from notificacion order by id
+1 | Su reserva 1 fue APROBADA
+3 | Su reserva 3 fue APROBADA
+2 | Su reserva 2 fue RECHAZADA

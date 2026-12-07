@@ -1,0 +1,520 @@
+{
+  "commit": "40181eb8efb8f91acbe5555cd20f21c6c408bcb5",
+  "entorno": "Windows, Java 21, PostgreSQL 17.12, unireserva_demo / aceptacion_final",
+  "casos": [
+    {
+      "id": "P01",
+      "hora": "2026-12-07T00:37:07.074052-05:00",
+      "actor": 1,
+      "entrada": [
+        "1",
+        "1",
+        "1",
+        "Lina Demo",
+        "lina@example.invalid",
+        "2",
+        "3",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "Usuario registrado con id 5",
+        "Lina Demo <"
+      ],
+      "obtenido": [
+        "Rol: Usuario registrado con id 5",
+        "5. Lina Demo <lina@example.invalid> SOLICITANTE"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P01.txt",
+      "capturas": [
+        "capturas/P01-registro-usuario.png"
+      ]
+    },
+    {
+      "id": "P02",
+      "hora": "2026-12-07T00:37:08.369068-05:00",
+      "actor": 1,
+      "entrada": [
+        "1",
+        "1",
+        "4",
+        "Sala Taller",
+        "1",
+        "24 puestos",
+        "Bloque D",
+        "8",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "Recurso registrado con id 6",
+        "Sala Taller [SALA]"
+      ],
+      "obtenido": [
+        "Tipo: Descripcion: Ubicacion: Recurso registrado con id 6",
+        "6. Sala Taller [SALA] Bloque D - 24 puestos (DISPONIBLE)"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P02.txt",
+      "capturas": [
+        "capturas/P02-registro-recurso.png"
+      ]
+    },
+    {
+      "id": "P03",
+      "hora": "2026-12-07T00:37:10.590728-05:00",
+      "actor": 3,
+      "entrada": [
+        "3",
+        "2",
+        "1",
+        "6",
+        "2026-12-07 08:00",
+        "2026-12-07 10:00",
+        "Taller A",
+        "6",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "Reserva creada con id 1",
+        "PENDIENTE | Taller A"
+      ],
+      "obtenido": [
+        "Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Reserva creada con id 1 (PENDIENTE)",
+        "#1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | PENDIENTE | Taller A"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P03.txt",
+      "capturas": [
+        "capturas/P03-reserva-valida.png"
+      ]
+    },
+    {
+      "id": "P04",
+      "hora": "2026-12-07T00:37:12.604702-05:00",
+      "actor": 3,
+      "entrada": [
+        "3",
+        "2",
+        "1",
+        "6",
+        "2026-12-07 10:00",
+        "2026-12-07 08:00",
+        "Fecha invertida",
+        "6",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "La fecha final debe ser posterior",
+        "PENDIENTE | Taller A"
+      ],
+      "obtenido": [
+        "Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Error: La fecha final debe ser posterior a la inicial",
+        "#1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | PENDIENTE | Taller A",
+        "select count(*) as total from reserva",
+        "1",
+        "select count(*) as invalidas from reserva where motivo='Fecha invertida'",
+        "0"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P04.txt",
+      "capturas": [
+        "capturas/P04-intervalo-invalido.png"
+      ]
+    },
+    {
+      "id": "P08",
+      "hora": "2026-12-07T00:37:14.572740-05:00",
+      "actor": 3,
+      "entrada": [
+        "3",
+        "2",
+        "2",
+        "1",
+        "6",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "El rol SOLICITANTE",
+        "PENDIENTE | Taller A"
+      ],
+      "obtenido": [
+        "Id de la reserva: Error: El rol SOLICITANTE no puede realizar esta operacion",
+        "#1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | PENDIENTE | Taller A"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P08.txt",
+      "capturas": [
+        "capturas/P08-autorizacion.png"
+      ]
+    },
+    {
+      "id": "P07",
+      "hora": "2026-12-07T00:37:16.482765-05:00",
+      "actor": 3,
+      "entrada": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "2026-12-07 08:00",
+        "2026-12-07 10:00",
+        "Mantenimiento",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "esta MANTENIMIENTO"
+      ],
+      "obtenido": [
+        "Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Error: El recurso Portatil 12 esta MANTENIMIENTO"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P07.txt",
+      "capturas": [
+        "capturas/P07-mantenimiento.png"
+      ]
+    },
+    {
+      "id": "P05",
+      "hora": "2026-12-07T00:37:18.402795-05:00",
+      "actor": 2,
+      "entrada": [
+        "2",
+        "2",
+        "2",
+        "1",
+        "6",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "Reserva aprobada.",
+        "APROBADA | Taller A"
+      ],
+      "obtenido": [
+        "Id de la reserva: Reserva aprobada.",
+        "#1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | APROBADA | Taller A"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P05.txt",
+      "capturas": [
+        "capturas/P05-aprobacion.png"
+      ]
+    },
+    {
+      "id": "P06A",
+      "hora": "2026-12-07T00:37:20.559384-05:00",
+      "actor": 3,
+      "entrada": [
+        "3",
+        "2",
+        "1",
+        "6",
+        "2026-12-07 09:00",
+        "2026-12-07 11:00",
+        "Taller B",
+        "1",
+        "6",
+        "2026-12-07 10:00",
+        "2026-12-07 12:00",
+        "Taller C",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "Reserva creada con id 2",
+        "Reserva creada con id 3"
+      ],
+      "obtenido": [
+        "Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Reserva creada con id 2 (PENDIENTE)",
+        "Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Reserva creada con id 3 (PENDIENTE)"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P06A.txt",
+      "capturas": [
+        "capturas/P06A-solicitudes.png"
+      ]
+    },
+    {
+      "id": "P06B",
+      "hora": "2026-12-07T00:37:22.488889-05:00",
+      "actor": 2,
+      "entrada": [
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "6",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "ya tiene una reserva aprobada",
+        "PENDIENTE | Taller B",
+        "APROBADA | Taller C"
+      ],
+      "obtenido": [
+        "Id de la reserva: Error: El recurso ya tiene una reserva aprobada en ese horario",
+        "#2 usuario 3, recurso 6 | 2026-12-07 09:00 a 2026-12-07 11:00 | PENDIENTE | Taller B",
+        "#3 usuario 3, recurso 6 | 2026-12-07 10:00 a 2026-12-07 12:00 | APROBADA | Taller C"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P06B.txt",
+      "capturas": [
+        "capturas/P06B-conflicto.png"
+      ]
+    },
+    {
+      "id": "P09A",
+      "hora": "2026-12-07T00:37:24.658758-05:00",
+      "actor": 2,
+      "entrada": [
+        "2",
+        "2",
+        "3",
+        "2",
+        "5",
+        "1",
+        "10",
+        "1",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "Reserva rechazada.",
+        "Reserva finalizada.",
+        "PENDIENTE -> APROBADA",
+        "APROBADA -> FINALIZADA"
+      ],
+      "obtenido": [
+        "Id de la reserva: Reserva rechazada.",
+        "Id de la reserva: Reserva finalizada.",
+        "Id de la reserva: PENDIENTE -> APROBADA, 2026-12-07 00:37:18.934672, por el usuario 2",
+        "APROBADA -> FINALIZADA, 2026-12-07 00:37:25.172260, por el usuario 2"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P09A.txt",
+      "capturas": [
+        "capturas/P09A-historial.png"
+      ]
+    },
+    {
+      "id": "P09B",
+      "hora": "2026-12-07T00:37:26.752990-05:00",
+      "actor": 3,
+      "entrada": [
+        "3",
+        "2",
+        "11",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "Su reserva 1 fue APROBADA",
+        "Su reserva 2 fue RECHAZADA"
+      ],
+      "obtenido": [
+        "2026-12-07 00:37:18.934672 Su reserva 1 fue APROBADA",
+        "2026-12-07 00:37:23.110544 Su reserva 3 fue APROBADA",
+        "2026-12-07 00:37:25.121080 Su reserva 2 fue RECHAZADA"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P09B.txt",
+      "capturas": [
+        "capturas/P09B-avisos.png"
+      ]
+    },
+    {
+      "id": "P10",
+      "hora": "2026-12-07T00:37:28.696999-05:00",
+      "actor": 2,
+      "entrada": [
+        "2",
+        "2",
+        "12",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "FINALIZADA: 1",
+        "RECHAZADA: 1",
+        "APROBADA: 1",
+        "Sofia Solicitante: 3",
+        "Sala Taller: 2.0 h",
+        "Sala Taller: 3"
+      ],
+      "obtenido": [
+        "-- Reservas por estado --",
+        "PENDIENTE: 0",
+        "APROBADA: 1",
+        "RECHAZADA: 1",
+        "CANCELADA: 0",
+        "FINALIZADA: 1",
+        "-- Reservas por usuario --",
+        "Ana Admin: 0",
+        "Raul Responsable: 0",
+        "Sofia Solicitante: 3",
+        "Lucas Solicitante: 0",
+        "Lina Demo: 0",
+        "-- Utilizacion (horas de reservas finalizadas) --",
+        "Sala 101: 0.0 h",
+        "Laboratorio de redes: 0.0 h",
+        "Proyector 3: 0.0 h",
+        "Auditorio principal: 0.0 h",
+        "Portatil 12: 0.0 h",
+        "Sala Taller: 2.0 h",
+        "-- Recursos mas solicitados --",
+        "Sala Taller: 3",
+        "Sala 101: 0",
+        "Laboratorio de redes: 0",
+        "Proyector 3: 0",
+        "Auditorio principal: 0",
+        "Portatil 12: 0"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/P10.txt",
+      "capturas": [
+        "capturas/P10-reportes-2.png",
+        "capturas/P10-reportes.png"
+      ]
+    },
+    {
+      "id": "REINICIO",
+      "hora": "2026-12-07T00:37:31.568598-05:00",
+      "actor": 3,
+      "entrada": [
+        "3",
+        "2",
+        "6",
+        "10",
+        "1",
+        "11",
+        "0",
+        "0"
+      ],
+      "esperado": [
+        "FINALIZADA | Taller A",
+        "RECHAZADA | Taller B",
+        "APROBADA | Taller C",
+        "APROBADA -> FINALIZADA",
+        "Su reserva 2 fue RECHAZADA"
+      ],
+      "obtenido": [
+        "#1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | FINALIZADA | Taller A",
+        "#2 usuario 3, recurso 6 | 2026-12-07 09:00 a 2026-12-07 11:00 | RECHAZADA | Taller B",
+        "#3 usuario 3, recurso 6 | 2026-12-07 10:00 a 2026-12-07 12:00 | APROBADA | Taller C",
+        "APROBADA -> FINALIZADA, 2026-12-07 00:37:25.172260, por el usuario 2",
+        "2026-12-07 00:37:25.121080 Su reserva 2 fue RECHAZADA"
+      ],
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/REINICIO.txt",
+      "capturas": [
+        "capturas/adicionales/REINICIO-persistencia.png"
+      ]
+    },
+    {
+      "id": "SQL",
+      "hora": "2026-12-07T00:37:34.403032-05:00",
+      "actor": "verificación técnica",
+      "entrada": "consultas.sql",
+      "esperado": "Base, esquema, extensión, cinco tablas, restricciones y filas",
+      "obtenido": "select current_database(), current_schema(), current_setting('server_version')\nunireserva_demo | aceptacion_final | 17.12\nselect extname from pg_extension where extname='btree_gist'\nbtree_gist\nselect tablename from pg_tables where schemaname=current_schema() order by 1\nhistorial_reserva\nnotificacion\nrecurso\nreserva\nusuario\nselect conname,pg_get_constraintdef(oid) from pg_constraint where connamespace=current_schema()::regnamespace and contype in ('f','x') order by 1\nexcl_reserva_aprobada_sin_solapamiento | EXCLUDE USING gist (recurso_id WITH =, tsrange(fecha_inicio, fecha_fin, '[)'::text) WITH &&) WHERE (((estado)::text = 'APROBADA'::text))\nfk_historial_reserva | FOREIGN KEY (reserva_id) REFERENCES reserva(id) ON DELETE RESTRICT\nfk_historial_usuario | FOREIGN KEY (usuario_responsable_id) REFERENCES usuario(id) ON DELETE RESTRICT\nfk_notificacion_reserva | FOREIGN KEY (reserva_id) REFERENCES reserva(id) ON DELETE RESTRICT\nfk_notificacion_usuario | FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE RESTRICT\nfk_reserva_recurso | FOREIGN KEY (recurso_id) REFERENCES recurso(id) ON DELETE RESTRICT\nfk_reserva_usuario | FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE RESTRICT\nselect id,nombre,rol from usuario order by id\n1 | Ana Admin | ADMINISTRADOR\n2 | Raul Responsable | RESPONSABLE\n3 | Sofia Solicitante | SOLICITANTE\n4 | Lucas Solicitante | SOLICITANTE\n5 | Lina Demo | SOLICITANTE\nselect id,nombre,estado from recurso order by id\n1 | Sala 101 | DISPONIBLE\n2 | Laboratorio de redes | DISPONIBLE\n3 | Proyector 3 | DISPONIBLE\n4 | Auditorio principal | DISPONIBLE\n5 | Portatil 12 | MANTENIMIENTO\n6 | Sala Taller | DISPONIBLE\nselect id,recurso_id,fecha_inicio,fecha_fin,estado,motivo from reserva order by id\n1 | 6 | 2026-12-07 08:00:00 | 2026-12-07 10:00:00 | FINALIZADA | Taller A\n2 | 6 | 2026-12-07 09:00:00 | 2026-12-07 11:00:00 | RECHAZADA | Taller B\n3 | 6 | 2026-12-07 10:00:00 | 2026-12-07 12:00:00 | APROBADA | Taller C\nselect reserva_id,estado_anterior,estado_nuevo,fecha_cambio,usuario_responsable_id from historial_reserva order by id\n1 | PENDIENTE | APROBADA | 2026-12-07 00:37:18.934672 | 2\n3 | PENDIENTE | APROBADA | 2026-12-07 00:37:23.110544 | 2\n2 | PENDIENTE | RECHAZADA | 2026-12-07 00:37:25.12108 | 2\n1 | APROBADA | FINALIZADA | 2026-12-07 00:37:25.17226 | 2\nselect reserva_id,mensaje from notificacion order by id\n1 | Su reserva 1 fue APROBADA\n3 | Su reserva 3 fue APROBADA\n2 | Su reserva 2 fue RECHAZADA\n",
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/consultas-postgresql.txt",
+      "capturas": [
+        "capturas/adicionales/SQL-2.png",
+        "capturas/adicionales/SQL-3.png",
+        "capturas/adicionales/SQL.png"
+      ]
+    },
+    {
+      "id": "VERIFY",
+      "hora": "2026-12-07T00:35:47.987315-05:00",
+      "actor": "verificación técnica",
+      "entrada": "mvnw clean verify",
+      "esperado": "56 unitarias y 8 de integración exitosas",
+      "obtenido": "BUILD SUCCESS; 56 + 8, cero fallos, errores u omisiones",
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/maven-verify.txt",
+      "capturas": [
+        "capturas/adicionales/VERIFY.png"
+      ]
+    },
+    {
+      "id": "ROLLBACK",
+      "hora": "2026-12-07T00:37:36.718227-05:00",
+      "actor": "verificación técnica",
+      "entrada": "mvnw clean verify",
+      "esperado": "Rollback de reserva, historial y notificación ante fallo de observador",
+      "obtenido": "<testcase name=\"haceRollbackDeReservaHistorialYNotificacionCuandoFallaUnObservador\" classname=\"com.unireserva.infrastructure.postgresql.PersistenciaPostgresIT\" time=\"0.354\" />\n  ",
+      "estado": "aprobado",
+      "transcripcion": "transcripciones/rollback.xml",
+      "capturas": [
+        "capturas/adicionales/VERIFY.png"
+      ]
+    }
+  ],
+  "sha256": {
+    "integracion-documental.md": "a93185d0b2c285b272f2adb00d4a53a5683607f033986df1ee67434d1191fc1e",
+    "README.md": "58df6d72e896cc9337f6b0a74592a111d46367392c39ab86f0af8d76a82263ca",
+    "capturas/P01-registro-usuario.png": "7896066e91d8c0929a17fd945015456d39ef70b88e3cd5e38604fd7e62cf992b",
+    "capturas/P02-registro-recurso.png": "7e2f97ce277bba0edc98470ce008c4e454a76b5180bda0fb36f9ada3fa5b9b71",
+    "capturas/P03-reserva-valida.png": "397f2eea9b420460ba9fff19f7b4e92f51b1eca4966f6b0849f52b4c333feaf1",
+    "capturas/P04-intervalo-invalido.png": "ddefa46af2de1e0585b6615cf19ff44e3f822d47094f895df34e2d48f27f1e6c",
+    "capturas/P05-aprobacion.png": "82a095ffb7ee8feaff2159c236493113a7a0caf80b26f69c1bb9ea21f4ca97c2",
+    "capturas/P06A-solicitudes.png": "25965b61836af3314b77b8c33832aa22f41ad8b566b09ac76755e1d149773f38",
+    "capturas/P06B-conflicto.png": "901ab8a61a691cc327b5049b0bbaaf2ffa8e12ce23cf341e6460c123cc2fdcf4",
+    "capturas/P07-mantenimiento.png": "10339bd7e9529d6b3e9ad1ae908ab967251dd377d8ff7f8b7daa710e19342b31",
+    "capturas/P08-autorizacion.png": "5375cc8ee5e516e138181cae6391dde9ae1683fee99eff241d791e10b655acfd",
+    "capturas/P09A-historial.png": "3de52c3fa0524ab11f93607e8d42024afb9db88d9858bbc4a9e8b521f3ae68e6",
+    "capturas/P09B-avisos.png": "6dc4f2464652cff01ea0252f9f19061101400586d046218bb7b611883babc75d",
+    "capturas/P10-reportes-2.png": "af93c34ceccfe2cb6c845a33ca276e17c7864b33fe7f1e3b4a1caf1cbd8c7f29",
+    "capturas/P10-reportes.png": "6e7c3a5f2d4eaf175df76730bb4d45b253a0c30b8375a54cb3be629ef4b03ed3",
+    "reproduccion/Consulta.java": "edc582903b8a2d11809e8ab7f94473c34f1bcda83733c87d7d8c1b578e776ff6",
+    "reproduccion/consultas.sql": "0aaaabcff73ee6b3549404b85c56ddb930c3c74bbebe5b5b577e088427ff64d1",
+    "reproduccion/instrucciones.md": "adfb983bfe66cc430b555b2a3399ac337c140d4be65b020a8a55c72d6eebb28e",
+    "reproduccion/P01.txt": "afc63372d3847d58c910d63b1847ed83d3f5281c42e15ed4886d2d614a548c26",
+    "reproduccion/P02.txt": "b53fc74a3f190113ef26fc4d499deaba1b3d7e0507a72ba845a3c4c551ef4053",
+    "reproduccion/P03.txt": "e6311fc3e81990b7d85a9b5fa2c73fab7a38262acff9160b58be84882fd8cca6",
+    "reproduccion/P04.txt": "2738c8aa3968b4c8a50711748c0c24e87c61f6305995458e3ade358d3710bb7f",
+    "reproduccion/P05.txt": "770877df308db7b232121997b789837f5c85fb38267dbc9995bf6f9f7b64a0b2",
+    "reproduccion/P06A.txt": "4616466d7763eb564cf952e91c8a53ef9f5ce4bfbfbdb33b9e2e9e349d887ce1",
+    "reproduccion/P06B.txt": "95fcfd47c049360ecf1f19142f8479e992dde06fec12412d12227b8b871ce8f2",
+    "reproduccion/P07.txt": "291bb337bcb124209afd01adbe7dab66d395b932f0d0ed90b48d4f40b0dd2231",
+    "reproduccion/P08.txt": "8dbd823b3681689b5b54322b49d3f9838bdccf29c7888592ceac14239175536d",
+    "reproduccion/P09A.txt": "7b6a5b2aef8512e62cca6585dccac9a06d4948b57a9c975a05046d56dd5a54b0",
+    "reproduccion/P09B.txt": "33ef8e457fff76fc70afdd6e61d4589e1f4d630b703b86ffa1ff4905824eba30",
+    "reproduccion/P10.txt": "b33b3a32ae64d475baae863600f447fed7f4ff79acd83fb2c3ae539366da08ed",
+    "reproduccion/REINICIO.txt": "cef836b545e4e1d396245575f8de743256597ddebd153a4e22c1edc99d249e78",
+    "transcripciones/consultas-postgresql.txt": "48d9b0daf6d41dc3f0f2902a77538cbba61156d843bd14b2ae999b6b0ce4a4a9",
+    "transcripciones/maven-verify.txt": "76ae45b7da7d1e2b457f259e7aef2e0c02e64505bc5489b7cf0e22cc6e53980c",
+    "transcripciones/P01.txt": "658881aa5ac6b17da0581d2f963705dadb1857e40dc2e02cccda30a9aa210d10",
+    "transcripciones/P02.txt": "a8aa85d832145810f2a27690a382d78147faf70df98782fe67dcf5c7bfcf4399",
+    "transcripciones/P03.txt": "fcb08224d1fbe2fdf1c50acad9784fb9d567a0e1d2e0bcfa8c8b052d152b7652",
+    "transcripciones/P04.txt": "4f564920e5ba8ac233548084fee9a196c7d4ce5bdd2ff461c8e59447a0de6e48",
+    "transcripciones/P05.txt": "ca04f95cea2d01225f934c2ec140b1d2723fb66a6c19105cdc5c18c68d94d289",
+    "transcripciones/P06A.txt": "4231ce43697d5d9d71ccb4e150f1364abf48046a8eebb04d762ee0528e4a0713",
+    "transcripciones/P06B.txt": "9d0c72d4b9ca0998a94eecfcd0cb42f8ed8e7b78bf6c0ddf172b9104105309fd",
+    "transcripciones/P07.txt": "b8f4964b22e5c77d71daee86118933b13185f63255ab1ea6d024d4d7907886cc",
+    "transcripciones/P08.txt": "cbb7deab1db546df0ccc07f1da29f31c027976bb6621483830251004f7d88fd2",
+    "transcripciones/P09A.txt": "a69a1da803ced741ce5b183f8bb2916d3e061b049e7d9670f06ad2837ece8584",
+    "transcripciones/P09B.txt": "517214e960d6e464e3be10c92b661aee9f970511e5f573cdd0cb97ffe056cda3",
+    "transcripciones/P10.txt": "1171094e97f42e57bb5cfedc401f8f2ed79d0aa2fe4ba52f86032e5431b68388",
+    "transcripciones/REINICIO.txt": "aca716cabff306338f4354cb3a05d3825d28ecafb8df95f41796f0f574ca4d95",
+    "transcripciones/rollback.xml": "230cf7bb044d2f9ddc77c36eeb7ba9c4018ceccb71ec7a0ade35b88724aaa7a1",
+    "transcripciones/sesion-1.txt": "f083c5a00c4d9ccdd4e799575f4c82a9699d7426684c85937dcb15cf3ee6fc8c",
+    "transcripciones/sesion-2.txt": "f6df2cc67a457f73dbb0d72f34f05eccd854a4e8cf01d5174d20c5aec0d19585",
+    "capturas/adicionales/REINICIO-persistencia.png": "35764f448ac76a2adaabab2cbe948e51cc3a2d84c51e36a36c638ba2bbcd5e32",
+    "capturas/adicionales/SQL-2.png": "0666c353be0545bab82a68a74dddde119d7884992577b82bcc2732939144ba6b",
+    "capturas/adicionales/SQL-3.png": "cb15bb2df1f5569e86610dd688643382e34524647969d5f1d4d28df52b85290b",
+    "capturas/adicionales/SQL.png": "c59149ec621a61473313a0fe0f00456e76a4df9e97b84ab013304d451e395c44",
+    "capturas/adicionales/VERIFY.png": "b8cf8678eff0dc9c11503e83cb760a820b0fbeda334a333e1d219f846057a96f"
+  }
+}

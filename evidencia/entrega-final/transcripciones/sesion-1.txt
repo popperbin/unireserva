@@ -1,0 +1,719 @@
+=== P01 ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 1
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> Nombre: Correo: 1. ADMINISTRADOR
+2. SOLICITANTE
+3. RESPONSABLE
+Rol: Usuario registrado con id 5
+-- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> 1. Ana Admin <admin@unireserva.edu> ADMINISTRADOR
+2. Raul Responsable <responsable@unireserva.edu> RESPONSABLE
+3. Sofia Solicitante <sofia@unireserva.edu> SOLICITANTE
+4. Lucas Solicitante <lucas@unireserva.edu> SOLICITANTE
+5. Lina Demo <lina@example.invalid> SOLICITANTE
+-- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> Usuario actual: 1
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P02 ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 1
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> Nombre: 1. SALA
+2. LABORATORIO
+3. EQUIPO_COMPUTO
+4. PROYECTOR
+5. AUDITORIO
+6. VEHICULO
+Tipo: Descripcion: Ubicacion: Recurso registrado con id 6
+-- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> 1. Sala 101 [SALA] Bloque A - 30 puestos (DISPONIBLE)
+2. Laboratorio de redes [LABORATORIO] Bloque B - 20 equipos (DISPONIBLE)
+3. Proyector 3 [PROYECTOR] Bodega - HDMI (DISPONIBLE)
+4. Auditorio principal [AUDITORIO] Edificio central - 200 puestos (DISPONIBLE)
+6. Sala Taller [SALA] Bloque D - 24 puestos (DISPONIBLE)
+-- Usuarios y recursos --
+1. Registrar usuario
+2. Asignar rol
+3. Consultar usuarios
+4. Registrar recurso
+5. Modificar recurso
+6. Cambiar estado de recurso
+7. Consultar recursos
+8. Consultar recursos disponibles
+0. Volver
+> Usuario actual: 1
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P03 ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Reserva creada con id 1 (PENDIENTE)
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> #1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | PENDIENTE | Taller A
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P04 ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Error: La fecha final debe ser posterior a la inicial
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> #1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | PENDIENTE | Taller A
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+select count(*) as total from reserva
+1
+select count(*) as invalidas from reserva where motivo='Fecha invertida'
+0
+
+=== P08 ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id de la reserva: Error: El rol SOLICITANTE no puede realizar esta operacion
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> #1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | PENDIENTE | Taller A
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P07 ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Error: El recurso Portatil 12 esta MANTENIMIENTO
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P05 ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 2
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id de la reserva: Reserva aprobada.
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> #1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | APROBADA | Taller A
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 2
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P06A ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Reserva creada con id 2 (PENDIENTE)
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id del recurso: Inicio (aaaa-mm-dd hh:mm): Fin (aaaa-mm-dd hh:mm): Motivo: Reserva creada con id 3 (PENDIENTE)
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P06B ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 2
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id de la reserva: Error: El recurso ya tiene una reserva aprobada en ese horario
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id de la reserva: Reserva aprobada.
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> #1 usuario 3, recurso 6 | 2026-12-07 08:00 a 2026-12-07 10:00 | APROBADA | Taller A
+#2 usuario 3, recurso 6 | 2026-12-07 09:00 a 2026-12-07 11:00 | PENDIENTE | Taller B
+#3 usuario 3, recurso 6 | 2026-12-07 10:00 a 2026-12-07 12:00 | APROBADA | Taller C
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 2
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P09A ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 2
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id de la reserva: Reserva rechazada.
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id de la reserva: Reserva finalizada.
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Id de la reserva: PENDIENTE -> APROBADA, 2026-12-07 00:37:18.934672, por el usuario 2
+APROBADA -> FINALIZADA, 2026-12-07 00:37:25.172260, por el usuario 2
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 2
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P09B ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> 2026-12-07 00:37:18.934672 Su reserva 1 fue APROBADA
+2026-12-07 00:37:23.110544 Su reserva 3 fue APROBADA
+2026-12-07 00:37:25.121080 Su reserva 2 fue RECHAZADA
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 3
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
+
+=== P10 ===
+UniReserva
+Usuarios de demostracion: 1 Ana Admin (ADMINISTRADOR), 2 Raul Responsable (RESPONSABLE), 3 Sofia Solicitante (SOLICITANTE), 4 Lucas Solicitante (SOLICITANTE)
+Id de usuario: Usuario actual: 2
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> -- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> -- Reservas por estado --
+PENDIENTE: 0
+APROBADA: 1
+RECHAZADA: 1
+CANCELADA: 0
+FINALIZADA: 1
+-- Reservas por usuario --
+Ana Admin: 0
+Raul Responsable: 0
+Sofia Solicitante: 3
+Lucas Solicitante: 0
+Lina Demo: 0
+-- Utilizacion (horas de reservas finalizadas) --
+Sala 101: 0.0 h
+Laboratorio de redes: 0.0 h
+Proyector 3: 0.0 h
+Auditorio principal: 0.0 h
+Portatil 12: 0.0 h
+Sala Taller: 2.0 h
+-- Recursos mas solicitados --
+Sala Taller: 3
+Sala 101: 0
+Laboratorio de redes: 0
+Proyector 3: 0
+Auditorio principal: 0
+Portatil 12: 0
+-- Reservas y reportes --
+1. Crear reserva
+2. Aprobar reserva
+3. Rechazar reserva
+4. Cancelar reserva
+5. Finalizar reserva
+6. Consultar reservas
+7. Consultar por estado
+8. Consultar por usuario
+9. Consultar por recurso
+10. Ver historial de una reserva
+11. Ver mis notificaciones
+12. Ver reportes
+0. Volver
+> Usuario actual: 2
+1. Usuarios y recursos
+2. Reservas y reportes
+3. Cambiar de usuario
+0. Salir
+> Hasta luego.
