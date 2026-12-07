@@ -2,6 +2,7 @@ package com.unireserva.consola;
 
 import java.io.IOException;
 
+import com.unireserva.application.PersistenciaException;
 import com.unireserva.application.RecursoComandos;
 import com.unireserva.application.RecursoConsultas;
 import com.unireserva.application.UsuarioComandos;
@@ -52,7 +53,7 @@ public class MenuAdministracion {
 				return;
 			try {
 				atender(actor, opcion);
-			} catch (ReglaNegocioException | AccesoDenegadoException e) {
+			} catch (ReglaNegocioException | AccesoDenegadoException | PersistenciaException e) {
 				entrada.mostrar("Error: " + e.getMessage());
 			}
 		}

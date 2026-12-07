@@ -12,6 +12,25 @@ jobs:
   verificar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      UNIRESERVA_DB_URL: jdbc:postgresql://localhost:5432/unireserva
+      UNIRESERVA_DB_USER: unireserva
+      UNIRESERVA_DB_PASSWORD: unireserva_ci_password
+      UNIRESERVA_TEST_DB_URL: jdbc:postgresql://localhost:5432/unireserva_test
+      UNIRESERVA_TEST_DB_USER: unireserva_test
+      UNIRESERVA_TEST_DB_PASSWORD: unireserva_test_ci_password
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -19,9 +38,23 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Compilar y probar
+      - name: Preparar bases y usuarios separados
+        env:
+          PGPASSWORD: postgres_ci_password
+        run: |
+          command -v psql >/dev/null || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+          psql -X -v ON_ERROR_STOP=1 -h localhost -U postgres -d postgres <<'SQL'
+          CREATE ROLE unireserva LOGIN PASSWORD 'unireserva_ci_password';
+          CREATE ROLE unireserva_test LOGIN PASSWORD 'unireserva_test_ci_password';
+          CREATE DATABASE unireserva OWNER unireserva;
+          CREATE DATABASE unireserva_test OWNER unireserva_test;
+          REVOKE CONNECT ON DATABASE unireserva FROM PUBLIC;
+          REVOKE CONNECT ON DATABASE unireserva_test FROM PUBLIC;
+          SQL
+        shell: bash
+      - name: Compilar, probar e integrar con PostgreSQL de pruebas
         run: ./mvnw -B verify
-      # Arranca el JAR real, elige "0. Salir" y exige el mensaje de despedida.
-      - name: Arrancar la consola
+      # Arranca el JAR real contra la base operativa, elige "0. Salir" y exige el mensaje de despedida.
+      - name: Arrancar la consola contra base operativa
         run: echo 0 | timeout 60 java -jar target/unireserva-*.jar | tee consola.log && grep -q "Hasta luego" consola.log
         shell: bash
