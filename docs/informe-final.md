@@ -334,7 +334,14 @@ Transiciones admitidas de una reserva
 | PENDIENTE o APROBADA | CANCELADA | Solicitante propietario | Sí |
 | APROBADA | FINALIZADA | Responsable | No |
 
-Cada transición posterior a la creación genera historial. RECHAZADA, CANCELADA y FINALIZADA son estados terminales. La cancelación y la finalización carecen de requisitos de hora adicionales.
+Cada transición posterior a la creación genera historial. RECHAZADA, CANCELADA y FINALIZADA son estados terminales. La cancelación y la finalización carecen de requisitos de hora adicionales. La figura RN1 muestra los caminos que puede seguir una solicitud.
+
+Figura RN1
+
+Ciclo de vida de una reserva
+
+![Ciclo de vida de una reserva](figuras/estados-reserva.png)
+Nota. Un intento de aprobación bloqueado por solapamiento conserva el estado PENDIENTE. El rechazo exige una decisión posterior del responsable. Solo el solicitante propietario puede cancelar.
 
 ### 6.1 Reglas complementarias y casos límite
 
@@ -539,7 +546,14 @@ La quinta vista recorre una situación concreta para comprobar si las otras cuat
 
 ### 13.1 Relación de vistas con el escenario de aprobación
 
-La vista lógica (figuras 5 y 9) describe una reserva y las relaciones con usuario, recurso, historial y notificación. La de desarrollo (figuras 3, 3A y 6) muestra qué paquetes y contratos colaboran y cómo se construye la fachada. La de procesos (figura 8) explica la secuencia de autorización, validación, escritura y publicación dentro de una transacción. La física (figura 10) sitúa la JVM y PostgreSQL en el entorno de demostración; JDBC conecta ambos. La vista de escenarios integra las anteriores: el responsable aprueba Taller A (08:00–10:00), encuentra un conflicto al aprobar Taller B (09:00–11:00) y aprueba Taller C (10:00–12:00). Tras rechazar B y finalizar A, recupera las tres reservas, el historial y los avisos en una JVM nueva. El escenario y sus resultados se incluyen en §17 y Anexo F. No se confunden niveles de detalle C4 con perspectivas 4+1.
+La vista lógica (figuras 5 y 9) describe una reserva y las relaciones con usuario, recurso, historial y notificación. La de desarrollo (figuras 3, 3A y 6) muestra qué paquetes y contratos colaboran y cómo se construye la fachada. La de procesos (figura 8) explica la secuencia de autorización, validación, escritura y publicación dentro de una transacción. La física (figura 10) sitúa la JVM y PostgreSQL en el entorno de demostración; JDBC conecta ambos. La vista de escenarios integra las anteriores: el responsable aprueba Taller A (08:00–10:00), encuentra un conflicto al aprobar Taller B (09:00–11:00) y aprueba Taller C (10:00–12:00). Tras rechazar B y finalizar A, recupera las tres reservas, el historial y los avisos en una JVM nueva. El escenario y sus resultados se incluyen en §17 y Anexo F. No se confunden niveles de detalle C4 con perspectivas 4+1. La figura 3B compara las tres solicitudes sobre un mismo eje horario.
+
+Figura 3B
+
+Intervalos solicitados para Sala Taller
+
+![Intervalos solicitados para Sala Taller](figuras/horarios-sala-taller.png)
+Nota. Las barras representan los horarios solicitados el 7 de diciembre. B comparte con A el tramo de 09:00 a 10:00 y permanece pendiente hasta el rechazo explícito. C comienza a las 10:00 y se aprueba.
 
 ## 14. Diagramas UML y entidad–relación
 
@@ -1432,15 +1446,15 @@ Antes de P05, la reserva 1 está pendiente. P08 demuestra que el rol solicitante
 
 Una consulta directa identificó PostgreSQL 17.12, la base unireserva_demo y el esquema aceptacion_final. El catálogo de la base confirmó la extensión btree_gist, cinco tablas y seis claves foráneas con borrado restringido. El resultado final fue de cinco usuarios, seis recursos, tres reservas, cuatro transiciones y tres avisos. La reproducción independiente de la auditoría obtuvo los mismos conteos y estados. Justo después de P04 había una reserva y ninguna con el motivo «Fecha invertida». Las marcas de tiempo dependen de cada ejecución.
 
-Figura F1. Base, esquema, versión, tablas y exclusión
+Figura F1. Base, esquema, versión y restricción de exclusión
 
-![Figura F1. Base, esquema, versión, tablas y exclusión](../evidencia/entrega-final/capturas/adicionales/SQL.png)
-Nota. Captura de consulta JDBC del ensayo final (7/12/2026).
+![Figura F1. Base, esquema, versión y restricción de exclusión](figuras/sql-f1-detalle.png)
+Nota. Extractos de la captura SQL del ensayo del 7 de diciembre de 2026. La exclusión se aplica a reservas aprobadas del mismo recurso. El intervalo [inicio, fin) permite que una reserva comience cuando termina la anterior.
 
 Figura F2. Claves foráneas, usuarios y recursos
 
-![Figura F2. Claves foráneas, usuarios y recursos](../evidencia/entrega-final/capturas/adicionales/SQL-2.png)
-Nota. Captura de consulta JDBC; se observan Lina Demo y Sala Taller.
+![Figura F2. Claves foráneas, usuarios y recursos](figuras/sql-f2-detalle.png)
+Nota. Extractos de la captura SQL-2. La clave fk_reserva_recurso restringe el borrado del recurso referenciado. Las filas 5 y 6 identifican a Lina Demo y a Sala Taller en sus respectivas tablas.
 
 Figura F3. Reservas, historial y avisos persistidos
 

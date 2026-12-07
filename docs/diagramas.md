@@ -319,3 +319,31 @@ classDiagram
     RegistroHistorial ..|> ObservadorReserva
     NotificadorReserva ..|> ObservadorReserva
 ```
+
+## Ciclo de vida de una reserva (figura RN1)
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDIENTE : Crear solicitud
+    PENDIENTE --> APROBADA : Aprobar
+    PENDIENTE --> RECHAZADA : Rechazar
+    PENDIENTE --> CANCELADA : Cancelar
+    APROBADA --> CANCELADA : Cancelar
+    APROBADA --> FINALIZADA : Finalizar
+```
+
+Un intento bloqueado por solapamiento conserva la solicitud pendiente. El responsable decide si la rechaza posteriormente. El solicitante propietario puede cancelar su reserva mientras esté pendiente o aprobada.
+
+## Horarios solicitados de Sala Taller (figura 3B)
+
+```mermaid
+gantt
+    title Solicitudes del 7 de diciembre de 2026
+    dateFormat YYYY-MM-DD HH:mm
+    axisFormat %H:%M
+    Taller A (aprobada) :a, 2026-12-07 08:00, 2h
+    Taller B (aprobación bloqueada) :b, 2026-12-07 09:00, 2h
+    Taller C (aprobada) :c, 2026-12-07 10:00, 2h
+```
+
+Las barras representan los intervalos solicitados. Posteriormente el responsable rechazó B y finalizó A.
