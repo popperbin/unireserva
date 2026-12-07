@@ -1,6 +1,6 @@
 # Diagramas de UniReserva
 
-Referencia de implementación: [PR #14 · `ea14710`](https://github.com/popperbin/unireserva/commit/ea14710ce4caa86ea7b8861c490f8f86785b1118). El [informe](https://docs.google.com/document/d/1v1jjAtZVMeFgL8J0I3Xqz27Gxh6wwQcu5zQDGrinKbE/edit) explica las decisiones. El [guion](demo/guion.md) reproduce el escenario de aprobación.
+Referencia de implementación: [Código funcional · `40181eb`](https://github.com/popperbin/unireserva/commit/40181eb8efb8f91acbe5555cd20f21c6c408bcb5). El [informe](https://docs.google.com/document/d/1v1jjAtZVMeFgL8J0I3Xqz27Gxh6wwQcu5zQDGrinKbE/edit) explica las decisiones. El [guion](demo/guion.md) reproduce el escenario de aprobación.
 
 ## 1. C4 · Contexto
 
@@ -93,7 +93,9 @@ flowchart LR
 
 Los servicios verifican los permisos después de seleccionar un actor por ID. El historial del solicitante se limita a sus reservas.
 
-## 5. UML · Clases de la aprobación
+## 5. C4 nivel 4 y UML · Código de la aprobación
+
+Ampliación del componente de aplicación del JAR. ReservaFacade coordina el cambio de estado y depende de los contratos de repositorio y transacción. MenuReservas representa al cliente externo al componente.
 
 ```mermaid
 classDiagram

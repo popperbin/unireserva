@@ -1,5 +1,7 @@
 # Instrucciones para asistentes de IA
 
+Entrega académica: consultar entrega-final/README.md y evidencia/entrega-final/manifiesto.json para identificar el escenario y el código de referencia.
+
 Proyecto académico de dos estudiantes: deben poder entender y defender cada línea. El enunciado del profesor prevalece.
 
 ## Estado
