@@ -2,7 +2,7 @@
 
 Diseño de partida. Las decisiones de entrega se consolidan en [cinco ADR](decisiones.md) y en el [informe](informe-final.md).
 
-> Documento histórico de planificación y contratos. Para la entrega con PostgreSQL, consulta el [informe final](informe-final.md), los [diagramas actuales](diagramas.md) y el [guion de demostración](demo/guion.md), basados en el PR #14.
+> Documento histórico de planificación y contratos. Para la entrega con PostgreSQL, consulta el [informe final](informe-final.md), los [diagramas actuales](diagramas.md) y el [guion de demostración](demo/guion.md), correspondientes al ensayo final de Sala Taller. El diseño entregado añade una sexta dependencia a la fachada: el límite transaccional que coordina las escrituras de reserva, historial y aviso.
 
 **Equipo: Mateo Avellaneda y Nicolain de Castro. Diseño ratificado** (documento maestro v0.6). **Etapa 1: contratos y dominio en código; servicios, repositorios en memoria y menús pendientes.** Entrega: 2 de diciembre de 2026. Actualizado el 27 de noviembre de 2026. Preparado con asistencia de Claude Code.
 

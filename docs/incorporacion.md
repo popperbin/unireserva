@@ -1,6 +1,6 @@
 # Guía de incorporación
 
-Para reproducir el cierre, seguir el [manual del ensayo final](../evidencia/entrega-final/reproduccion/instrucciones.md).
+Para reproducir Sala Taller, utilice el [guion de demostración](demo/guion.md) con el código y las entradas de la entrega actual. El código funcional corresponde a 40181eb. Los archivos de entrada se incorporaron después y están incluidos en main.
 
 Para Windows con PowerShell. Se necesitan Git, JDK 21 y PostgreSQL.
 

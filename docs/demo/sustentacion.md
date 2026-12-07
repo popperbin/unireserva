@@ -7,13 +7,13 @@ Mateo presenta el problema, los modelos y los casos de aceptación. Nicolain exp
 Mateo · 0–4 min
 
 Qué señalar
-Abre con el caso de Sala 101. El orden de la exposición es problema, diseño y evidencia.
+Abre con la solicitud de Sala Taller. El orden de la exposición es problema, diseño y evidencia.
 
 Qué decir
 UniReserva centraliza las solicitudes de recursos universitarios, aplica reglas antes de aprobarlas y conserva las decisiones tras reiniciar. Es un prototipo Java 21 de consola con PostgreSQL por JDBC.
 
 Para defenderlo
-El informe final v1.4 identifica main 40181eb como entrega. 8821e23 es el antecedente con memoria.
+Distingue la ejecución en memoria del ensayo con datos que persisten al reiniciar.
 
 Pase
 Pasemos al problema concreto que queremos resolver.
@@ -26,7 +26,7 @@ Qué señalar
 Señala las dos barras y el cruce de 09:00 a 10:00.
 
 Qué decir
-La clase pide de 08:00 a 10:00 y la tutoría, de 09:00 a 11:00. Las dos pueden registrarse pendientes. Una vez aprobada la primera, el sistema bloquea aprobar la segunda en esa sala.
+Taller A solicita la sala de 08:00 a 10:00 y Taller B de 09:00 a 11:00. Las dos pueden registrarse pendientes. Una vez aprobada la primera, el sistema bloquea aprobar la segunda en esa sala.
 
 Para defenderlo
 Es un escenario ficticio. La regla RN-04 se aplica a intervalos aprobados del mismo recurso. La aplicación informa el conflicto y PostgreSQL lo protege al escribir.
@@ -83,7 +83,7 @@ Qué decir
 El dominio conserva las reglas. La aplicación define servicios y puertos. Main ensambla el menú y los repositorios JDBC para ejecutar el JAR, o adaptadores en memoria para pruebas.
 
 Para defenderlo
-Main.armarPostgres crea conexión, esquema, repositorios y TransaccionPostgres. Main.armarCon recibe los puertos. PR #11 integró JDBC y ensayo histórico del PR #14 ajustó la configuración operativa con .env.
+Main.armarPostgres crea conexión, esquema, repositorios y TransaccionPostgres. Main.armarCon recibe los puertos. La configuración local identifica el servidor que comparten los cuatro repositorios.
 
 Pase
 Ese ensamblaje también se puede explicar con las vistas del modelo 4+1.
@@ -216,7 +216,7 @@ Mostremos el mismo caso en la consola y comprobemos qué se conserva.
 
 ### 17. ¿Qué pasa al intentar la segunda aprobación?
 
-Mateo y Nicolain · Usar la base aislada y los datos del ensayo final del 7/12: Sala Taller, recurso 6; tres solicitudes de Sofía, 08–10, 09–11 y 10–12. Aprobar la primera, bloquear la segunda, aprobar la consecutiva, rechazar la segunda y finalizar la primera; consultar historial, avisos y reportes; cerrar y reiniciar. Si se reproduce en base distinta, usar IDs reales. El caso inicial de Sala 101 de la diapositiva 2 es ilustrativo.
+Mateo y Nicolain · Usar la base aislada y los datos del ensayo final del 7/12: Sala Taller, recurso 6; tres solicitudes de Sofía, 08–10, 09–11 y 10–12. Aprobar la primera, bloquear la segunda, aprobar la consecutiva, rechazar la segunda y finalizar la primera; consultar historial, avisos y reportes; cerrar y reiniciar. Si se reproduce en base distinta, usar IDs reales. Relaciona el conflicto de B con la franja de la diapositiva 2.
 
 ### 18. El conflicto se bloquea; el turno contiguo se aprueba
 
@@ -272,7 +272,7 @@ Usar las entradas ordenadas de [la reproducción](../../evidencia/entrega-final/
 
 | Pregunta | Respuesta que se puede mostrar en el código |
 |---|---|
-| ¿Qué se cambió al migrar a PostgreSQL? | Main conecta repositorios JDBC y una transacción. Comparen el paquete domain entre 8821e23 y ea14710. Los estados y el cálculo del solapamiento siguen en las mismas clases. |
+| ¿Qué se cambió al migrar a PostgreSQL? | Main conecta repositorios JDBC y una transacción. Comparen el paquete domain entre 8821e23 y 40181eb. Los estados y el cálculo del solapamiento siguen en las mismas clases. |
 | ¿Cómo se relacionan Repository e inyección de dependencias? | ReservaFacade recibe el puerto ReservaRepository por constructor. Main elige la implementación. La prueba unitaria puede entregar un repositorio en memoria. |
 | ¿Por qué hablamos de CQRS básico? | ReservaFacade cambia una reserva y ReporteConsultas lee los datos para calcular resultados. Comparten almacenamiento y tienen responsabilidades distintas. |
 | ¿Qué aportan Facade y Observer al aprobar? | El menú invoca una operación. La fachada comprueba permisos y disponibilidad, guarda y publica el cambio. RegistroHistorial y NotificadorReserva reaccionan al mismo evento. |

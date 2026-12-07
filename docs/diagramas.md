@@ -105,6 +105,10 @@ classDiagram
         +crearReserva()
         +aprobarReserva()
     }
+    class RecursoRepository {
+        <<interface>>
+        +buscarPorId()
+    }
     class ControlAcceso
     class ValidadorDisponibilidad
     class Reserva {
@@ -130,6 +134,8 @@ classDiagram
     class RegistroHistorial
     class NotificadorReserva
     MenuReservas --> ReservaFacade
+    ReservaFacade --> RecursoRepository
+    PublicadorReserva --> RegistroHistorial : obligatorio
     ReservaFacade --> ControlAcceso
     ReservaFacade --> ValidadorDisponibilidad
     ReservaFacade --> Reserva
@@ -205,7 +211,7 @@ sequenceDiagram
     end
 ```
 
-La transacción abarca las tres escrituras. GiST impide dos aprobaciones solapadas del mismo recurso. Una solicitud rechazada por conflicto al intentar aprobar permanece pendiente.
+La transacción abarca las tres escrituras. GiST impide dos aprobaciones solapadas del mismo recurso. Cuando se bloquea una aprobación por conflicto, la solicitud permanece pendiente. Solo una decisión posterior de rechazo cambia su estado a RECHAZADA.
 
 ## 8. Modelo entidad–relación
 
@@ -282,3 +288,34 @@ flowchart LR
 ```
 
 Las pruebas de integración apuntan a una base de pruebas separada. El esquema se inicializa al arrancar la aplicación. Los datos de demostración iniciales se cargan cuando los repositorios correspondientes están vacíos.
+
+## Clases del dominio y contratos de aplicación
+
+La figura 5 del informe expresa las asociaciones mediante identificadores. La clase Reserva guarda los identificadores del solicitante y del recurso. Cada notificación identifica a su destinatario y a la reserva que originó el aviso.
+
+```mermaid
+classDiagram
+    Usuario "1" <-- "0..*" Reserva : usuarioId
+    Recurso "1" <-- "0..*" Reserva : recursoId
+    Reserva "1" <-- "0..*" HistorialReserva : reservaId
+    Reserva "1" <-- "0..*" Notificacion : reservaId
+    Usuario "1" <-- "0..*" HistorialReserva : usuarioResponsableId
+    Usuario "1" <-- "0..*" Notificacion : usuarioId
+```
+
+La figura 6 amplía la coordinación de una transición. El historial se entrega al construir el publicador y se ejecuta antes de los suscriptores. El notificador guarda un aviso solamente para aprobación, rechazo y cancelación.
+
+```mermaid
+classDiagram
+    MenuReservas --> ReservaFacade
+    ReservaFacade --> ControlAcceso
+    ReservaFacade --> ReservaRepository
+    ReservaFacade --> Transaccion
+    ReservaFacade --> PublicadorReserva
+    ReservaRepositoryPostgres ..|> ReservaRepository
+    TransaccionPostgres ..|> Transaccion
+    PublicadorReserva --> RegistroHistorial : obligatorio
+    PublicadorReserva --> ObservadorReserva : suscriptores
+    RegistroHistorial ..|> ObservadorReserva
+    NotificadorReserva ..|> ObservadorReserva
+```
