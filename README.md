@@ -85,7 +85,7 @@ Si `.\mvnw.cmd -v` no muestra Java 21, ver la [guía de incorporación](docs/inc
 
 ## Demostración y verificación
 
-Material de sustentación del PR #14: [informe final](docs/informe-final.md), [diagramas](docs/diagramas.md) y [guion de demostración con dos sesiones](docs/demo/guion.md). Los tres usan como referencia el mismo commit de implementación, `5004ec8`.
+Material de sustentación del PR #14: [informe final](https://docs.google.com/document/d/1v1jjAtZVMeFgL8J0I3Xqz27Gxh6wwQcu5zQDGrinKbE/edit), [diagramas](docs/diagramas.md) y [guion de demostración con dos sesiones](docs/demo/guion.md). Los tres usan como referencia el mismo commit de implementación, `ea14710`.
 
 En una base recién inicializada, el usuario 1 es la administradora, el 2 es el responsable y los usuarios 3 y 4 son solicitantes. En el menú principal, 1 abre usuarios y recursos, 2 abre reservas y reportes, 3 cambia de usuario y 0 sale. Los servicios aplican los permisos del rol.
 

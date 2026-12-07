@@ -1,15 +1,15 @@
 # Demostración y sustentación de UniReserva
 
-**Versión de referencia:** [PR #14 · `5004ec8`](https://github.com/popperbin/unireserva/commit/5004ec8609b0338feaaced7eeec690d2e8f629af).
+**Versión de referencia:** [PR #14 · `ea14710`](https://github.com/popperbin/unireserva/commit/ea14710ce4caa86ea7b8861c490f8f86785b1118).
 
-Material de apoyo: [informe final](../informe-final.md) y [diagramas](../diagramas.md).
+Material de apoyo: [informe académico compartido](https://docs.google.com/document/d/1v1jjAtZVMeFgL8J0I3Xqz27Gxh6wwQcu5zQDGrinKbE/edit) y [diagramas](../diagramas.md).
 
 ## Preparación
 
-1. Usa un checkout del PR #14 y ejecuta los comandos desde la raíz del proyecto. Comprueba que el código fuente y el `pom.xml` coinciden con la revisión auditada.
+1. Usa la revisión de entrega de main y ejecuta los comandos desde la raíz del proyecto. Comprueba que el código fuente y el `pom.xml` coinciden con la revisión auditada.
 
    ```powershell
-   git diff --exit-code 5004ec8609b0338feaaced7eeec690d2e8f629af -- src pom.xml .env.example .mvn mvnw mvnw.cmd
+   git diff --exit-code ea14710ce4caa86ea7b8861c490f8f86785b1118 -- src pom.xml .env.example .mvn mvnw mvnw.cmd
    java -version
    ```
 
@@ -70,3 +70,17 @@ java -jar target/unireserva-0.1.0-SNAPSHOT.jar < docs/demo/sesion-2.txt
 - **Transacción y Observer.** Al aprobar, se guarda el nuevo estado y se publica el evento dentro de la unidad de trabajo. Historial y aviso se confirman juntos. La integración fuerza un fallo de observador y verifica el rollback.
 - **Reportes.** Los roles administrador y responsable los consultan. El conteo de solicitudes incluye todos los estados y la utilización cuenta las horas finalizadas.
 - **Identidad y alcance.** Elegir el ID simula el actor. Los casos probados cubren roles, sesión secuencial y persistencia tras reinicio. La autenticación real y la validación de transiciones concurrentes sobre la misma reserva quedan para evolución.
+
+## Preguntas para intercambiar durante el ensayo
+
+| Pregunta | Respuesta que se puede mostrar en el código |
+|---|---|
+| ¿Qué se cambió al migrar a PostgreSQL? | Main conecta repositorios JDBC y una transacción. Comparen el paquete domain entre 8821e23 y ea14710. Los estados y el cálculo del solapamiento siguen en las mismas clases. |
+| ¿Cómo se relacionan Repository e inyección de dependencias? | ReservaFacade recibe el puerto ReservaRepository por constructor. Main elige la implementación. La prueba unitaria puede entregar un repositorio en memoria. |
+| ¿Por qué hablamos de CQRS básico? | ReservaFacade cambia una reserva y ReporteConsultas lee los datos para calcular resultados. Comparten almacenamiento y tienen responsabilidades distintas. |
+| ¿Qué aportan Facade y Observer al aprobar? | El menú invoca una operación. La fachada comprueba permisos y disponibilidad, guarda y publica el cambio. RegistroHistorial y NotificadorReserva reaccionan al mismo evento. |
+| ¿Qué pasa si falla un observador? | La transacción JDBC se revierte. En PersistenciaPostgresIT se comprueba el estado de la reserva y de sus registros asociados tras el fallo. |
+| ¿Qué impide guardar datos incoherentes? | Las claves foráneas vinculan usuarios, recursos y reservas. Una exclusión GiST impide intervalos aprobados superpuestos para un recurso. El extremo final abierto permite turnos consecutivos. |
+| ¿Qué limitación importa al desplegar? | La consola simula identidad mediante un ID. La autenticación y el control general de transiciones concurrentes sobre una misma reserva requieren trabajo adicional. |
+
+Para el recorrido extendido del PR #12, usen otra base de demostración vacía y [sus 122 entradas](entrada-extendida.txt). Mateo opera las solicitudes y Nicolain sigue la fachada. Intercambien roles para explicar los permisos, la cancelación y los reportes. El [recorrido histórico por las clases](https://github.com/popperbin/unireserva/pull/12/files) conserva la explicación de la versión en memoria.

@@ -1,4 +1,6 @@
-# UniReserva | Informe final
+# UniReserva | Registro técnico histórico del ensayo
+
+El [informe académico compartido](https://docs.google.com/document/d/1v1jjAtZVMeFgL8J0I3Xqz27Gxh6wwQcu5zQDGrinKbE/edit) contiene la revisión de entrega. Este registro conserva la ejecución anterior identificada debajo.
 
 ## 1. Portada
 

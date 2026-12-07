@@ -1,6 +1,6 @@
 # Diagramas de UniReserva
 
-Referencia de implementación: [PR #14 · `5004ec8`](https://github.com/popperbin/unireserva/commit/5004ec8609b0338feaaced7eeec690d2e8f629af). El [informe](informe-final.md) explica las decisiones. El [guion](demo/guion.md) reproduce el escenario de aprobación.
+Referencia de implementación: [PR #14 · `ea14710`](https://github.com/popperbin/unireserva/commit/ea14710ce4caa86ea7b8861c490f8f86785b1118). El [informe](https://docs.google.com/document/d/1v1jjAtZVMeFgL8J0I3Xqz27Gxh6wwQcu5zQDGrinKbE/edit) explica las decisiones. El [guion](demo/guion.md) reproduce el escenario de aprobación.
 
 ## 1. C4 · Contexto
 
