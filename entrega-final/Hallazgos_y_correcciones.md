@@ -40,3 +40,7 @@ Para los fundamentos se contrastaron las guías oficiales de APA Style sobre for
 ## Límites
 
 La preparación de las notas y el guion permite evaluar la cobertura de la sustentación. La participación y el dominio individual deberán observarse durante la exposición. Los ensayos comprueban el comportamiento del prototipo en las condiciones descritas. La adopción institucional, el rendimiento bajo carga, la autenticación y la concurrencia general no formaron parte de las mediciones.
+
+## Segunda revisión de la presentación técnica
+
+La exportación revisada tiene 84 páginas, 33 tablas y 29 figuras. Los diez casos de uso ya tenían fichas tabulares. Se incorporaron 23 tablas para consultar permisos, transiciones, paquetes, alternativas arquitectónicas, escenarios de calidad, indicadores, brechas, hoja de ruta, pruebas de aceptación, diccionario de datos, operación, resultados de pruebas, trazabilidad y glosario. Los objetivos específicos se enumeraron y se separaron los campos de las decisiones ADR 004 y 005. Se conservaron los 18 destinos del índice.

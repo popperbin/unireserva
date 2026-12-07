@@ -92,7 +92,15 @@ En el escenario ficticio, el solicitante comunica el recurso y el intervalo nece
 
 Objetivo general: diseñar, documentar e implementar un prototipo funcional de gestión de recursos y reservas aplicando principios de arquitectura, patrones de diseño, atributos de calidad, modelado, decisiones arquitectónicas y alineación con las necesidades del negocio.
 
-Se persiguen cuatro objetivos específicos. Primero, identificar actores, permisos y reglas y traducirlos en operaciones de catálogo y reservas. Segundo, separar el núcleo de las tecnologías que lo rodean y documentar cómo colaboran los componentes mediante modelos y decisiones justificadas. Tercero, verificar el control de horarios y la conservación de las decisiones con pruebas de reglas, integración y aceptación. Cuarto, relacionar los reportes disponibles y los indicadores propuestos con necesidades de la organización ficticia.
+Objetivos específicos
+
+1. Identificar actores, permisos y reglas y traducirlos en operaciones de catálogo y reservas.
+
+2. Separar el núcleo de las tecnologías externas y documentar cómo colaboran los componentes mediante modelos y decisiones justificadas.
+
+3. Verificar el control de horarios y la conservación de las decisiones mediante pruebas unitarias, de integración y de aceptación.
+
+4. Relacionar los reportes y los indicadores propuestos con las necesidades de la organización ficticia.
 
 ### Relación entre objetivos y resultados
 
@@ -118,35 +126,179 @@ Exclusiones: frontend, API, autenticación real, correo externo, exportaciones, 
 
 ### 5.1 Matriz de permisos efectivos
 
-Administrador: registrar, asignar roles y consultar usuarios; registrar, modificar y cambiar estado de recursos; consultar todos los recursos, reservas e historiales y generar reportes; consultar sus avisos. No crea, aprueba, rechaza, cancela ni finaliza reservas.
+Tabla 1
 
-Solicitante: consultar recursos, crear reservas, consultar y filtrar las propias, cancelar las propias si el estado lo permite, consultar su historial y sus avisos. No administra usuarios ni recursos, ni decide solicitudes o genera reportes globales.
+Permisos por operación y rol
 
-Responsable: consultar recursos, todas las reservas e historiales; aprobar, rechazar y finalizar reservas; generar reportes y consultar sus avisos. No administra usuarios y recursos ni crea o cancela reservas.
+| Operación | Administrador | Solicitante | Responsable |
+|---|---|---|---|
+| Registrar usuarios, asignar roles y consultar usuarios | Sí | No | No |
+| Registrar, modificar y cambiar el estado de recursos | Sí | No | No |
+| Consultar recursos y recursos disponibles | Sí | Sí | Sí |
+| Crear una solicitud | No | Sí | No |
+| Consultar y filtrar reservas e historiales | Todas | Solo propias | Todas |
+| Aprobar, rechazar o finalizar | No | No | Sí |
+| Cancelar una reserva | No | Solo propias¹ | No |
+| Consultar avisos | Solo propios | Solo propios | Solo propios |
+| Generar los cuatro reportes | Sí | No | Sí |
+
+¹ El propietario puede cancelar una reserva pendiente o aprobada.
 
 Todos los servicios verifican existencia y actividad del actor. El menú permite seleccionar un ID y mostrar opciones; la autorización se exige en la aplicación. La consulta de recursos disponibles filtra por estado DISPONIBLE, no representa un calendario de disponibilidad por intervalo.
 
 ### 5.2 Casos de uso principales
 
-CU-01. Gestionar usuarios (administrador). Precondición: actor autorizado. Introduce nombre, correo y rol; UsuarioComandos registra un usuario activo y devuelve el ID. Asignar rol modifica el registro existente; UsuarioConsultas lista usuarios. Errores: datos inválidos, correo duplicado, usuario inexistente o falta de permiso. P01 y UsuarioServiciosTests.
+Las tablas 2 a 11 especifican los casos de uso principales del prototipo. Cada ficha distingue las condiciones de entrada, el flujo normal, las alternativas, el resultado y su trazabilidad. Los identificadores CU se conservan para relacionarlos con las reglas de negocio y las pruebas.
 
-CU-02. Gestionar recursos (administrador). Registra nombre, tipo, descripción y ubicación; el recurso nace DISPONIBLE. Puede modificar nombre, tipo, descripción y ubicación conservando el estado, o cambiar estado por separado. Cualquier actor activo puede consultar recursos. P02, P07 y RecursoServiciosTests.
+Tabla 2
 
-CU-03. Crear reserva (solicitante). Selecciona recurso existente disponible, inicio, fin y motivo. ReservaFacade comprueba permiso y disponibilidad y guarda una solicitud PENDIENTE. Un intervalo inválido o recurso no disponible impide la escritura. No se publica un cambio de estado inicial. P03, P04 y P07.
+CU-01. Gestionar usuarios
 
-CU-04. Consultar reservas (todos los roles activos). Lista todas las autorizadas y permite filtrar por estado, usuario o recurso. El solicitante solo puede ver las propias; una consulta explícita de otro usuario se deniega. ReservaConsultas aplica la privacidad. ConsultasReportesTests.
+| Campo | Especificación |
+|---|---|
+| Objetivo | Mantener el catálogo de usuarios y sus roles. |
+| Actor principal | Administrador activo. |
+| Precondiciones | Actor existente y autorizado como administrador. |
+| Disparador | El administrador selecciona registrar usuario. |
+| Flujo principal | 1. Introduce nombre, correo y rol.<br>2. El servicio valida los datos y el permiso.<br>3. Registra al usuario activo y devuelve su identificador. |
+| Flujos alternativos y excepciones | A1. Asignar rol: seleccionar un usuario existente y modificar su rol.<br>A2. Consultar: listar los usuarios registrados.<br>E1. Datos inválidos, correo duplicado, usuario inexistente o falta de permiso: se deniega la operación. |
+| Postcondiciones | El usuario queda registrado o su rol se actualiza; en consulta no se modifican datos. |
+| Trazabilidad | §5.1; P01; UsuarioComandos, UsuarioConsultas; UsuarioServiciosTests. |
 
-CU-05. Aprobar reserva (responsable). La reserva debe existir y estar pendiente; el recurso debe estar disponible y el intervalo no puede solaparse con otra aprobada del mismo recurso. La fachada guarda APROBADA, registra actor, fecha y transición y genera aviso, todo en una transacción. Si una validación falla, no aprueba. P05, P06, P08 y P09.
+Tabla 3
 
-CU-06. Rechazar reserva (responsable). Cambia una pendiente a RECHAZADA; registra historial y aviso. Un estado incompatible impide el cambio.
+CU-02. Gestionar recursos
 
-CU-07. Cancelar reserva (solicitante propietario). Una pendiente o aprobada pasa a CANCELADA; guarda historial y aviso. Una reserva ajena o en estado terminal no puede cancelarse.
+| Campo | Especificación |
+|---|---|
+| Objetivo | Mantener el catálogo de recursos y su disponibilidad. |
+| Actor principal | Administrador activo; cualquier actor activo para consultar. |
+| Precondiciones | Actor autorizado; para modificar, el recurso debe existir. |
+| Disparador | El administrador selecciona registrar recurso. |
+| Flujo principal | 1. Introduce nombre, tipo, descripción y ubicación.<br>2. El servicio valida los datos y el permiso.<br>3. Registra el recurso en estado DISPONIBLE. |
+| Flujos alternativos y excepciones | A1. Modificar nombre, tipo, descripción o ubicación sin cambiar estado.<br>A2. Cambiar estado por separado.<br>A3. Consultar recursos o filtrar los DISPONIBLES.<br>E1. Datos inválidos, recurso inexistente o permiso insuficiente: se impide la escritura. |
+| Postcondiciones | Recurso registrado o actualizado; las consultas no modifican datos. |
+| Trazabilidad | §5.1; RN-03; P02 y P07; RecursoComandos, RecursoConsultas; RecursoServiciosTests. |
 
-CU-08. Finalizar reserva (responsable). Cambia una aprobada a FINALIZADA y registra historial; no genera aviso. No se exige que la fecha actual supere el fin del intervalo en este prototipo.
+Tabla 4
 
-CU-09. Consultar historial y avisos (actor activo). Recupera transiciones de las reservas autorizadas y avisos dirigidos exclusivamente al actor. No se envían correos reales. P09.
+CU-03. Crear reserva
 
-CU-10. Generar reportes (administrador o responsable). Lee datos persistidos, calcula conteos por estado y usuario, duración finalizada por recurso y ranking de solicitudes. Incluye ceros. P10; detalle de fórmulas en §16 y guía de menús en Anexo D.
+| Campo | Especificación |
+|---|---|
+| Objetivo | Registrar una solicitud de uso de un recurso. |
+| Actor principal | Solicitante activo. |
+| Precondiciones | Actor autorizado; recurso existente y DISPONIBLE; inicio anterior al fin y motivo válido. |
+| Disparador | El solicitante selecciona crear reserva. |
+| Flujo principal | 1. Indica recurso, inicio, fin y motivo.<br>2. El servicio verifica permiso, disponibilidad y validez de los datos.<br>3. Guarda la solicitud PENDIENTE y devuelve el identificador. |
+| Flujos alternativos y excepciones | A1. Una solicitud pendiente puede coincidir con otro intervalo; el conflicto se comprueba al aprobar.<br>E1. Intervalo inválido, recurso inexistente o no disponible, datos inválidos o falta de permiso: no se crea la reserva. |
+| Postcondiciones | Reserva PENDIENTE persistida; sin historial inicial de transición ni aviso. |
+| Trazabilidad | RN-01–04; P03, P04 y P07; ReservaFacade, ValidadorDisponibilidad. |
+
+Tabla 5
+
+CU-04. Consultar reservas
+
+| Campo | Especificación |
+|---|---|
+| Objetivo | Consultar las solicitudes visibles para el actor. |
+| Actor principal | Administrador, responsable o solicitante activo. |
+| Precondiciones | Actor existente y activo. |
+| Disparador | El actor selecciona consultar reservas o aplicar un filtro. |
+| Flujo principal | 1. Selecciona listado general o filtro por estado, usuario o recurso.<br>2. El servicio verifica el actor y aplica las restricciones de visibilidad.<br>3. Presenta las reservas autorizadas. |
+| Flujos alternativos y excepciones | A1. El solicitante solo visualiza las propias; administrador y responsable pueden consultar todas.<br>E1. Consulta explícita por otro usuario desde el rol solicitante: acceso denegado. |
+| Postcondiciones | Se muestran los datos autorizados; no se modifican reservas. |
+| Trazabilidad | RN-06; ReservaConsultas; ConsultasReportesTests. |
+
+Tabla 6
+
+CU-05. Aprobar reserva
+
+| Campo | Especificación |
+|---|---|
+| Objetivo | Autorizar una solicitud sin vulnerar la disponibilidad. |
+| Actor principal | Responsable activo. |
+| Precondiciones | Reserva existente PENDIENTE; recurso DISPONIBLE; no hay otra aprobada del mismo recurso que se solape. |
+| Disparador | El responsable selecciona aprobar e indica el ID de reserva. |
+| Flujo principal | 1. Verifica permiso y recupera reserva y recurso.<br>2. Comprueba disponibilidad y ausencia de conflicto.<br>3. Valida la transición y guarda APROBADA.<br>4. Registra historial y aviso; confirma la transacción. |
+| Flujos alternativos y excepciones | A1. Un intervalo consecutivo es admisible.<br>E1. Solapamiento, mantenimiento, estado incompatible o permiso insuficiente: se bloquea la aprobación.<br>E2. Un fallo propagado durante la escritura provoca rollback. |
+| Postcondiciones | Reserva APROBADA, historial y aviso persistidos conjuntamente; si falla, se conserva el estado previo. |
+| Trazabilidad | RN-03–05, RN-08–09; P05, P06, P08, P09; ReservaFacade; IT-01, IT-04, IT-05. |
+
+Tabla 7
+
+CU-06. Rechazar reserva
+
+| Campo | Especificación |
+|---|---|
+| Objetivo | Denegar explícitamente una solicitud pendiente. |
+| Actor principal | Responsable activo. |
+| Precondiciones | Actor autorizado y reserva existente en estado PENDIENTE. |
+| Disparador | El responsable selecciona rechazar e indica el ID. |
+| Flujo principal | 1. Verifica permiso y recupera la reserva.<br>2. Valida y guarda la transición a RECHAZADA.<br>3. Registra historial y aviso y confirma la transacción. |
+| Flujos alternativos y excepciones | E1. Reserva inexistente, estado incompatible o falta de permiso: no se cambia el estado.<br>E2. Un fallo propagado revierte las escrituras de la operación. |
+| Postcondiciones | Reserva RECHAZADA, estado terminal; historial y aviso persistidos. |
+| Trazabilidad | RN-05, RN-08–09; P09 (ensayo final: rechazo de reserva 2); ReservaFacade. |
+
+Tabla 8
+
+CU-07. Cancelar reserva
+
+| Campo | Especificación |
+|---|---|
+| Objetivo | Retirar una solicitud o reserva propia. |
+| Actor principal | Solicitante activo y propietario. |
+| Precondiciones | Reserva existente, propia y PENDIENTE o APROBADA. |
+| Disparador | El solicitante selecciona cancelar e indica el ID. |
+| Flujo principal | 1. Comprueba permiso y propiedad de la reserva.<br>2. Valida y guarda la transición a CANCELADA.<br>3. Registra historial y aviso y confirma la transacción. |
+| Flujos alternativos y excepciones | E1. Reserva ajena, inexistente o en estado terminal: no se cancela.<br>E2. Un fallo propagado revierte las escrituras. |
+| Postcondiciones | Reserva CANCELADA, estado terminal; historial y aviso persistidos. Para volver a solicitar se crea otra reserva. |
+| Trazabilidad | RN-06–09; pruebas de dominio y ReservaFacadeTests. No equivale a un P independiente del ensayo final. |
+
+Tabla 9
+
+CU-08. Finalizar reserva
+
+| Campo | Especificación |
+|---|---|
+| Objetivo | Cerrar el ciclo de una reserva aprobada. |
+| Actor principal | Responsable activo. |
+| Precondiciones | Actor autorizado y reserva existente APROBADA. |
+| Disparador | El responsable selecciona finalizar e indica el ID. |
+| Flujo principal | 1. Verifica permiso y recupera la reserva.<br>2. Valida y guarda la transición a FINALIZADA.<br>3. Registra el historial y confirma la transacción. |
+| Flujos alternativos y excepciones | E1. Reserva inexistente, estado incompatible o falta de permiso: no se finaliza.<br>E2. Un fallo propagado revierte las escrituras.<br>El prototipo no exige que la hora actual supere el fin reservado. |
+| Postcondiciones | Reserva FINALIZADA, estado terminal; historial persistido, sin nuevo aviso. |
+| Trazabilidad | RN-08–10; P09 y P10 (ensayo final: reserva 1); ReservaFacadeTests. |
+
+Tabla 10
+
+CU-09. Consultar historial y avisos
+
+| Campo | Especificación |
+|---|---|
+| Objetivo | Consultar decisiones registradas y avisos internos. |
+| Actor principal | Administrador, responsable o solicitante activo. |
+| Precondiciones | Actor existente y activo; para historial, reserva existente y visible. |
+| Disparador | El actor selecciona historial de una reserva o sus avisos. |
+| Flujo principal | 1. Para historial, indica el identificador de reserva.<br>2. El servicio comprueba la visibilidad y recupera las transiciones con fecha y actor.<br>3. Para avisos, recupera únicamente los dirigidos al actor seleccionado. |
+| Flujos alternativos y excepciones | A1. Una reserva sin transiciones no tiene historial inicial; pueden no existir avisos.<br>E1. El solicitante no puede consultar historial de reservas ajenas. |
+| Postcondiciones | Información autorizada presentada sin escrituras; los avisos son internos, no correos. |
+| Trazabilidad | RN-06, RN-08–09; P09; ReservaConsultas, RegistroHistorial, NotificadorReserva. |
+
+Tabla 11
+
+CU-10. Generar reportes
+
+| Campo | Especificación |
+|---|---|
+| Objetivo | Obtener información agregada para la gestión de recursos. |
+| Actor principal | Administrador o responsable activo. |
+| Precondiciones | Actor existente, activo y con rol autorizado. |
+| Disparador | El actor selecciona la opción de reportes. |
+| Flujo principal | 1. El servicio valida el permiso y consulta los datos persistidos.<br>2. Calcula reservas por estado y por usuario.<br>3. Suma horas de reservas FINALIZADAS por recurso.<br>4. Ordena recursos por número de solicitudes y presenta los cuatro resultados. |
+| Flujos alternativos y excepciones | A1. Incluye categorías, usuarios y recursos con cero actividad.<br>E1. Rol no autorizado: se deniega el acceso. |
+| Postcondiciones | Cuatro reportes calculados sin modificar datos; las horas finalizadas no miden ocupación física. |
+| Trazabilidad | RN-10; P10; ReporteConsultas; ConsultasReportesTests; §16 y Anexo D. |
 
 ## 6. Reglas de negocio
 
@@ -170,7 +322,19 @@ RN-09. El solicitante recibe un aviso interno cuando su reserva se aprueba, rech
 
 RN-10. Los cuatro reportes se calculan sobre los datos registrados al consultarlos. El servicio cuenta estados, solicitudes por usuario y solicitudes por recurso, y suma la duración de las reservas finalizadas. En P10, tres solicitudes sobre Sala Taller produjeron dos horas finalizadas, correspondientes a A. El reporte conserva los ceros para hacer visible la ausencia de actividad.
 
-Estados: PENDIENTE pasa a APROBADA, RECHAZADA o CANCELADA. APROBADA pasa a CANCELADA o FINALIZADA. Los otros tres estados son terminales. Cancelación y finalización sin restricciones adicionales de hora. El estado inicial es PENDIENTE, sin registro de historial de creación.
+Tabla 12
+
+Transiciones admitidas de una reserva
+
+| Origen | Destino | Actor | Aviso interno |
+|---|---|---|---|
+| Creación | PENDIENTE | Solicitante | Sin aviso ni historial inicial |
+| PENDIENTE | APROBADA | Responsable | Sí |
+| PENDIENTE | RECHAZADA | Responsable | Sí |
+| PENDIENTE o APROBADA | CANCELADA | Solicitante propietario | Sí |
+| APROBADA | FINALIZADA | Responsable | No |
+
+Cada transición posterior a la creación genera historial. RECHAZADA, CANCELADA y FINALIZADA son estados terminales. La cancelación y la finalización carecen de requisitos de hora adicionales.
 
 ### 6.1 Reglas complementarias y casos límite
 
@@ -190,15 +354,19 @@ La distribución es monolítica porque los menús, servicios y adaptadores Java 
 
 El monolito es una unidad de ejecución de software; la arquitectura hexagonal organiza sus dependencias internas. PostgreSQL es un contenedor de datos independiente, no un microservicio. CQRS básico separa responsabilidades de lectura y escritura dentro de esa aplicación.
 
-domain: Usuario, Recurso, Reserva, HistorialReserva, Notificacion, enumeraciones y excepciones de negocio. Define reglas locales sin JDBC, consola ni servicios externos.
+Tabla 13
 
-application: interfaces UsuarioRepository, RecursoRepository, ReservaRepository, NotificacionRepository y Transaccion; servicios de comandos y consultas; ReservaFacade, ControlAcceso, ValidadorDisponibilidad y observadores. Depende del dominio y de sus propios contratos.
+Organización del código Java
 
-consola: Entrada, MenuConsola, MenuAdministracion, MenuReservas y DatosDemo; traduce entradas, invoca servicios y presenta resultados, sin acceso directo a SQL. DatosDemo utiliza puertos para sembrar registros.
+| Paquete | Componentes y responsabilidad |
+|---|---|
+| domain | Usuario, Recurso, Reserva, HistorialReserva, Notificacion, enumeraciones y excepciones de negocio. Define reglas locales sin JDBC, consola ni servicios externos. |
+| application | interfaces UsuarioRepository, RecursoRepository, ReservaRepository, NotificacionRepository y Transaccion; servicios de comandos y consultas; ReservaFacade, ControlAcceso, ValidadorDisponibilidad y observadores. Depende del dominio y de sus propios contratos. |
+| consola | Entrada, MenuConsola, MenuAdministracion, MenuReservas y DatosDemo; traduce entradas, invoca servicios y presenta resultados, sin acceso directo a SQL. DatosDemo utiliza puertos para sembrar registros. |
+| infrastructure.postgresql | cuatro repositorios JDBC, ConfiguracionPostgres, ConexionPostgres, InicializadorEsquemaPostgres y TransaccionPostgres. Implementa los contratos y convierte filas en modelos de dominio. |
+| infrastructure.memoria | cuatro implementaciones alternativas utilizadas en las pruebas unitarias. |
 
-infrastructure.postgresql: cuatro repositorios JDBC, ConfiguracionPostgres, ConexionPostgres, InicializadorEsquemaPostgres y TransaccionPostgres. Implementa los contratos y convierte filas en modelos de dominio.
-
-infrastructure.memoria: cuatro implementaciones alternativas utilizadas en las pruebas unitarias. Main es la raíz de composición y puede conocer implementaciones concretas: elige adaptadores, construye servicios y conecta menús. Los archivos pom.xml, .env.example, src/main/resources/sql/schema.sql, src/test/java y .github/workflows/ci.yml contienen, respectivamente, la configuración de construcción, plantilla de conexión, esquema, pruebas y automatización.
+Main es la raíz de composición: elige adaptadores, construye servicios y conecta menús. El archivo pom.xml configura la construcción; .env.example ofrece la plantilla de conexión; src/main/resources/sql/schema.sql define el esquema; src/test/java contiene las pruebas y .github/workflows/ci.yml, la automatización.
 
 ### 7.2 Flujo de ejecución, dependencias y arranque
 
@@ -216,7 +384,15 @@ La sustitución de adaptadores de memoria por JDBC demuestra la modificabilidad 
 
 ### 8.1 Alternativas y criterios de elección
 
-Arquitectura en capas: organiza responsabilidades por niveles; es viable para un prototipo pequeño y puede respetar inversión de dependencias, pero una implementación que haga depender el negocio del acceso a datos concreto dificultaría sustituir almacenamiento. Clean Architecture: separa políticas de negocio, casos de uso y adaptadores; también puede implementarse de forma simple y lograr independencia. Hexagonal: identifica explícitamente contratos y adaptadores de entrada/salida, lo cual encaja con una consola y dos estrategias de persistencia. El costo es mantener contratos y ensamblaje explícitos. La elección no implica que las otras alternativas sean incorrectas.
+Tabla 14
+
+Alternativas de organización arquitectónica
+
+| Alternativa | Criterio de separación | Adecuación y coste en UniReserva |
+|---|---|---|
+| Capas | Responsabilidades por nivel. | Viable para el prototipo. Sustituir la persistencia resulta más difícil si el negocio depende del acceso concreto a datos. |
+| Clean Architecture | Políticas de negocio, casos de uso y adaptadores. | Permite aislar las reglas. La aplicación requiere decidir qué fronteras aportan valor para su tamaño. |
+| Hexagonal simplificada | Puertos del núcleo y adaptadores de entrada y salida. | La consola y los dos adaptadores de persistencia justifican los contratos. El equipo asume su mantenimiento y el ensamblaje explícito. |
 
 ### 8.2 Evolución arquitectónica posible
 
@@ -290,13 +466,18 @@ La facilidad de prueba depende de poder preparar datos, provocar una condición 
 
 ### 11.1 Escenarios de evaluación y límites
 
-Autorización: estímulo, un solicitante activo intenta aprobar una reserva pendiente; entorno, aplicación con PostgreSQL; componente, ControlAcceso y ReservaFacade; respuesta, denegar; medida, no se produce aprobación. Evidencia P08 e integración. No demuestra autenticación.
+Tabla 15
 
-Trazabilidad: estímulo, aprobación válida por el responsable; respuesta, transición con actor, fecha y estados, seguida de aviso; medida, historial recuperable después del reinicio. Evidencia P09 y prueba de persistencia. La cancelación registra como actor al propietario, no necesariamente un responsable.
+Escenarios de evaluación de los atributos de calidad
 
-Mantenibilidad: estímulo, sustituir almacenamiento en memoria por PostgreSQL; respuesta, implementar los adaptadores y modificar composición sin cambiar las entidades. Medida observada: cero archivos modificados en domain al comparar 8821e23 con 40181eb (37 archivos cambiados en total). No implica que todo el código de aplicación permaneciera intacto.
+| Atributo | Estímulo y entorno | Respuesta observable | Medida y evidencia |
+|---|---|---|---|
+| Autorización | Un solicitante activo intenta aprobar en PostgreSQL. | La fachada exige el rol responsable y deniega el comando. | P08. La reserva sigue pendiente. La identidad se simula. |
+| Trazabilidad | El responsable aprueba una reserva y se reinicia el proceso. | Se recuperan actor, fecha, estados y aviso. Al cancelar, el actor es el propietario. | P09 y reinicio. Historial de A recuperable. |
+| Mantenibilidad | Se sustituye memoria por PostgreSQL. | Se adaptan persistencia y composición conservando las entidades. | 0 archivos de dominio entre 37 modificados (8821e23–40181eb). |
+| Facilidad de prueba | Se ejecutan reglas aisladas e integración con una base exclusiva. | Las pruebas unitarias usan memoria; las de integración ejercitan escritura y reversión. | 56 unitarias y 8 de integración exitosas. IT-04 fuerza el fallo del observador. |
 
-Testeabilidad: estímulo, ejecutar reglas y persistencia en entornos aislados; respuesta, pruebas unitarias sin base externa y de integración con base separada. Medida: 56 unitarias y 8 de integración, 0 fallos, errores y omitidas. Además, el rollback se verifica forzando el fallo de un observador. No se han medido rendimiento, escalabilidad ni disponibilidad institucional.
+No se midieron rendimiento, escalabilidad ni disponibilidad institucional.
 
 ## 12. Diagramas C4
 
@@ -483,11 +664,37 @@ Estado: aceptado e implementado. Validación: P05–P09, ReservaFacadeTests, Reg
 
 ### ADR 004 — Separación entre comandos y consultas
 
-Contexto: los roles escriben solicitudes o decisiones y consultan estados, historial y reportes con necesidades distintas. Decisión: CQRS básico mediante clases de comandos y consultas separadas, con los mismos puertos y PostgreSQL. Alternativas: servicio CRUD único; CQRS avanzado con almacenes separados, mensajería y proyecciones. Justificación: la separación es suficiente para el alcance y evita una infraestructura distribuida. Consecuencias positivas: claridad de responsabilidades, permisos y pruebas específicas; negativas: más clases, consultas que calculan resultados al invocarse y ausencia de escalado independiente de lectura. Estado: aceptado e implementado. Evidencia: ReservaFacade, ReservaConsultas y ReporteConsultas; P10 y ConsultasReportesTests.
+Contexto: los roles escriben solicitudes o decisiones y consultan estados, historial y reportes con necesidades distintas.
+
+Decisión: CQRS básico mediante clases de comandos y consultas separadas, con los mismos puertos y PostgreSQL.
+
+Alternativas: servicio CRUD único; CQRS avanzado con almacenes separados, mensajería y proyecciones.
+
+Justificación: la separación es suficiente para el alcance y evita una infraestructura distribuida.
+
+Consecuencias positivas: claridad de responsabilidades, permisos y pruebas específicas.
+
+Consecuencias negativas: más clases, consultas que calculan resultados al invocarse y ausencia de escalado independiente de lectura.
+
+Estado: aceptado e implementado.
+
+Evidencia: ReservaFacade, ReservaConsultas y ReporteConsultas; P10 y ConsultasReportesTests.
 
 ### ADR 005 — Prevención de conflictos de reservas
 
-Contexto: dos solicitudes del mismo recurso pueden coincidir; los turnos consecutivos deben ser válidos y un bloqueo no equivale a un rechazo. Decisión: utilizar intervalos [inicio, fin), comprobar recurso disponible y reservas aprobadas en ValidadorDisponibilidad al aprobar, y reforzar con una exclusión GiST parcial en PostgreSQL. Alternativas: comprobación solo en Java, restricción única sobre recurso y fecha (insuficiente para intervalos), bloqueo general o serialización de todas las operaciones. Consecuencias positivas: mensaje comprensible, turnos contiguos y garantía relacional de no solapamiento aprobado; negativas: dependencia de btree_gist y mantenimiento del esquema, costo de validación y concurrencia de cambios sobre una misma fila aún no garantizada. Estado: aceptado e implementado. Evidencia P06, consecutivas, y prueba de integridad de PersistenciaPostgresIT; el esquema completo se incluye en Anexo B.
+Contexto: dos solicitudes del mismo recurso pueden coincidir; los turnos consecutivos deben ser válidos y un bloqueo no equivale a un rechazo.
+
+Decisión: utilizar intervalos [inicio, fin), comprobar recurso disponible y reservas aprobadas en ValidadorDisponibilidad al aprobar, y reforzar con una exclusión GiST parcial en PostgreSQL.
+
+Alternativas: comprobación solo en Java, restricción única sobre recurso y fecha (insuficiente para intervalos), bloqueo general o serialización de todas las operaciones.
+
+Consecuencias positivas: mensaje comprensible, turnos contiguos y garantía relacional de no solapamiento aprobado.
+
+Consecuencias negativas: dependencia de btree_gist y mantenimiento del esquema, costo de validación y concurrencia de cambios sobre una misma fila aún no garantizada.
+
+Estado: aceptado e implementado.
+
+Evidencia P06, consecutivas, y prueba de integridad de PersistenciaPostgresIT; el esquema completo se incluye en Anexo B.
 
 ## 16. Arquitectura empresarial con TOGAF ADM simplificado
 
@@ -495,11 +702,17 @@ Contexto: dos solicitudes del mismo recurso pueden coincidir; los turnos consecu
 
 TOGAF es un marco de arquitectura empresarial. Su método de desarrollo de arquitectura (Architecture Development Method, ADM) relaciona necesidades organizacionales con una arquitectura objetivo y una transición planificada (The Open Group, 2022). Aquí se seleccionaron cuatro elementos: descripción del proceso actual, proceso objetivo, análisis de brechas y hoja de ruta. El registro disperso dificulta coordinar a administración, solicitantes y responsables. Al centralizar recurso, intervalo, decisión y actor se obtiene información para seguimiento. Medir un beneficio organizacional exigiría acordar un periodo y una línea de base con una institución.
 
-Indicador 1. Tiempo promedio de aprobación: suma de minutos desde creación hasta primera aprobación / solicitudes aprobadas. Fuente: Reserva e HistorialReserva; unidad: minutos; sin aprobaciones, no aplica.
+Tabla 16
 
-Indicador 2. Solicitudes atendidas: número de reservas distintas que registraron APROBADA o RECHAZADA durante el periodo de evaluación. Fuente: historial; unidad: solicitudes.
+Indicadores propuestos para seguimiento institucional
 
-Indicador 3. Recursos disponibles: cantidad DISPONIBLE / total registrado × 100. Fuente: RecursoRepository; unidad: porcentaje; sin recursos, no aplica. Los indicadores son propuestos, no nuevos módulos obligatorios.
+| Indicador | Cálculo y unidad | Fuente y condición |
+|---|---|---|
+| Tiempo medio de aprobación | Suma de minutos desde la creación hasta la primera aprobación / número de solicitudes aprobadas. | Reserva e historial. Sin aprobaciones, no aplica. |
+| Solicitudes atendidas | Número de reservas distintas con una transición a APROBADA o RECHAZADA durante el periodo. | Historial. Cada solicitud se cuenta una vez. |
+| Recursos disponibles | 100 × recursos en estado DISPONIBLE / total de recursos registrados. Unidad: porcentaje. | Catálogo de recursos. Sin recursos, no aplica. |
+
+Son indicadores propuestos. Los cuatro reportes implementados se describen en §16.6.
 
 ### 16.2 Arquitectura actual (AS-IS)
 
@@ -511,23 +724,29 @@ Actores identificados mediante usuario registrado, gestión centralizada, aproba
 
 ### 16.4 Análisis de brechas
 
-Brecha 1 — Registro. Actual: solicitudes dispersas. Deseado: registro centralizado. Problema: datos inconsistentes. Acción: implementar entidades y repositorios.
+Tabla 17
 
-Brecha 2 — Conflictos. Actual: verificación manual. Deseado: aprobar solo si disponible y sin solapamiento. Problema: doble reserva. Acción: validar antes de aprobar.
+Brechas entre el proceso actual y el objetivo
 
-Brecha 3 — Trazabilidad. Actual: decisiones difíciles de recuperar. Deseado: historial con actor, fecha y estado. Problema: responsabilidades poco claras. Acción: publicar transiciones, registrar historial y avisos.
-
-Brecha 4 — Gestión. Actual: conteos manuales. Deseado: cuatro reportes coherentes. Problema: poca visibilidad del uso. Acción: consultas sobre repositorios e indicadores.
+| Ámbito | Situación y problema | Objetivo | Respuesta |
+|---|---|---|---|
+| Registro | Solicitudes dispersas y datos inconsistentes. | Registro centralizado. | Entidades y repositorios compartidos. |
+| Horarios | La revisión manual puede duplicar una asignación. | Aprobar solo intervalos compatibles. | Validar recurso y horario al aprobar. |
+| Seguimiento | Las decisiones dispersas dificultan identificar quién actuó. | Historial con actor, fecha y estado. | Publicar transiciones, guardar historial y generar avisos. |
+| Gestión | Los conteos manuales dificultan conocer el uso. | Cuatro reportes sobre los registros. | Consultas sobre repositorios. Los indicadores institucionales quedan propuestos. |
 
 ### 16.5 Hoja de ruta
 
-Fase 1. Prototipo en memoria, completado. Permitió demostrar las operaciones y comprobar las reglas antes de conectar una base externa.
+Tabla 18
 
-Fase 2. Persistencia duradera, completada. La aplicación almacena los registros en PostgreSQL, verifica la integridad al escribir y admite parámetros de conexión en un archivo local.
+Fases de evolución de la solución
 
-Fase 3. Autenticación real y permisos avanzados. Futuro.
-
-Fase 4. Integraciones, indicadores ampliados y evaluación de escalabilidad. Futuro. Las fases 3 y 4 no forman parte de esta entrega.
+| Fase | Resultado o entregable | Estado |
+|---|---|---|
+| 1 | Prototipo en memoria y verificación de operaciones y reglas. | Completada |
+| 2 | Persistencia PostgreSQL, restricciones, transacciones y arranque configurable. | Completada |
+| 3 | Autenticación real, sesiones y control de transiciones concurrentes. | Propuesta |
+| 4 | Integraciones, indicadores, observabilidad y evaluación de escalabilidad. | Propuesta |
 
 ### 16.6 Resultados operativos y métricas de negocio
 
@@ -553,25 +772,33 @@ Los diez casos obligatorios fueron comprobados individualmente mediante consola 
 
 ### 17.2 Pruebas obligatorias
 
-P01. Registrar usuario. Con el catálogo inicial cargado, el administrador abre Usuarios y recursos, registra nombre, correo y rol y consulta el listado. Entrada: administrador 1 registra a Lina Demo, rol SOLICITANTE. Esperado y obtenido: usuario ID 5 visible en la consulta. Aprobado. Figura 11a; IT-01.
+Tabla 19
 
-P02. Registrar recurso. Con la sesión del administrador, se abre el registro de recursos, se introducen nombre, tipo, descripción y ubicación y se consulta el catálogo. Entrada: administrador 1 registra Sala Taller, tipo SALA, bloque D, 24 puestos. Esperado y obtenido: recurso ID 6 disponible. Aprobado. Figura 11b; IT-01.
+Aceptación del registro, validación temporal y primera aprobación
 
-P03. Crear reserva válida. Con Sala Taller disponible, la solicitante abre el menú de reservas, elige Crear e introduce el intervalo y el motivo. Entrada: Sofía (3), Sala Taller (6), 07/12/2026 08:00–10:00, motivo Taller A. Esperado y obtenido: reserva 1 PENDIENTE. Aprobado. Figura 12a; IT-01.
+| Caso | Precondición, actor y procedimiento | Resultado esperado y observado | Evidencia |
+|---|---|---|---|
+| P01. Registrar usuario | Con el catálogo inicial cargado, el administrador abre Usuarios y recursos, registra nombre, correo y rol y consulta el listado. Entrada: administrador 1 registra a Lina Demo, rol SOLICITANTE. | Usuario ID 5 visible en la consulta. | Fig. 11a |
+| P02. Registrar recurso | Con la sesión del administrador, se abre el registro de recursos, se introducen nombre, tipo, descripción y ubicación y se consulta el catálogo. Entrada: administrador 1 registra Sala Taller, tipo SALA, bloque D, 24 puestos. | Recurso ID 6 disponible. | Fig. 11b |
+| P03. Crear reserva válida | Con Sala Taller disponible, la solicitante abre el menú de reservas, elige Crear e introduce el intervalo y el motivo. Entrada: Sofía (3), Sala Taller (6), 07/12/2026 08:00–10:00, motivo Taller A. | Reserva 1 PENDIENTE. | Fig. 12a |
+| P04. Intervalo inválido | Con Taller A ya registrado, la solicitante intenta crear otra reserva del mismo recurso invirtiendo los extremos del intervalo. Se comparan el mensaje y los conteos SQL. Entrada: 10:00–08:00, motivo Fecha invertida. | Rechazo por fecha final no posterior; SQL confirmó una sola reserva y cero filas del intento inválido. | Fig. 12b |
+| P05. Aprobar reserva disponible | Con Taller A pendiente y el recurso disponible, el responsable selecciona Aprobar, introduce el identificador 1 y consulta el estado. Entrada: responsable 2, reserva 1. | Aprobación y listado APROBADA. | Fig. 13a |
 
-P04. Intervalo inválido. Con Taller A ya registrado, la solicitante intenta crear otra reserva del mismo recurso invirtiendo los extremos del intervalo. Se comparan el mensaje y los conteos SQL. Entrada: 10:00–08:00, motivo Fecha invertida. Esperado y obtenido: rechazo por fecha final no posterior; SQL confirmó una sola reserva y cero filas del intento inválido. Aprobado. Figura 12b; IT-01.
+Dictamen: cinco casos aprobados. IT-01 también recorre los requisitos de aceptación.
 
-P05. Aprobar reserva disponible. Con Taller A pendiente y el recurso disponible, el responsable selecciona Aprobar, introduce el identificador 1 y consulta el estado. Entrada: responsable 2, reserva 1. Esperado y obtenido: aprobación y listado APROBADA. Aprobado. Figura 13a; IT-01.
+Tabla 20
 
-P06. Conflicto de horario. Con A aprobada, la solicitante crea B y C. El responsable intenta aprobar ambas por separado y consulta la lista antes de tomar otras decisiones. Entrada: reserva 1 aprobada 08:00–10:00; solicitudes 2 (09:00–11:00) y 3 (10:00–12:00). Esperado y obtenido: solicitud 2 bloqueada y PENDIENTE, solicitud 3 APROBADA. Aprobado. Figuras 13b–13c; IT-01 e IT-05.
+Aceptación de conflictos, mantenimiento, permisos, seguimiento y reportes
 
-P07. Recurso en mantenimiento. Con Portátil 12 en mantenimiento, la solicitante intenta crear una reserva para ese equipo. La validación tiene lugar antes de guardar. Entrada: recurso 5, Portátil 12, 08:00–10:00. Esperado y obtenido: denegación de solicitud por MANTENIMIENTO. Aprobado. Figura 12c; IT-01.
+| Caso | Precondición, actor y procedimiento | Resultado esperado y observado | Evidencia |
+|---|---|---|---|
+| P06. Conflicto de horario | Con A aprobada, la solicitante crea B y C. El responsable intenta aprobar ambas por separado y consulta la lista antes de tomar otras decisiones. Entrada: reserva 1 aprobada 08:00–10:00; solicitudes 2 (09:00–11:00) y 3 (10:00–12:00). | Solicitud 2 bloqueada y PENDIENTE, solicitud 3 APROBADA. | Figs. 13b–13c e IT-05. |
+| P07. Recurso en mantenimiento | Con Portátil 12 en mantenimiento, la solicitante intenta crear una reserva para ese equipo. La validación tiene lugar antes de guardar. Entrada: recurso 5, Portátil 12, 08:00–10:00. | Denegación de solicitud por MANTENIMIENTO. | Fig. 12c |
+| P08. Aprobar sin permiso | Con la reserva 1 pendiente, la solicitante selecciona Aprobar e introduce su identificador. Esta comprobación precede en el tiempo a P05. Entrada: solicitante 3 intenta aprobar reserva 1 antes de P05. | Denegación por rol y conservación de PENDIENTE. | Fig. 12d |
+| P09. Historial y avisos | Tras resolver el conflicto, el responsable rechaza B y finaliza A. Se consulta el historial de A y la solicitante abre sus avisos. Entrada: responsable 2 rechaza reserva 2 y finaliza reserva 1. | Historial de reserva 1 con fechas y actor 2; avisos de aprobación de reservas 1 y 3 y rechazo de 2. | Figs. 14a–14b |
+| P10. Reportes | Después de P09, el responsable abre Reportes y solicita las cuatro consultas con las mismas filas persistidas. | Una APROBADA, una RECHAZADA, una FINALIZADA, cero PENDIENTES y CANCELADAS; Sofía 3 solicitudes, Sala Taller 2 horas finalizadas y 3 solicitudes. | Figs. 15a–15b |
 
-P08. Aprobar sin permiso. Con la reserva 1 pendiente, la solicitante selecciona Aprobar e introduce su identificador. Esta comprobación precede en el tiempo a P05. Entrada: solicitante 3 intenta aprobar reserva 1 antes de P05. Esperado y obtenido: denegación por rol y conservación de PENDIENTE. Aprobado. Figura 12d; IT-01.
-
-P09. Historial y avisos. Tras resolver el conflicto, el responsable rechaza B y finaliza A. Se consulta el historial de A y la solicitante abre sus avisos. Entrada: responsable 2 rechaza reserva 2 y finaliza reserva 1. Esperado y obtenido: historial de reserva 1 con fechas y actor 2; avisos de aprobación de reservas 1 y 3 y rechazo de 2. Aprobado. Figuras 14a–14b; IT-01.
-
-P10. Reportes. Después de P09, el responsable abre Reportes y solicita las cuatro consultas con las mismas filas persistidas. Esperado y obtenido: una APROBADA, una RECHAZADA, una FINALIZADA, cero PENDIENTES y CANCELADAS; Sofía 3 solicitudes, Sala Taller 2 horas finalizadas y 3 solicitudes. Aprobado. Figuras 15a–15b; IT-01.
+Dictamen: cinco casos aprobados. IT-01 también recorre los requisitos de aceptación.
 
 Resultado: 10/10 casos de aceptación de consola aprobados en el ensayo del 7/12/2026. Las 64 pruebas automatizadas (56 unitarias y 8 de integración) son una métrica independiente; no se suman los diez casos a la suite.
 
@@ -735,23 +962,83 @@ The Open Group. (2022). The TOGAF standard, 10th edition: Architecture developme
 
 ### usuario
 
-Entidad de identidad simulada y rol. Identificador id: BIGINT IDENTITY, PK. nombre: VARCHAR(150), NOT NULL y no vacío. correo: VARCHAR(150), NOT NULL, UNIQUE y no vacío. rol: VARCHAR(30), NOT NULL, ADMINISTRADOR/SOLICITANTE/RESPONSABLE. activo: BOOLEAN, NOT NULL, DEFAULT TRUE.
+Tabla A1
+
+Columnas de usuario
+
+| Columna | Tipo SQL | Significado y restricciones |
+|---|---|---|
+| id | BIGINT IDENTITY | Clave primaria; identificador generado. |
+| nombre | VARCHAR(150) | Nombre no vacío. |
+| correo | VARCHAR(150) | Correo único y no vacío. |
+| rol | VARCHAR(30) | ADMINISTRADOR, SOLICITANTE o RESPONSABLE. |
+| activo | BOOLEAN | Valor inicial TRUE. |
+
+Todas las columnas del diccionario son obligatorias (NOT NULL). Las seis claves foráneas restringen el borrado del registro referenciado.
 
 ### recurso
 
-Catálogo de recursos. id: BIGINT IDENTITY, PK. nombre: VARCHAR(150), NOT NULL, no vacío. tipo: VARCHAR(30), NOT NULL, SALA/LABORATORIO/EQUIPO_COMPUTO/PROYECTOR/AUDITORIO/VEHICULO. descripcion: VARCHAR(500), NOT NULL, DEFAULT cadena vacía. ubicacion: VARCHAR(200), NOT NULL, DEFAULT cadena vacía. estado: VARCHAR(30), NOT NULL, DISPONIBLE/INACTIVO/MANTENIMIENTO.
+Tabla A2
+
+Columnas de recurso
+
+| Columna | Tipo SQL | Significado y restricciones |
+|---|---|---|
+| id | BIGINT IDENTITY | Clave primaria; identificador generado. |
+| nombre | VARCHAR(150) | Nombre no vacío. |
+| tipo | VARCHAR(30) | SALA, LABORATORIO, EQUIPO_COMPUTO, PROYECTOR, AUDITORIO o VEHICULO. |
+| descripcion | VARCHAR(500) | Descripción. Valor inicial: cadena vacía. |
+| ubicacion | VARCHAR(200) | Ubicación. Valor inicial: cadena vacía. |
+| estado | VARCHAR(30) | DISPONIBLE, INACTIVO o MANTENIMIENTO. |
 
 ### reserva
 
-Solicitud y estado. id: BIGINT IDENTITY, PK. usuario_id y recurso_id: BIGINT, NOT NULL, FK a usuario y recurso, ON DELETE RESTRICT. fecha_inicio y fecha_fin: TIMESTAMP, NOT NULL; fin mayor que inicio. motivo: VARCHAR(500), NOT NULL, no vacío. estado: VARCHAR(30), NOT NULL, PENDIENTE/APROBADA/RECHAZADA/CANCELADA/FINALIZADA. fecha_creacion: TIMESTAMP, NOT NULL. Exclusión GiST para aprobadas de un mismo recurso.
+Tabla A3
+
+Columnas de reserva
+
+| Columna | Tipo SQL | Significado y restricciones |
+|---|---|---|
+| id | BIGINT IDENTITY | Clave primaria; identificador generado. |
+| usuario_id | BIGINT | Clave foránea a usuario.id. |
+| recurso_id | BIGINT | Clave foránea a recurso.id. |
+| fecha_inicio | TIMESTAMP | Inicio incluido. |
+| fecha_fin | TIMESTAMP | Fin excluido; posterior al inicio. |
+| motivo | VARCHAR(500) | Motivo no vacío. |
+| estado | VARCHAR(30) | Uno de los cinco estados de §6. |
+| fecha_creacion | TIMESTAMP | Momento en que se creó la solicitud. |
+
+La exclusión GiST impide que dos reservas aprobadas del mismo recurso tengan intervalos solapados.
 
 ### historial_reserva
 
-Trazabilidad. id: BIGINT IDENTITY, PK. reserva_id: BIGINT, NOT NULL, FK a reserva. estado_anterior y estado_nuevo: VARCHAR(30), NOT NULL, enumeración de cinco estados. fecha_cambio: TIMESTAMP, NOT NULL. usuario_responsable_id: BIGINT, NOT NULL, FK a usuario; identifica al actor de cualquier transición. Las FK usan ON DELETE RESTRICT.
+Tabla A4
+
+Columnas de historial_reserva
+
+| Columna | Tipo SQL | Significado y restricciones |
+|---|---|---|
+| id | BIGINT IDENTITY | Clave primaria; identificador generado. |
+| reserva_id | BIGINT | Clave foránea a reserva.id. |
+| estado_anterior | VARCHAR(30) | Estado de origen, uno de los cinco de §6. |
+| estado_nuevo | VARCHAR(30) | Estado alcanzado, uno de los cinco de §6. |
+| fecha_cambio | TIMESTAMP | Fecha y hora de la transición. |
+| usuario_responsable_id | BIGINT | Clave foránea a usuario.id. Identifica a quien actuó, incluido el propietario al cancelar. |
 
 ### notificacion
 
-Aviso interno. id: BIGINT IDENTITY, PK. usuario_id y reserva_id: BIGINT, NOT NULL, FK a usuario y reserva, ON DELETE RESTRICT. mensaje: VARCHAR(500), NOT NULL, no vacío. fecha: TIMESTAMP, NOT NULL. estado_reserva: VARCHAR(30), NOT NULL, enumeración de cinco estados. La aplicación genera avisos para tres estados, aunque el esquema admite los cinco.
+Tabla A5
+
+Columnas de notificacion
+
+| Columna | Tipo SQL | Significado y restricciones |
+|---|---|---|
+| id | BIGINT IDENTITY | Clave primaria; identificador generado. |
+| usuario_id | BIGINT | Clave foránea a usuario.id; destinatario. |
+| reserva_id | BIGINT | Clave foránea a reserva.id. |
+| mensaje | VARCHAR(500) | Texto del aviso, no vacío. |
+| fecha | TIMESTAMP | Fecha y hora del aviso. |
+| estado_reserva | VARCHAR(30) | El esquema admite los cinco estados. La aplicación emite avisos al aprobar, rechazar o cancelar. |
 
 ### Relaciones e índices
 
@@ -1019,11 +1306,41 @@ En una base vacía, la aplicación crea el esquema y carga cuatro usuarios ficti
 
 ### D.6 Menús
 
-Al entrar se selecciona un actor por ID, sin contraseña. Menú principal: 1 usuarios y recursos; 2 reservas y reportes; 3 cambiar usuario; 0 salir. Menú usuarios y recursos: 1 registrar usuario, 2 asignar rol, 3 consultar usuarios, 4 registrar recurso, 5 modificar recurso, 6 cambiar estado, 7 consultar recursos, 8 consultar disponibles, 0 volver. Menú reservas: 1 crear, 2 aprobar, 3 rechazar, 4 cancelar, 5 finalizar, 6 consultar reservas, 7 filtrar por estado, 8 por usuario, 9 por recurso, 10 historial, 11 avisos, 12 reportes, 0 volver. Las opciones no sustituyen las comprobaciones de roles de §5.1. Las fechas se introducen como aaaa-mm-dd hh:mm.
+Tabla D1
+
+Opciones numéricas de los menús
+
+| Opción | Principal | Usuarios y recursos | Reservas |
+|---|---|---|---|
+| 0 | salir | Volver | Volver |
+| 1 | usuarios y recursos | Registrar usuario | Crear |
+| 2 | reservas y reportes | Asignar rol | Aprobar |
+| 3 | cambiar usuario | Consultar usuarios | Rechazar |
+| 4 | — | Registrar recurso | Cancelar |
+| 5 | — | Modificar recurso | Finalizar |
+| 6 | — | Cambiar estado | Consultar reservas |
+| 7 | — | Consultar recursos | Filtrar por estado |
+| 8 | — | Consultar disponibles | Filtrar por usuario |
+| 9 | — | — | Filtrar por recurso |
+| 10 | — | — | Historial |
+| 11 | — | — | Avisos |
+| 12 | — | — | Reportes |
+
+El actor se selecciona por ID, sin contraseña. Se aplican los permisos de §5.1. Introduzca las fechas como aaaa-mm-dd hh:mm. El guion largo indica que el menú no ofrece esa opción.
 
 ### D.7 Solución de problemas
 
-Si Maven usa una versión Java distinta, ajustar JAVA_HOME y PATH. Si no conecta, comprobar servidor, host y puerto; si falla la autenticación, revisar usuario y contraseña; si la base no existe, crearla o corregir URL; si faltan permisos, conceder los necesarios sobre la base dedicada. Verificar .env UTF-8, ubicación y prioridad de variables de entorno. Ante error de conexión no hay sustitución automática por memoria. Si verify rechaza la base de pruebas, revisar nombre y usuario exclusivos, no desactivar la protección. Si los datos demo difieren, utilizar IDs reales o crear una base dedicada nueva para repetir el ensayo. No borrar datos operativos.
+Tabla D2
+
+Diagnóstico de fallos de instalación y arranque
+
+| Síntoma | Comprobación y acción |
+|---|---|
+| Maven usa otra versión de Java | Verificar java -version, JAVA_HOME y PATH. Seleccionar JDK 21. |
+| Fallo de conexión o autenticación | Comprobar servidor, host, puerto, usuario y contraseña; revisar ubicación y codificación UTF-8 de .env y prioridad de las variables. El proceso no cambia a memoria. |
+| Base inexistente o permisos insuficientes | Crear la base dedicada o corregir la URL. Conceder los permisos necesarios sobre esa base. |
+| verify rechaza la configuración | Comprobar nombre y usuario de la base exclusiva unireserva_test. Conservar la protección de la suite. |
+| Los identificadores del ensayo difieren | Usar los identificadores impresos o preparar una base nueva de demostración. Conservar los datos operativos. |
 
 ## Anexo E. Resultados de pruebas y verificación
 
@@ -1031,19 +1348,46 @@ Referencia: commit de entrega 40181eb; CI de main 47729793618, job verificar 146
 
 ### E.1 Pruebas unitarias
 
-DominioTests: 7; ControlAccesoTests: 3; UsuarioServiciosTests: 5; RecursoServiciosTests: 4; ValidadorDisponibilidadTests: 4; ReservaFacadeTests: 10; RegistroHistorialTests: 1; ConsultasReportesTests: 6; MenuConsolaTests: 8; RepositoriosEnMemoriaTests: 2; ReservaRepositoryEnMemoriaTests: 5; ConfiguracionPostgresTests: 1. Total 56; cero fallos, errores y omitidas.
+Tabla E1
+
+Pruebas unitarias por clase
+
+| Clase de pruebas | Casos ejecutados |
+|---|---|
+| DominioTests | 7 |
+| ControlAccesoTests | 3 |
+| UsuarioServiciosTests | 5 |
+| RecursoServiciosTests | 4 |
+| ValidadorDisponibilidadTests | 4 |
+| ReservaFacadeTests | 10 |
+| RegistroHistorialTests | 1 |
+| ConsultasReportesTests | 6 |
+| MenuConsolaTests | 8 |
+| RepositoriosEnMemoriaTests | 2 |
+| ReservaRepositoryEnMemoriaTests | 5 |
+| ConfiguracionPostgresTests | 1 |
+| Total | 56 |
+
+Cero fallos, errores u omisiones.
 
 ### E.2 Integración PostgreSQL (PersistenciaPostgresIT)
 
-IT-01 cumpleLosDiezCasosObligatoriosEnPostgreSQL: registra entidades, valida fechas y disponibilidad, permisos, conflictos, consecutivas, historial, avisos y reportes. IT-02 conservaDatosEntreReiniciosDeLaAplicacion: recupera información en un segundo arranque. IT-03 inicializacionRepetidaNoDuplicaUsuariosNiRecursos: conserva 4 usuarios y 5 recursos. IT-04 haceRollbackDeReservaHistorialYNotificacionCuandoFallaUnObservador: reserva queda PENDIENTE y no se crean historial ni avisos.
+Tabla E2
 
-IT-05 exigeIntegridadReferencialYExclusionDeSolapamientosEnBaseDeDatos: rechaza referencias inválidas, solapamientos y borrado referenciado.
+Comprobaciones de integración con PostgreSQL
 
-IT-06 renombrarRecursoDeDemostracionNoLoRecreaAlReiniciar: conserva Sala 101 Renovada y 5 recursos.
+| Prueba | Comportamiento verificado |
+|---|---|
+| IT-01 | registra entidades, valida fechas y disponibilidad, permisos, conflictos, consecutivas, historial, avisos y reportes. |
+| IT-02 | recupera información en un segundo arranque. |
+| IT-03 | conserva 4 usuarios y 5 recursos. |
+| IT-04 | reserva queda PENDIENTE y no se crean historial ni avisos. |
+| IT-05 | rechaza referencias inválidas, solapamientos y borrado referenciado. |
+| IT-06 | conserva Sala 101 Renovada y 5 recursos. |
+| IT-07 | muestra errores, permite continuar, crear reserva válida y salir. |
+| IT-08 | produce PersistenciaException. |
 
-IT-07 gestionaErroresDeLongitudEnConsolaSinTerminarLaAplicacion: muestra errores, permite continuar, crear reserva válida y salir.
-
-IT-08 fallaExplicitamenteSinRespaldoEnMemoriaSiFallaLaConexion: produce PersistenciaException. Total 8; cero fallos, errores y omitidas.
+Ocho pruebas ejecutadas en PersistenciaPostgresIT, con cero fallos, errores u omisiones.
 
 ### E.3 Extracto del registro de CI
 
@@ -1111,55 +1455,65 @@ Relación entre los requisitos obligatorios del enunciado y la implementación f
 
 ### G.1 Funcionalidades y reglas
 
-§4.1 / RN-05: UsuarioComandos, UsuarioConsultas, ControlAcceso; P01, P08, UsuarioServiciosTests y ControlAccesoTests.
+Tabla G1
 
-§4.2 / RN-03: RecursoComandos y RecursoConsultas; P02, P07 y RecursoServiciosTests.
+Trazabilidad de los requisitos funcionales
 
-§4.3.1–5 / RN-01–02: ReservaFacade.crearReserva y Reserva; P03, P04 y DominioTests.
-
-§4.3.6 y 9 / RN-06: ReservaConsultas; ConsultasReportesTests.
-
-§4.3.7–8 / RN-05–07: ReservaFacade y EstadoReserva; P05, P08, ReservaFacadeTests y DominioTests.
-
-§4.4 / RN-04: ValidadorDisponibilidad y exclusión GiST; P06, ValidadorDisponibilidadTests, IT-01 e IT-05.
-
-§4.5 / RN-08–09: PublicadorReserva, RegistroHistorial, NotificadorReserva; P09, RegistroHistorialTests, IT-02 e IT-04.
-
-§4.6 / RN-10: ReporteConsultas; P10, ConsultasReportesTests e IT-01.
-
-§5: cinco entidades y enumeraciones del dominio; figuras 5 y 9, Anexo A.
+| Enunciado y regla | Implementación | Verificación |
+|---|---|---|
+| §4.1 / RN-05 | UsuarioComandos, UsuarioConsultas, ControlAcceso | P01, P08, UsuarioServiciosTests y ControlAccesoTests. |
+| §4.2 / RN-03 | RecursoComandos y RecursoConsultas | P02, P07 y RecursoServiciosTests. |
+| §4.3.1–5 / RN-01–02 | ReservaFacade.crearReserva y Reserva | P03, P04 y DominioTests. |
+| §4.3.6 y 9 / RN-06 | ReservaConsultas | ConsultasReportesTests. |
+| §4.3.7–8 / RN-05–07 | ReservaFacade y EstadoReserva | P05, P08, ReservaFacadeTests y DominioTests. |
+| §4.4 / RN-04 | ValidadorDisponibilidad y exclusión GiST | P06, ValidadorDisponibilidadTests, IT-01 e IT-05. |
+| §4.5 / RN-08–09 | PublicadorReserva, RegistroHistorial, NotificadorReserva | P09, RegistroHistorialTests, IT-02 e IT-04. |
+| §4.6 / RN-10 | ReporteConsultas | P10, ConsultasReportesTests e IT-01. |
+| §5 | cinco entidades y enumeraciones del dominio | figuras 5 y 9, Anexo A. |
 
 ### G.2 Arquitectura y entregables
 
-§7: POO con records, clases e interfaces, servicios, repositorios, manejo de errores y persistencia; §§7, 10, 14 y anexos B–E.
+Tabla G2
 
-§8: arquitectura principal, justificación y evolución; §§7–8, ADR 001.
+Trazabilidad de la arquitectura y los entregables
 
-§9.1–3: Repository, DI y CQRS; §10, Anexo C, ADR 002 y 004.
-
-§9.4: Facade y Observer, categorías distintas; §10, figuras 6 y 8, ADR 003.
-
-§10: cuatro atributos de calidad; §11 y Anexo E.
-
-§11.1: tres decisiones de diseño y tres arquitectónicas; §9.
-
-§11.2: C4 de contexto, contenedores, componentes y nivel de código voluntario; §12.
-
-§11.3: cinco vistas 4+1; §13.
-
-§11.4: casos de uso, clases, dos secuencias, ER, componentes y despliegue; §14.
-
-§11.5: cinco ADR (mínimo exigido: tres); §15.
-
-§12–13: arquitectura empresarial, tres indicadores, AS-IS, TO-BE, cuatro brechas y cuatro fases; §16.
-
-§16: diez pruebas obligatorias; §17.2 y Anexo E.
-
-§17.1–3: informe de 18 apartados, código fuente entregado separadamente, evidencias, script SQL y manual; §§1–18 y anexos. §17.4: sustentación con participación de ambos; demostración del Anexo F. La revisión documental no acredita que ya se haya realizado la sustentación.
+| Enunciado | Decisión, evidencia y ubicación en el informe |
+|---|---|
+| §7 | POO con records, clases e interfaces, servicios, repositorios, manejo de errores y persistencia; §§7, 10, 14 y anexos B–E. |
+| §8 | arquitectura principal, justificación y evolución; §§7–8, ADR 001. |
+| §9.1–3 | Repository, DI y CQRS; §10, Anexo C, ADR 002 y 004. |
+| §9.4 | Facade y Observer, categorías distintas; §10, figuras 6 y 8, ADR 003. |
+| §10 | cuatro atributos de calidad; §11 y Anexo E. |
+| §11.1 | tres decisiones de diseño y tres arquitectónicas; §9. |
+| §11.2 | C4 de contexto, contenedores, componentes y nivel de código voluntario; §12. |
+| §11.3 | cinco vistas 4+1; §13. |
+| §11.4 | casos de uso, clases, dos secuencias, ER, componentes y despliegue; §14. |
+| §11.5 | cinco ADR (mínimo exigido: tres); §15. |
+| §12–13 | arquitectura empresarial, tres indicadores, AS-IS, TO-BE, cuatro brechas y cuatro fases; §16. |
+| §16 | diez pruebas obligatorias; §17.2 y Anexo E. |
+| §17.1–3 | informe de 18 apartados, código fuente entregado separadamente, evidencias, script SQL y manual; §§1–18 y anexos. §17.4: sustentación con participación de ambos; demostración del Anexo F. La revisión documental no acredita que ya se haya realizado la sustentación. |
 
 ### G.3 Correspondencia de evidencias finales
 
-P01 → 11a; P02 → 11b; P03 → 12a; P04 → 12b; P05 → 13a; P06 → 13b–13c; P07 → 12c; P08 → 12d; P09 → 14a–14b; P10 → 15a–15b. Reinicio → figura 16. Cada caso se vincula a IT-01; reinicio a IT-02, rollback a IT-04 e integridad/exclusión a IT-05. Los archivos de entrada, salida completa y manifiesto están en https://github.com/popperbin/unireserva/tree/d6e797f001ae4d6cf4a998f4f05f2288681342b7/evidencia/entrega-final.
+Tabla G3
+
+Correspondencia entre aceptación y figuras
+
+| Caso o comprobación | Figura del informe |
+|---|---|
+| P01 | 11a |
+| P02 | 11b |
+| P03 | 12a |
+| P04 | 12b |
+| P05 | 13a |
+| P06 | 13b–13c |
+| P07 | 12c |
+| P08 | 12d |
+| P09 | 14a–14b |
+| P10 | 15a–15b |
+| Reinicio | 16 |
+
+IT-01 cubre los requisitos de aceptación; IT-02 comprueba el reinicio, IT-04 la reversión e IT-05 la integridad y la exclusión. Véanse los anexos E y F.
 
 ## Anexo H. Glosario y referencias técnicas
 
@@ -1167,7 +1521,31 @@ Términos usados en el informe.
 
 ### Glosario
 
-ADR: registro de decisión arquitectónica. API: interfaz de programación. AS-IS/TO-BE: proceso actual y objetivo. C4: modelo de cuatro niveles de abstracción. CQRS: segregación de responsabilidades de comandos y consultas. DI: inyección de dependencias. FK/PK: clave foránea/primaria. GoF: patrones de diseño de Gamma y colaboradores. GiST: Generalized Search Tree, método de indexación usado por la exclusión. JDBC: Java Database Connectivity. JAR: archivo Java ejecutable/empaquetado. JVM: máquina virtual Java. ORM: mapeo objeto-relacional. Puerto: contrato que delimita una interacción con el núcleo. Adaptador: componente que implementa o utiliza ese contrato. Rollback: reversión de una transacción no confirmada. SQL: lenguaje de consultas estructuradas. TOGAF ADM: método de desarrollo de arquitectura empresarial. UML: lenguaje unificado de modelado.
+Tabla H1
+
+Términos y abreviaturas utilizados en el informe
+
+| Término | Significado |
+|---|---|
+| Adaptador | componente que implementa o utiliza ese contrato |
+| ADR | registro de decisión arquitectónica |
+| API | interfaz de programación |
+| AS-IS/TO-BE | proceso actual y objetivo |
+| C4 | modelo de cuatro niveles de abstracción |
+| CQRS | segregación de responsabilidades de comandos y consultas |
+| DI | inyección de dependencias |
+| FK/PK | clave foránea/primaria |
+| GiST | Generalized Search Tree, método de indexación usado por la exclusión |
+| GoF | patrones de diseño de Gamma y colaboradores |
+| JAR | archivo Java ejecutable/empaquetado |
+| JDBC | Java Database Connectivity |
+| JVM | máquina virtual Java |
+| ORM | mapeo objeto-relacional |
+| Puerto | contrato que delimita una interacción con el núcleo |
+| Rollback | reversión de una transacción no confirmada |
+| SQL | lenguaje de consultas estructuradas |
+| TOGAF ADM | método de desarrollo de arquitectura empresarial |
+| UML | lenguaje unificado de modelado |
 
 ### Fuentes complementarias
 
