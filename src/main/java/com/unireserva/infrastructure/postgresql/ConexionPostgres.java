@@ -137,10 +137,16 @@ public class ConexionPostgres {
 		try {
 			return DriverManager.getConnection(configuracion.url(), configuracion.usuario(), configuracion.contrasena());
 		} catch (SQLException e) {
+			String indicacion = switch (e.getSQLState()) {
+				case "28P01", "28000" -> "Revisa UNIRESERVA_DB_USER, UNIRESERVA_DB_PASSWORD y el acceso del usuario.";
+				case "3D000" -> "La base de datos no existe. Creala o corrige UNIRESERVA_DB_URL.";
+				case "42501" -> "El usuario no tiene permiso para conectarse a la base de datos.";
+				case "08001", "08006", "57P03" -> "Verifica que el servidor este activo y revisa el host y puerto en UNIRESERVA_DB_URL.";
+				case null, default -> "Revisa UNIRESERVA_DB_URL, UNIRESERVA_DB_USER y UNIRESERVA_DB_PASSWORD.";
+			};
 			throw new PersistenciaException(
-					"No se pudo conectar a PostgreSQL. Verifica que el servidor este activo y configura "
-							+ ConfiguracionPostgres.ENV_URL + ", " + ConfiguracionPostgres.ENV_USER + " y "
-							+ ConfiguracionPostgres.ENV_PASSWORD + " en .env o como variables de entorno.",
+					"No se pudo conectar a PostgreSQL. " + indicacion
+							+ " Configura la conexion en .env o como variables de entorno. Consulta el README.",
 					e);
 		}
 	}
